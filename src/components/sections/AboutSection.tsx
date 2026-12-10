@@ -78,7 +78,7 @@ export function AboutSection() {
           >
             <div className="inline-flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
-              <span className="text-xs font-semibold tracking-[0.22em] text-gold-600 uppercase">
+              <span className="text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
                 {siteConfig.about.eyebrow}
               </span>
             </div>
@@ -126,7 +126,7 @@ export function AboutSection() {
 
               <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div className="rounded-xl border border-ivory-200/90 bg-ivory-50/90 px-4 py-3">
-                  <dt className="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-600 uppercase">
+                  <dt className="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                     Ciudad de Buenos Aires
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-navy-900">
@@ -135,7 +135,7 @@ export function AboutSection() {
                 </div>
 
                 <div className="rounded-xl border border-ivory-200/90 bg-ivory-50/90 px-4 py-3">
-                  <dt className="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-600 uppercase">
+                  <dt className="text-[0.7rem] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                     Provincia de Buenos Aires
                   </dt>
                   <dd className="mt-1 text-sm font-medium text-navy-900">

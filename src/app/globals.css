@@ -6,6 +6,7 @@
   --navy-800: #132840;
   --gold-500: #C9A96E;
   --gold-600: #B59254;
+  --gold-700: #85642A;
   --gold-200: #E8D9B8;
   --ivory-50: #FBF9F5;
   --ivory-100: #F4EFE6;
@@ -23,6 +24,7 @@
   --color-navy-800: var(--navy-800);
   --color-gold-500: var(--gold-500);
   --color-gold-600: var(--gold-600);
+  --color-gold-700: var(--gold-700);
   --color-gold-200: var(--gold-200);
   --color-ivory-50: var(--ivory-50);
   --color-ivory-100: var(--ivory-100);
@@ -45,6 +47,7 @@ body {
   background-color: var(--ivory-50);
   color: var(--ink-900);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

@@ -79,7 +79,7 @@ export function Navbar() {
             <span className="font-serif text-[1.22rem] leading-none font-semibold tracking-[0.14em] text-navy-900">
               {siteConfig.brand.shortName}
             </span>
-            <span className="mt-1 text-[0.65rem] leading-none font-semibold tracking-[0.26em] text-gold-600 uppercase">
+            <span className="mt-1 text-[0.65rem] leading-none font-semibold tracking-[0.26em] text-gold-700 uppercase">
               {siteConfig.brand.titleSuffix}
             </span>
           </span>

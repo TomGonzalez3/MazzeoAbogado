@@ -112,7 +112,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: editorial studio portrait on matching warm parchment */}
-          <div className="relative bg-ivory-100 px-5 py-8 sm:px-8 sm:py-10 lg:col-span-5 lg:flex lg:items-end lg:bg-transparent lg:p-0">
+          <div className="relative bg-ivory-100 px-5 py-8 sm:px-8 sm:py-10 lg:col-span-5 lg:flex lg:items-stretch lg:bg-transparent lg:p-0">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export function HeroSection() {
                 delay: 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative mx-auto aspect-[3/4] max-h-[460px] w-full max-w-[380px] overflow-hidden rounded-2xl border border-ivory-200/90 bg-ivory-100 shadow-[0_18px_45px_rgba(12,26,43,0.08)] lg:mx-0 lg:aspect-auto lg:h-full lg:max-h-none lg:max-w-none lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none"
+              className="relative mx-auto aspect-[3/4] max-h-[460px] w-full max-w-[380px] overflow-hidden rounded-2xl border border-ivory-200/90 bg-ivory-100 shadow-[0_18px_45px_rgba(12,26,43,0.08)] lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[630px] lg:max-h-none lg:max-w-none lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none xl:min-h-[675px]"
             >
               <Image
                 src={siteConfig.images.heroLawyer}

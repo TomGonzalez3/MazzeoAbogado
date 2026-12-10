@@ -6,7 +6,7 @@ import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
 const navigationLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Áreas", href: "#areas" },
-  { label: "Cómo trabajo", href: "#como-trabajo" },
+  { label: "Cómo trabajo", href: "#proceso" },
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Preguntas", href: "#preguntas" },
   { label: "Contacto", href: "#contacto" },
@@ -19,14 +19,14 @@ export function Footer() {
 
   return (
     <footer className="bg-navy-950 text-ivory-50">
-      <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:py-20">
+      <div className="mx-auto w-full max-w-7xl px-4 pt-16 pb-24 sm:px-6 lg:px-8 lg:py-20">
         <div className="flex flex-col gap-8 border-b border-gold-500/20 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
           <div>
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-gold-500 uppercase">
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
               <span aria-hidden="true" className="h-px w-8 bg-gold-500/60" />
               Estudio Jurídico · CABA y PBA
             </p>
-            <h2 className="mt-5 font-serif text-4xl leading-[0.95] text-ivory-50 text-balance sm:text-6xl lg:text-7xl">
+            <h2 className="mt-5 font-serif text-4xl leading-[0.98] font-semibold text-ivory-50 text-balance sm:text-6xl lg:text-7xl">
               Hablemos de tu caso.
             </h2>
           </div>
@@ -76,7 +76,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Navegación del sitio">
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-ivory-200/50 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-ivory-200/75 uppercase">
               Navegación
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
@@ -84,7 +84,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+                    className="text-ivory-200/85 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
                   >
                     {link.label}
                   </a>
@@ -94,14 +94,14 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.2em] text-ivory-200/50 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-ivory-200/75 uppercase">
               Instagram
             </p>
             <a
               href={siteConfig.brand.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-4 inline-flex items-center gap-2 text-sm text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+              className="group mt-4 inline-flex items-center gap-2 text-sm text-ivory-200/85 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
             >
               <AtSign className="size-4 text-gold-500" aria-hidden="true" />
               {siteConfig.brand.instagramHandle}
@@ -109,7 +109,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-gold-500/20 pt-6 text-xs leading-relaxed text-ivory-200/50 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <div className="flex flex-col gap-3 border-t border-gold-500/20 pt-6 text-xs leading-relaxed text-ivory-200/75 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
           <p>
             © {new Date().getFullYear()} {siteConfig.brand.name} ·{" "}
             {siteConfig.brand.titleSuffix}. Todos los derechos reservados.

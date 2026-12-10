@@ -52,17 +52,25 @@ export function PracticeAreasSection({
 
   function handleSelectArea(areaId: PracticeAreaId) {
     onSelectArea?.(areaId);
-    document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" });
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById("contacto")?.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+    });
   }
 
   return (
-    <section id="areas" className="bg-ivory-100 py-20 lg:py-28">
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <section id="areas" className="scroll-mt-20 bg-ivory-100 py-20 lg:py-28">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-[0.7rem] font-semibold tracking-[0.3em] text-gold-600 uppercase">
-            Áreas de práctica
-          </p>
-          <h2 className="mt-4 font-serif text-3xl leading-[1.1] text-ink-900 text-balance sm:text-4xl lg:text-[2.75rem]">
+          <div className="inline-flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+            <p className="text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
+              Áreas de práctica
+            </p>
+          </div>
+          <h2 className="mt-4 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
             Un abordaje preciso para cada tipo de caso.
           </h2>
           <span aria-hidden="true" className="mt-6 block h-px w-16 bg-gold-500" />
@@ -206,10 +214,10 @@ export function PracticeAreasSection({
                         />
                       </span>
                       <div className="min-w-0">
-                        <p className="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-600 uppercase">
+                        <p className="text-[0.7rem] font-semibold tracking-[0.24em] text-gold-700 uppercase">
                           {activeArea.eyebrow}
                         </p>
-                        <h3 className="mt-1.5 font-serif text-2xl leading-tight text-ink-900 sm:text-[1.75rem]">
+                        <h3 className="mt-1.5 font-serif text-2xl leading-tight font-semibold text-navy-900 sm:text-[1.75rem]">
                           {activeArea.title}
                         </h3>
                       </div>

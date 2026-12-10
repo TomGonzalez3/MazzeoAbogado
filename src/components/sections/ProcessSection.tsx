@@ -12,19 +12,19 @@ export function ProcessSection() {
   return (
     <section
       id="proceso"
-      className="relative overflow-hidden border-y border-gold-500/20 bg-navy-900 py-20 text-ivory-50 lg:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-y border-gold-500/20 bg-navy-900 py-20 text-ivory-50 lg:py-28"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle_at_center,rgba(201,169,110,0.14),transparent_70%)] blur-2xl"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-[0.7rem] font-semibold tracking-[0.3em] text-gold-500 uppercase">
+          <p className="text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
             Cómo trabajamos
           </p>
-          <h2 className="mt-4 font-serif text-3xl leading-[1.15] text-ivory-50 text-balance sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.01em] text-ivory-50 text-balance sm:text-4xl lg:text-[2.75rem]">
             Un camino claro desde la primera consulta
           </h2>
           <span

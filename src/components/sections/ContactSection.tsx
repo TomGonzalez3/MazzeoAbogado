@@ -114,10 +114,10 @@ function ContactRow({
         {icon}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold tracking-[0.16em] text-gold-600 uppercase">
+        <span className="block text-[11px] font-semibold tracking-[0.16em] text-gold-700 uppercase">
           {label}
         </span>
-        <span className="mt-0.5 block truncate text-sm font-medium text-navy-950">
+        <span className="mt-0.5 block break-words text-sm font-medium text-navy-950">
           {value}
         </span>
         {note ? (
@@ -251,15 +251,15 @@ export function ContactSection({
     : buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill);
 
   return (
-    <section id="contacto" className="bg-ivory-50 py-20 lg:py-28">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
+    <section id="contacto" className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-8">
         <div>
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-gold-600 uppercase">
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
             Contacto directo
           </p>
 
-          <h2 className="mt-5 max-w-xl font-serif text-3xl leading-[1.08] text-navy-950 text-balance sm:text-4xl lg:text-[2.75rem]">
+          <h2 className="mt-4 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
             Contanos tu consulta y te respondemos a la brevedad
           </h2>
 
@@ -298,9 +298,8 @@ export function ContactSection({
           </div>
 
           <p className="mt-6 max-w-lg border-l-2 border-gold-500/60 pl-4 text-xs leading-relaxed text-ink-600">
-            Los datos de contacto de esta versión de demostración se actualizan
-            desde un único lugar del sitio. La primera evaluación de tu caso es
-            siempre directa con el Dr. Mazzeo, sin intermediarios.
+            La primera evaluación de tu caso es confidencial y siempre directa
+            con el Dr. Mazzeo, sin intermediarios ni gestores.
           </p>
         </div>
 
@@ -318,10 +317,10 @@ export function ContactSection({
                   <Check className="size-5" aria-hidden="true" />
                 </span>
 
-                <p className="mt-4 text-xs font-semibold tracking-[0.24em] text-gold-600 uppercase">
+                <p className="mt-4 text-xs font-semibold tracking-[0.24em] text-gold-700 uppercase">
                   Consulta lista
                 </p>
-                <h3 className="mt-1 font-serif text-2xl leading-snug text-navy-950">
+                <h3 className="mt-1 font-serif text-2xl leading-snug font-semibold text-navy-900">
                   Revisá y enviá por WhatsApp
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-600">
@@ -333,7 +332,7 @@ export function ContactSection({
                   <p className="text-sm font-semibold text-navy-950">
                     {form.name.trim()}
                   </p>
-                  <p className="mt-0.5 text-[11px] font-semibold tracking-[0.14em] text-gold-600 uppercase">
+                  <p className="mt-0.5 text-[11px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
                     {areaLabel(activeArea)}
                   </p>
                   <p className="mt-2 text-xs text-ink-600">
@@ -417,14 +416,14 @@ export function ContactSection({
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold tracking-[0.24em] text-gold-600 uppercase">
+                    <p className="text-xs font-semibold tracking-[0.24em] text-gold-700 uppercase">
                       Consulta guiada
                     </p>
-                    <h3 className="mt-1 font-serif text-2xl leading-snug text-navy-950">
+                    <h3 className="mt-1 font-serif text-2xl leading-snug font-semibold text-navy-900">
                       Prepará tu mensaje
                     </h3>
                   </div>
-                  <span className="hidden shrink-0 rounded-full border border-gold-500/30 bg-gold-200/30 px-3 py-1 text-[11px] font-medium text-gold-600 sm:inline">
+                  <span className="hidden shrink-0 rounded-full border border-gold-500/35 bg-gold-200/35 px-3 py-1 text-[11px] font-semibold text-gold-700 sm:inline">
                     Sin costo
                   </span>
                 </div>
