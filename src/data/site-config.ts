@@ -66,6 +66,8 @@ export const siteConfig = {
   },
   images: {
     heroLawyer: "/images/hero-lawyer.png",
+    heroLawyerCutout: "/images/hero-lawyer-cutout.png",
+    aboutLawyerOffice: "/images/about-lawyer-office.png",
     heroTexture: "/images/hero-texture-justice.png",
     aboutTribunales: "/images/about-tribunales.png",
   },
@@ -286,9 +288,9 @@ export const siteConfig = {
   },
   sections: {
     trustBar: false,
-    fullProcess: false,
-    fullAbout: false,
-    fullFaq: false,
+    fullProcess: true,
+    fullAbout: true,
+    fullFaq: true,
   },
 } as const;
 

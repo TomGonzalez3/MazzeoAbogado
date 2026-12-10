@@ -10,11 +10,11 @@ import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { CoverageSection } from "@/components/sections/CoverageSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PracticeAreasSection } from "@/components/sections/PracticeAreasSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { TrustBar } from "@/components/sections/TrustBar";
+import { ProcessBandSection } from "@/components/sections/ProcessBandSection";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { siteConfig, type PracticeAreaId } from "@/data/site-config";
 
@@ -35,16 +35,17 @@ export function LandingPageClient() {
             <Navbar />
             <main>
               <HeroSection />
-
-              {siteConfig.sections.trustBar ? <TrustBar /> : null}
-
+              <AboutSection />
               <PracticeAreasSection
                 onSelectArea={(areaId) => setSelectedArea(areaId)}
               />
-
-              {siteConfig.sections.fullProcess ? <ProcessSection /> : null}
-
-              <AboutSection />
+              <ProcessBandSection />
+              <CoverageSection />
+              <FaqSection />
+              <ContactSection
+                selectedArea={selectedArea}
+                onAreaChange={setSelectedArea}
+              />
 
               {showTestimonials ? (
                 <section
@@ -53,7 +54,7 @@ export function LandingPageClient() {
                 >
                   <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
                     <div data-gsap="reveal-up" className="max-w-2xl">
-                      <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
+                      <p className="flex items-center gap-3 text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
                         <span
                           aria-hidden="true"
                           data-gsap="gold-line"
@@ -63,7 +64,7 @@ export function LandingPageClient() {
                       </p>
                       <h2
                         id="testimonials-heading"
-                        className="mt-4 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]"
+                        className="mt-4 font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
                       >
                         {siteConfig.testimonials.title}
                       </h2>
@@ -83,10 +84,10 @@ export function LandingPageClient() {
                             “{item.quote}”
                           </blockquote>
                           <figcaption className="mt-6 border-t border-ivory-200 pt-4">
-                            <p className="font-serif text-lg font-semibold text-navy-900">
+                            <p className="font-serif text-lg font-normal text-navy-900">
                               {item.name}
                             </p>
-                            <p className="text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase">
+                            <p className="text-[11px] font-medium tracking-[0.16em] text-gold-700 uppercase">
                               {item.caseType}
                             </p>
                           </figcaption>
@@ -96,13 +97,6 @@ export function LandingPageClient() {
                   </div>
                 </section>
               ) : null}
-
-              {siteConfig.sections.fullFaq ? <FaqSection /> : null}
-
-              <ContactSection
-                selectedArea={selectedArea}
-                onAreaChange={setSelectedArea}
-              />
             </main>
             <Footer />
             <WhatsAppFloat />

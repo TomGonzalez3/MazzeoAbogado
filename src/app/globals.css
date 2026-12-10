@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #061124;
-  --navy-900: #0A1E3D;
-  --navy-800: #132F5C;
-  --gold-500: #D4AF37;
-  --gold-600: #B99224;
-  --gold-700: #876511;
-  --gold-200: #F2DF9E;
-  --ivory-50: #FBF9F5;
-  --ivory-100: #F4EFE6;
-  --ivory-200: #E9E1D4;
-  --ink-900: #0C1726;
-  --ink-600: #4A5565;
+  --navy-950: #06101E;
+  --navy-900: #081426;
+  --navy-850: #0F203A;
+  --navy-800: #172E50;
+  --gold-500: #C59B5F;
+  --gold-600: #A87F45;
+  --gold-700: #866230;
+  --gold-200: #E7D2AF;
+  --ivory-50: #FCFAF7;
+  --ivory-100: #F4F0E8;
+  --ivory-200: #E5DEC9;
+  --ink-900: #0E1621;
+  --ink-600: #55606E;
 }
 
 @theme inline {
@@ -21,6 +22,7 @@
 
   --color-navy-950: var(--navy-950);
   --color-navy-900: var(--navy-900);
+  --color-navy-850: var(--navy-850);
   --color-navy-800: var(--navy-800);
   --color-gold-500: var(--gold-500);
   --color-gold-600: var(--gold-600);

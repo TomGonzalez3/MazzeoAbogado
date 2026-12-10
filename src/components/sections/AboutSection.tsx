@@ -1,9 +1,14 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 
-import { MazzeoMonogram } from "@/components/brand/MazzeoMonogram";
 import { hasConfirmedCredential, siteConfig } from "@/data/site-config";
+
+const PILLARS = [
+  { title: "Trato directo", detail: "Siempre con el titular" },
+  { title: "CABA y PBA", detail: "Presencial y virtual" },
+  { title: "Sin costo", detail: "Primera evaluación" },
+] as const;
 
 export function AboutSection() {
   const hasCpacf = hasConfirmedCredential(siteConfig.brand.credentials.cpacf);
@@ -14,49 +19,53 @@ export function AboutSection() {
     <section
       id="sobre-mi"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 border-y border-gold-500/20 bg-navy-900 py-6 text-ivory-50 sm:scroll-mt-[72px] sm:py-12 lg:py-16"
+      className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div
-          data-gsap="reveal-up"
-          className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between"
-        >
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                data-gsap="gold-line"
-                className="h-px w-10 bg-gold-500/80"
-              />
-              <span className="text-xs font-semibold tracking-[0.22em] text-gold-500 uppercase">
-                {siteConfig.about.eyebrow}
-              </span>
+        <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12 lg:gap-10">
+          <div
+            data-gsap="reveal-up"
+            className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-navy-900 lg:col-span-5 lg:aspect-auto lg:min-h-[520px]"
+          >
+            <Image
+              src={siteConfig.images.aboutLawyerOffice}
+              alt="Dr. Ezequiel Mazzeo en su estudio jurídico"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+
+          <div
+            data-gsap="reveal-up"
+            className="flex flex-col justify-between rounded-[28px] border border-ivory-200/80 bg-ivory-100 p-8 sm:p-10 lg:col-span-7 lg:p-14"
+          >
+            <div>
+              <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
+                DR. EZEQUIEL MAZZEO · ABOGADO
+              </p>
+
+              <h2
+                id="about-heading"
+                className="mt-5 font-serif text-3xl leading-[1.06] font-normal tracking-[-0.015em] text-navy-900 text-balance sm:text-4xl lg:text-[3.1rem]"
+              >
+                Tu abogado. Tu voz.{" "}
+                <span className="italic text-gold-600">
+                  Tu respaldo legal.
+                </span>
+              </h2>
+
+              <div className="mt-6 space-y-4 text-base leading-relaxed text-ink-600 lg:text-[1.03rem]">
+                <p>{siteConfig.about.compactBio}</p>
+                <p>{siteConfig.about.lead}</p>
+              </div>
             </div>
 
-            <h2
-              id="about-heading"
-              className="mt-3 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-balance text-ivory-50 sm:text-4xl lg:text-[2.75rem]"
-            >
-              {siteConfig.about.compactTitle}
-            </h2>
-
-            <p className="mt-2.5 text-base leading-relaxed text-ivory-100/80 lg:text-[1.08rem]">
-              {siteConfig.about.compactBio}
-            </p>
-
-            <p className="mt-4 border-l-2 border-gold-500/70 pl-3.5 text-sm font-medium text-ivory-100/90 sm:text-[0.95rem]">
-              CABA y Provincia de Buenos Aires
-              <span aria-hidden="true" className="mx-2 text-gold-500">
-                ·
-              </span>
-              Presencial y online
-            </p>
-
             {showCredentials && (
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ivory-50/10 pt-4 text-xs text-ivory-100/70">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ivory-200 pt-6 text-xs text-ink-600">
                 {hasCpacf && (
                   <span>
-                    <span className="font-semibold tracking-[0.14em] text-gold-500 uppercase">
+                    <span className="font-medium tracking-[0.14em] text-gold-700 uppercase">
                       CABA
                     </span>{" "}
                     {siteConfig.brand.credentials.cpacf}
@@ -64,7 +73,7 @@ export function AboutSection() {
                 )}
                 {hasPba && (
                   <span>
-                    <span className="font-semibold tracking-[0.14em] text-gold-500 uppercase">
+                    <span className="font-medium tracking-[0.14em] text-gold-700 uppercase">
                       PBA
                     </span>{" "}
                     {siteConfig.brand.credentials.pba}
@@ -72,44 +81,23 @@ export function AboutSection() {
                 )}
               </div>
             )}
-          </div>
 
-          <MazzeoMonogram
-            size={68}
-            variant="emblem"
-            className="hidden shrink-0 opacity-90 sm:block"
-          />
-        </div>
-
-        <div
-          data-gsap="stagger-group"
-          className="mt-4 grid grid-cols-1 gap-3 border-t border-gold-500/20 pt-3 sm:mt-8 sm:gap-4 sm:pt-7 sm:grid-cols-3"
-        >
-          {siteConfig.processSteps.map((step, index) => (
             <div
-              key={step.number}
-              data-gsap="stagger-item"
-              className="flex items-start gap-4 sm:flex-col sm:gap-2.5"
+              data-gsap="stagger-group"
+              className="mt-8 grid grid-cols-1 gap-6 border-t border-ivory-200 pt-7 sm:grid-cols-3"
             >
-              <span className="flex items-center gap-2 font-serif text-2xl leading-none text-gold-500 sm:text-3xl">
-                {step.number}
-                {index < siteConfig.processSteps.length - 1 && (
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 text-gold-500/50"
-                  />
-                )}
-              </span>
-              <div>
-                <p className="text-base font-semibold text-ivory-50">
-                  {step.shortTitle ?? step.title}
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-ivory-100/70">
-                  {step.shortDescription ?? step.description}
-                </p>
-              </div>
+              {PILLARS.map((pillar) => (
+                <div key={pillar.title} data-gsap="stagger-item">
+                  <p className="font-serif text-2xl leading-tight font-normal text-navy-900 lg:text-[1.75rem]">
+                    {pillar.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-600">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

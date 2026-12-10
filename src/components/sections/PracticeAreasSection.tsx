@@ -1,39 +1,16 @@
 "use client";
 
-import {
-  ArrowUpRight,
-  Briefcase,
-  Car,
-  HardHat,
-  MessageCircle,
-  ScrollText,
-} from "lucide-react";
+import { useEffect, useRef } from "react";
+import * as Accordion from "@radix-ui/react-accordion";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import {
   buildWhatsAppUrl,
   siteConfig,
-  type PracticeArea,
   type PracticeAreaId,
 } from "@/data/site-config";
-
-const practiceAreaIcons = {
-  car: Car,
-  "hard-hat": HardHat,
-  briefcase: Briefcase,
-  "scroll-text": ScrollText,
-} satisfies Record<PracticeArea["iconName"], unknown>;
-
-function AreaIcon({
-  iconName,
-  className,
-}: {
-  iconName: PracticeArea["iconName"];
-  className?: string;
-}) {
-  const Icon = practiceAreaIcons[iconName];
-
-  return <Icon className={className} strokeWidth={1.6} aria-hidden="true" />;
-}
+import { dispatchLayoutChange } from "@/lib/gsap";
+import { cn } from "@/lib/utils";
 
 export function PracticeAreasSection({
   onSelectArea,
@@ -41,6 +18,28 @@ export function PracticeAreasSection({
   onSelectArea?: (areaId: PracticeAreaId) => void;
 }) {
   const areas = siteConfig.practiceAreas;
+  const layoutTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (layoutTimerRef.current !== null) {
+        window.clearTimeout(layoutTimerRef.current);
+      }
+    };
+  }, []);
+
+  function handleAccordionChange() {
+    dispatchLayoutChange();
+    window.requestAnimationFrame(() => dispatchLayoutChange());
+
+    if (layoutTimerRef.current !== null) {
+      window.clearTimeout(layoutTimerRef.current);
+    }
+    layoutTimerRef.current = window.setTimeout(() => {
+      layoutTimerRef.current = null;
+      dispatchLayoutChange();
+    }, 300);
+  }
 
   function handleSelectArea(areaId: PracticeAreaId) {
     onSelectArea?.(areaId);
@@ -74,94 +73,114 @@ export function PracticeAreasSection({
     <section
       id="areas"
       aria-labelledby="areas-heading"
-      className="scroll-mt-16 bg-ivory-100 py-6 sm:scroll-mt-[72px] sm:py-12 lg:py-16"
+      className="scroll-mt-20 bg-ivory-50 py-16 lg:py-24"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div data-gsap="reveal-up" className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
+        <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
+          <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
             Áreas de práctica
           </p>
           <h2
             id="areas-heading"
-            className="mt-2.5 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.85rem]"
+            className="mt-4 font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.6rem]"
           >
-            ¿En qué te puedo ayudar?
+            Áreas de <span className="italic text-gold-500">práctica</span>
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-ink-600 lg:text-[1.0625rem]">
+          <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ink-600">
             Elegí la situación que más se parezca a la tuya y contame qué pasó.
+            Cada caso se evalúa con la documentación a la vista.
           </p>
         </div>
 
-        <div
+        <Accordion.Root
+          type="single"
+          collapsible
+          onValueChange={handleAccordionChange}
           data-gsap="stagger-group"
-          className="mt-4 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+          className="mt-12 lg:mt-16"
         >
-          {areas.map((area) => (
-            <button
+          {areas.map((area, index) => (
+            <Accordion.Item
               key={area.id}
-              type="button"
+              value={area.id}
               data-gsap="stagger-item"
-              onClick={() => handleSelectArea(area.id)}
-              className="group flex h-full flex-col rounded-xl border border-ivory-200 bg-white p-4 text-left transition-colors duration-200 hover:border-navy-900/40 hover:bg-ivory-50/70 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 focus-visible:outline-none sm:p-5"
+              className={cn(
+                "border-b border-navy-900/12",
+                index === 0 && "border-t border-navy-900/12",
+              )}
             >
-              <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.16em] text-gold-700 uppercase">
-                <AreaIcon
-                  iconName={area.iconName}
-                  className="h-4 w-4 text-gold-600 transition-colors duration-200 group-hover:text-gold-700"
-                />
-                {area.shortTitle}
-              </span>
+              <Accordion.Header>
+                <Accordion.Trigger className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 px-2 py-7 text-left transition-colors duration-300 hover:bg-ivory-100/70 focus-visible:bg-ivory-100/70 focus-visible:outline-none sm:gap-x-6 sm:px-4 sm:py-9">
+                  <span className="mt-2 font-serif text-sm leading-none text-gold-700">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
-              <span className="mt-2.5 font-serif text-xl leading-[1.12] font-semibold text-navy-900 sm:text-[1.35rem]">
-                {area.situationTitle}
-              </span>
+                  <span className="min-w-0">
+                    <span className="block font-serif text-2xl leading-[1.1] font-normal text-navy-900 sm:text-3xl lg:text-[2.1rem]">
+                      {area.title}
+                    </span>
+                    <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-ink-600 line-clamp-2 lg:text-[0.95rem]">
+                      {area.summary}
+                    </span>
+                  </span>
 
-              <span className="mt-2 flex-1 text-sm leading-relaxed text-ink-600 sm:text-[0.95rem]">
-                {area.shortSummary}
-              </span>
+                  <span className="mt-1 flex size-8 items-center justify-center sm:size-9">
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      strokeWidth={1.4}
+                      className="size-5 text-navy-900/45 transition-transform duration-300 ease-out group-hover:text-gold-600 group-data-[state=open]:rotate-45 group-data-[state=open]:text-gold-600"
+                    />
+                  </span>
+                </Accordion.Trigger>
+              </Accordion.Header>
 
-              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900">
-                Consultar
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 text-gold-600 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </span>
-            </button>
+              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_240ms_ease-out] data-[state=open]:animate-[faq-accordion-down_300ms_ease-out] motion-reduce:animate-none">
+                <div className="px-2 pb-8 sm:px-4 sm:pb-10">
+                  <ul className="grid gap-x-8 gap-y-3 border-t border-navy-900/10 pt-6 sm:grid-cols-2">
+                    {area.situations.map((situation) => (
+                      <li
+                        key={situation}
+                        className="border-l border-gold-500/40 pl-3.5 text-sm leading-relaxed text-ink-600"
+                      >
+                        {situation}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl(area.whatsappPrefill)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 rounded-full bg-navy-900 py-2 pr-2 pl-5 text-sm font-medium text-ivory-50 transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+                    >
+                      Consultar por WhatsApp
+                      <span className="flex size-8 items-center justify-center rounded-full bg-gold-500 text-navy-950">
+                        <MessageCircle
+                          className="size-4"
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSelectArea(area.id)}
+                      className="group inline-flex items-center gap-1.5 rounded-full border border-navy-900/15 px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-gold-500/60 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+                    >
+                      Completar formulario
+                      <ArrowUpRight
+                        className="size-4 text-gold-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </div>
+              </Accordion.Content>
+            </Accordion.Item>
           ))}
-        </div>
-
-        <div className="mt-4 flex flex-col gap-2 border-t border-ivory-200 pt-3 text-sm text-ink-600 sm:mt-7 sm:flex-row sm:items-center sm:justify-between sm:pt-5 sm:text-[0.95rem]">
-          <p>
-            <span className="font-semibold text-navy-900">¿Otra situación?</span>{" "}
-            Escribime y vemos cómo encararla.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href="#contacto"
-              className="group inline-flex items-center gap-1.5 font-semibold text-navy-900 transition-colors hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
-            >
-              Ir al formulario
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-4 w-4 text-gold-600 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-            <a
-              href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-ivory-200 bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/40 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
-            >
-              <MessageCircle
-                aria-hidden="true"
-                strokeWidth={1.8}
-                className="h-3.5 w-3.5 text-gold-600"
-              />
-              WhatsApp
-            </a>
-          </div>
-        </div>
+        </Accordion.Root>
       </div>
     </section>
   );

@@ -1,22 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { MazzeoMonogram } from "@/components/brand/MazzeoMonogram";
-import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
+import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { label: "Áreas", href: "#areas" },
   { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Cobertura", href: "#cobertura" },
   { label: "Preguntas", href: "#preguntas" },
+  { label: "Contacto", href: "#contacto" },
 ] as const;
 
 const OBSERVED_SECTION_IDS = [
   "inicio",
-  "areas",
   "sobre-mi",
+  "areas",
+  "proceso",
+  "cobertura",
   "preguntas",
   "contacto",
 ] as const;
@@ -27,7 +30,7 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+      setScrolled(window.scrollY > 24);
     };
 
     handleScroll();
@@ -62,41 +65,53 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const isContactActive = activeSection === "contacto";
-
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 w-full transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500",
         scrolled
-          ? "border-ivory-200 bg-ivory-50/95 shadow-[0_8px_30px_rgba(12,26,43,0.06)] backdrop-blur-md"
-          : "border-ivory-200/70 bg-ivory-50/95 backdrop-blur-md",
+          ? "border-b border-ivory-200/80 bg-ivory-50/92 shadow-[0_8px_30px_rgba(8,20,38,0.06)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-8 lg:px-10">
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 transition-[height] duration-500 sm:px-8 lg:px-10",
+          scrolled ? "h-16" : "h-20",
+        )}
+      >
         <a
           href="#inicio"
-          className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 sm:gap-3"
+          className="group flex items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent focus-visible:outline-none"
           aria-label={`${siteConfig.brand.fullTitle} — Volver al inicio`}
         >
           <MazzeoMonogram
-            size={34}
-            variant="emblem"
-            className="shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+            size={24}
+            variant="mark"
+            className={cn(
+              "shrink-0 transition-colors duration-500",
+              scrolled ? "text-navy-900" : "text-gold-500",
+            )}
           />
-          <span className="flex flex-col">
-            <span className="font-serif text-lg leading-none font-semibold tracking-[0.14em] text-navy-900 sm:text-xl">
-              {siteConfig.brand.shortName}
-            </span>
-            <span className="mt-1 text-[0.68rem] leading-none font-semibold tracking-[0.26em] text-gold-700 uppercase sm:text-xs">
-              {siteConfig.brand.titleSuffix}
-            </span>
+          <span
+            className={cn(
+              "font-serif text-2xl leading-none font-normal tracking-[0.04em] transition-colors duration-500",
+              scrolled ? "text-navy-900" : "text-ivory-50",
+            )}
+          >
+            Mazzeo
           </span>
         </a>
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-7 md:flex lg:gap-9"
+          className={cn(
+            "items-center gap-7 lg:gap-9",
+            // On the transparent hero the links only fit over the light half of
+            // the split composition from 1280px up; once the bar is solid they
+            // can appear earlier.
+            scrolled ? "hidden lg:flex" : "hidden xl:flex",
+          )}
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href.slice(1);
@@ -107,15 +122,17 @@ export function Navbar() {
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group relative py-1 text-[0.95rem] font-medium transition-colors duration-200 hover:text-navy-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:text-base",
-                  isActive ? "text-navy-900" : "text-ink-600",
+                  "group relative py-1 text-[11px] font-medium tracking-[0.2em] uppercase transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:outline-none",
+                  scrolled
+                    ? "text-ink-900/75 hover:text-gold-700"
+                    : "text-ink-900/80 hover:text-gold-700",
                 )}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left bg-gold-500 transition-transform duration-200 group-hover:scale-x-100",
+                    "absolute inset-x-0 -bottom-1 h-px origin-left bg-gold-500 transition-transform duration-300 group-hover:scale-x-100",
                     isActive ? "scale-x-100" : "scale-x-0",
                   )}
                 />
@@ -124,32 +141,25 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="hidden items-center md:flex">
+        <div
+          className={cn(
+            "items-center gap-3",
+            scrolled ? "flex" : "flex xl:hidden",
+          )}
+        >
           <a
             href="#contacto"
-            aria-current={isContactActive ? "true" : undefined}
+            aria-current={activeSection === "contacto" ? "true" : undefined}
             className={cn(
-              "group inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-ivory-50 transition-colors duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:px-5 lg:py-2.5 lg:text-[0.95rem]",
-              isContactActive && "ring-2 ring-gold-500/70 ring-offset-2 ring-offset-ivory-50",
+              "inline-flex items-center rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-500 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none",
+              scrolled
+                ? "bg-navy-900 text-ivory-50 hover:bg-navy-800"
+                : "bg-gold-500 text-navy-950 hover:bg-gold-600 hover:text-ivory-50",
             )}
           >
-            <span>Consultar</span>
-            <ArrowRight
-              className="h-4 w-4 text-gold-500 transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
+            Consultar
           </a>
         </div>
-
-        <a
-          href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-gold-500 px-3.5 py-2 text-sm font-semibold text-navy-950 transition-colors duration-200 hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none md:hidden"
-        >
-          <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          <span>WhatsApp</span>
-        </a>
       </div>
     </header>
   );
