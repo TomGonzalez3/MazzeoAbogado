@@ -6,6 +6,8 @@ export interface PracticeArea {
   title: string;
   eyebrow: string;
   summary: string;
+  situationTitle: string;
+  shortSummary: string;
   situations: string[];
   ctaLabel: string;
   whatsappPrefill: string;
@@ -16,6 +18,8 @@ export interface ProcessStep {
   number: string;
   title: string;
   description: string;
+  shortTitle?: string;
+  shortDescription?: string;
 }
 
 export interface FaqItem {
@@ -67,13 +71,14 @@ export const siteConfig = {
   },
   hero: {
     badge: "CABA y Provincia de Buenos Aires · Atención Directa",
-    title:
-      "Asesoramiento legal claro y directo para defender tus derechos.",
+    title: "Defensa legal clara y directa para tu caso.",
     subtitle:
-      "Representación personalizada en Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones. Lenguaje claro, estrategia concreta y seguimiento real de tu caso.",
+      "Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones. Hablás directo con el Dr. Ezequiel Mazzeo, sin intermediarios.",
     primaryCta: "Consultar por WhatsApp",
     primaryWhatsappPrefill: "Hola Dr. Mazzeo, quisiera realizar una consulta legal.",
-    secondaryCta: "Evaluar mi caso",
+    secondaryCta: "Ver áreas",
+    trustLine:
+      "Atención directa · Respuesta en el día · Primera consulta sin costo",
   },
   trustPillars: [
     {
@@ -108,6 +113,9 @@ export const siteConfig = {
   about: {
     eyebrow: "Sobre mí",
     title: "Cercanía, estrategia y respaldo jurídico.",
+    compactTitle: "Trato directo, sin vueltas ni gestores.",
+    compactBio:
+      "Atiendo personalmente cada caso, sin gestores ni intermediarios. Te explico qué opciones tenés en palabras simples y qué conviene a tus intereses. Después impulso el reclamo con seguimiento real, para que sepas siempre en qué etapa está tu expediente.",
     lead: "Soy Ezequiel Mazzeo, abogado dedicado a acompañar a personas y familias en momentos donde necesitás respuestas concretas y un profesional presente.",
     paragraphs: [
       "Trabajo de manera directa con cada cliente, sin capas de intermediarios ni respuestas armadas. Mi objetivo es que entiendas en qué situación legal estás, qué opciones tenés y cuál conviene a tus intereses, explicado en palabras simples y sin tecnicismos innecesarios. Esa claridad es la base de cualquier estrategia seria: si comprendés tu caso, podés tomar decisiones con tranquilidad.",
@@ -127,6 +135,9 @@ export const siteConfig = {
       eyebrow: "Área de práctica",
       summary:
         "Si sufriste un choque como conductor, peatón o pasajero, reclamo los daños materiales, las lesiones y los gastos que nadie te devuelve.",
+      situationTitle: "Tuve un choque",
+      shortSummary:
+        "Reclamos por daños, lesiones y gastos tras un siniestro.",
       situations: [
         "Chocaste con tu auto, moto o bicicleta y la aseguradora no te responde.",
         "Sufriste lesiones en un siniestro y necesitás que se reconozcan los gastos médicos.",
@@ -145,6 +156,9 @@ export const siteConfig = {
       eyebrow: "Área de práctica",
       summary:
         "Reclamo ante la ART por accidentes de trabajo y enfermedades profesionales, incluidas las secuelas y la incapacidad que no te reconocen.",
+      situationTitle: "Me lesioné trabajando",
+      shortSummary:
+        "Reclamos ante la ART por lesiones e incapacidad laboral.",
       situations: [
         "Sufriste un accidente en tu lugar de trabajo y la ART te dio el alta sin revisar las secuelas.",
         "Te derivan de una consulta a otra y todavía no tenés respuesta sobre tu incapacidad.",
@@ -163,6 +177,9 @@ export const siteConfig = {
       eyebrow: "Área de práctica",
       summary:
         "Defiendo a trabajadores en despidos, liquidaciones, trabajo no registrado y conflictos con el empleador, en la etapa previa y en el juicio.",
+      situationTitle: "Me despidieron",
+      shortSummary:
+        "Defensa por despidos, liquidaciones y trabajo no registrado.",
       situations: [
         "Te despidieron y la liquidación final no coincide con lo que te corresponde.",
         "Trabajás en negro o con parte del sueldo sin registrar y querés regularizar tu situación.",
@@ -181,6 +198,8 @@ export const siteConfig = {
       eyebrow: "Área de práctica",
       summary:
         "Inicio y tramitación de sucesiones en CABA y Provincia de Buenos Aires, para ordenar la herencia y poder disponer de los bienes con seguridad jurídica.",
+      situationTitle: "Necesito una sucesión",
+      shortSummary: "Trámites de sucesión y herencia en CABA y PBA.",
       situations: [
         "Falleció un familiar y no sabés cómo iniciar la sucesión ni por dónde empezar.",
         "Necesitás vender o transferir un inmueble que todavía figura a nombre del fallecido.",
@@ -197,18 +216,27 @@ export const siteConfig = {
     {
       number: "01",
       title: "Contanos tu situación",
+      shortTitle: "Me contás tu caso",
+      shortDescription:
+        "Escuchamos los hechos y evaluamos si el reclamo es viable.",
       description:
         "En una primera conversación nos contás qué pasó. Escuchamos los hechos, revisamos la documentación disponible y te damos una evaluación inicial clara sobre si existe un reclamo viable.",
     },
     {
       number: "02",
       title: "Estrategia y documentación",
+      shortTitle: "Definimos estrategia",
+      shortDescription:
+        "Armamos la hoja de ruta, las pruebas y los plazos.",
       description:
         "Definimos una hoja de ruta: qué pruebas reunir, qué pasos seguir y qué plazos aplican. Antes de avanzar te explicamos los honorarios de forma transparente, sin sorpresas.",
     },
     {
       number: "03",
       title: "Gestión y seguimiento directo",
+      shortTitle: "Impulsamos y seguimos",
+      shortDescription:
+        "Gestionamos el reclamo y te informamos cada avance.",
       description:
         "Impulsamos el reclamo extrajudicial o judicial y te informamos cada avance. Tenés un canal directo para tus dudas y sabés siempre en qué etapa está tu caso.",
     },
@@ -256,7 +284,17 @@ export const siteConfig = {
     title: "Experiencias de clientes",
     items: [] as TestimonialItem[],
   },
+  sections: {
+    trustBar: false,
+    fullProcess: false,
+    fullAbout: false,
+    fullFaq: false,
+  },
 } as const;
+
+export function hasConfirmedCredential(value: string): boolean {
+  return Boolean(value.trim()) && !/a confirmar/i.test(value);
+}
 
 export function buildWhatsAppUrl(message: string): string {
   const digits = siteConfig.brand.whatsappNumber.replace(/\D/g, "");
