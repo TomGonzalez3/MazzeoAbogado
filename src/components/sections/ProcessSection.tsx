@@ -19,7 +19,7 @@ export function ProcessSection() {
         className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle_at_center,rgba(201,169,110,0.14),transparent_70%)] blur-2xl"
       />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
             Cómo trabajamos

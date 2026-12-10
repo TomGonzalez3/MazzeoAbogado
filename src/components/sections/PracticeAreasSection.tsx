@@ -1,6 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  type RefObject,
+  useRef,
+  useState,
+} from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -49,6 +54,39 @@ export function PracticeAreasSection({
     areas[0]?.id ?? "transito",
   );
   const activeArea = areas.find((area) => area.id === activeId) ?? areas[0];
+  const mobileTabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const desktopTabRefs = useRef(new Map<string, HTMLButtonElement>());
+
+  function handleTabKeyDown(
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+    index: number,
+    orientation: "horizontal" | "vertical",
+    refs: RefObject<Map<string, HTMLButtonElement>>,
+  ) {
+    const previousKey = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
+    const nextKey = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+
+    let nextIndex: number | null = null;
+
+    if (event.key === previousKey) {
+      nextIndex = (index - 1 + areas.length) % areas.length;
+    } else if (event.key === nextKey) {
+      nextIndex = (index + 1) % areas.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = areas.length - 1;
+    }
+
+    if (nextIndex === null) return;
+
+    const nextArea = areas[nextIndex];
+    if (!nextArea) return;
+
+    event.preventDefault();
+    setActiveId(nextArea.id);
+    refs.current?.get(nextArea.id)?.focus();
+  }
 
   function handleSelectArea(areaId: PracticeAreaId) {
     onSelectArea?.(areaId);
@@ -62,7 +100,7 @@ export function PracticeAreasSection({
 
   return (
     <section id="areas" className="scroll-mt-20 bg-ivory-100 py-20 lg:py-28">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
@@ -89,7 +127,7 @@ export function PracticeAreasSection({
               aria-label="Áreas de práctica"
               className="flex flex-wrap gap-2 lg:hidden"
             >
-              {areas.map((area) => {
+              {areas.map((area, index) => {
                 const isActive = area.id === activeArea?.id;
 
                 return (
@@ -97,9 +135,21 @@ export function PracticeAreasSection({
                     key={area.id}
                     type="button"
                     role="tab"
+                    ref={(node) => {
+                      if (node) {
+                        mobileTabRefs.current.set(area.id, node);
+                      } else {
+                        mobileTabRefs.current.delete(area.id);
+                      }
+                    }}
+                    id={`area-tab-mobile-${area.id}`}
                     aria-selected={isActive}
                     aria-controls="area-detalle"
+                    tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveId(area.id)}
+                    onKeyDown={(event) =>
+                      handleTabKeyDown(event, index, "horizontal", mobileTabRefs)
+                    }
                     className={cn(
                       "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 focus-visible:outline-none",
                       isActive
@@ -126,7 +176,7 @@ export function PracticeAreasSection({
               aria-orientation="vertical"
               className="hidden lg:flex lg:flex-col lg:gap-2.5"
             >
-              {areas.map((area) => {
+              {areas.map((area, index) => {
                 const isActive = area.id === activeArea?.id;
 
                 return (
@@ -134,9 +184,21 @@ export function PracticeAreasSection({
                     key={area.id}
                     type="button"
                     role="tab"
+                    ref={(node) => {
+                      if (node) {
+                        desktopTabRefs.current.set(area.id, node);
+                      } else {
+                        desktopTabRefs.current.delete(area.id);
+                      }
+                    }}
+                    id={`area-tab-desktop-${area.id}`}
                     aria-selected={isActive}
                     aria-controls="area-detalle"
+                    tabIndex={isActive ? 0 : -1}
                     onClick={() => setActiveId(area.id)}
+                    onKeyDown={(event) =>
+                      handleTabKeyDown(event, index, "vertical", desktopTabRefs)
+                    }
                     className={cn(
                       "group relative flex w-full items-center gap-4 overflow-hidden rounded-2xl border px-5 py-4 text-left transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 focus-visible:outline-none",
                       isActive
@@ -199,13 +261,13 @@ export function PracticeAreasSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="overflow-hidden rounded-3xl border border-ivory-200 bg-white shadow-[0_28px_70px_-48px_rgba(12,26,43,0.55)]"
+                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-ivory-200 bg-white shadow-[0_28px_70px_-48px_rgba(12,26,43,0.55)] lg:min-h-[470px]"
                 >
                   <div
                     aria-hidden="true"
                     className="h-1 w-full bg-gradient-to-r from-gold-500 via-gold-600 to-gold-200"
                   />
-                  <div className="p-6 sm:p-8 lg:p-10">
+                  <div className="flex-1 p-6 sm:p-8 lg:p-10">
                     <div className="flex items-start gap-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy-900 text-gold-500">
                         <AreaIcon

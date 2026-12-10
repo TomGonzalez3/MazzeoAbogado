@@ -19,7 +19,7 @@ export function Footer() {
 
   return (
     <footer className="bg-navy-950 text-ivory-50">
-      <div className="mx-auto w-full max-w-7xl px-4 pt-16 pb-24 sm:px-6 lg:px-8 lg:py-20">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-24 sm:px-8 lg:px-10 lg:py-20">
         <div className="flex flex-col gap-8 border-b border-gold-500/20 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
           <div>
             <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">

@@ -1,6 +1,13 @@
 "use client";
 
-import { type ChangeEvent, type FormEvent, type ReactNode, useState } from "react";
+import {
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -101,12 +108,16 @@ function ContactRow({
   value,
   note,
   href,
+  onCopy,
+  copied,
 }: {
   icon: ReactNode;
   label: string;
   value: string;
   note?: string;
   href?: string;
+  onCopy?: () => void;
+  copied?: boolean;
 }) {
   const body = (
     <>
@@ -137,6 +148,36 @@ function ContactRow({
 
   const rowClass =
     "group flex items-start gap-4 rounded-2xl border border-ivory-200 bg-white/80 p-4 transition-colors sm:p-5";
+
+  if (href && onCopy) {
+    return (
+      <div className="group flex items-stretch gap-1 rounded-2xl border border-ivory-200 bg-white/80 p-2 transition-colors hover:border-gold-500/50 hover:bg-white sm:p-2.5">
+        <a
+          href={href}
+          target={href.startsWith("http") ? "_blank" : undefined}
+          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+          className="flex flex-1 items-start gap-4 rounded-xl p-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none sm:p-2.5"
+        >
+          {body}
+        </a>
+        <span className="flex items-center pr-1">
+          <button
+            type="button"
+            onClick={onCopy}
+            aria-label={`Copiar ${label}`}
+            className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-ivory-200 bg-ivory-50 px-2 text-[11px] font-semibold text-ink-600 transition-colors hover:border-gold-500/60 hover:bg-white hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            {copied ? (
+              <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
+            ) : (
+              <Copy className="size-3.5 text-gold-600" aria-hidden="true" />
+            )}
+            <span aria-live="polite">{copied ? "Copiado" : null}</span>
+          </button>
+        </span>
+      </div>
+    );
+  }
 
   if (href) {
     return (
@@ -184,8 +225,38 @@ export function ContactSection({
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
     "idle",
   );
+  const [copiedContact, setCopiedContact] = useState<
+    "whatsapp" | "email" | null
+  >(null);
+  const contactCopyTimeout = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (contactCopyTimeout.current !== null) {
+        window.clearTimeout(contactCopyTimeout.current);
+      }
+    };
+  }, []);
 
   const activeArea = onAreaChange ? selectedArea : uncontrolledArea;
+
+  async function handleCopyContact(key: "whatsapp" | "email", value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      return;
+    }
+
+    setCopiedContact(key);
+
+    if (contactCopyTimeout.current !== null) {
+      window.clearTimeout(contactCopyTimeout.current);
+    }
+
+    contactCopyTimeout.current = window.setTimeout(() => {
+      setCopiedContact(null);
+    }, 2000);
+  }
 
   function handleAreaSelect(area: AreaValue) {
     setUncontrolledArea(area);
@@ -252,7 +323,7 @@ export function ContactSection({
 
   return (
     <section id="contacto" className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-10">
         <div>
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
@@ -276,12 +347,18 @@ export function ContactSection({
               value={siteConfig.brand.whatsappDisplay}
               note="Respuesta directa en el día."
               href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
+              copied={copiedContact === "whatsapp"}
+              onCopy={() =>
+                handleCopyContact("whatsapp", siteConfig.brand.whatsappDisplay)
+              }
             />
             <ContactRow
               icon={<Mail aria-hidden="true" />}
               label="Email"
               value={siteConfig.brand.email}
               href={`mailto:${siteConfig.brand.email}`}
+              copied={copiedContact === "email"}
+              onCopy={() => handleCopyContact("email", siteConfig.brand.email)}
             />
             <ContactRow
               icon={<AtSign aria-hidden="true" />}
@@ -303,7 +380,7 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8 lg:min-h-[580px]">
           <AnimatePresence mode="wait" initial={false}>
             {readyMessage ? (
               <motion.div

@@ -15,9 +15,19 @@ const NAV_LINKS = [
   { label: "Preguntas", href: "#preguntas" },
 ] as const;
 
+const OBSERVED_SECTION_IDS = [
+  "inicio",
+  "areas",
+  "proceso",
+  "sobre-mi",
+  "preguntas",
+  "contacto",
+] as const;
+
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("inicio");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,6 +37,33 @@ export function Navbar() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = OBSERVED_SECTION_IDS.map((id) =>
+      document.getElementById(id),
+    ).filter((section): section is HTMLElement => section !== null);
+
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    // A narrow band across the middle of the viewport decides which section is "current".
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visibleEntry?.target.id) {
+          setActiveSection(visibleEntry.target.id);
+        }
+      },
+      { rootMargin: "-42% 0px -42% 0px", threshold: [0, 0.15, 0.4, 0.75, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -53,6 +90,7 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const closeMenu = () => setMobileMenuOpen(false);
+  const isContactActive = activeSection === "contacto";
 
   return (
     <header
@@ -63,7 +101,7 @@ export function Navbar() {
           : "border-ivory-200/70 bg-ivory-50/95 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[74px] w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <a
           href="#inicio"
           onClick={closeMenu}
@@ -89,25 +127,40 @@ export function Navbar() {
           aria-label="Navegación principal"
           className="hidden items-center gap-7 md:flex lg:gap-9"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="group relative py-1 text-sm font-medium text-ink-600 transition-colors duration-200 hover:text-navy-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory-50"
-            >
-              {link.label}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-gold-500 transition-transform duration-200 group-hover:scale-x-100"
-              />
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? "true" : undefined}
+                className={cn(
+                  "group relative py-1 text-sm font-medium transition-colors duration-200 hover:text-navy-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
+                  isActive ? "text-navy-900" : "text-ink-600",
+                )}
+              >
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left bg-gold-500 transition-transform duration-200 group-hover:scale-x-100",
+                    isActive ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center md:flex">
           <a
             href="#contacto"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-sm font-medium text-ivory-50 shadow-sm transition-all duration-200 hover:bg-navy-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50"
+            aria-current={isContactActive ? "true" : undefined}
+            className={cn(
+              "group inline-flex items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-sm font-medium text-ivory-50 shadow-sm transition-all duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
+              isContactActive && "ring-2 ring-gold-500/70 ring-offset-2 ring-offset-ivory-50",
+            )}
           >
             <span>Consultar</span>
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-transform duration-200 group-hover:translate-x-0.5">
@@ -155,23 +208,42 @@ export function Navbar() {
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-x-0 top-full z-50 border-b border-gold-500/20 bg-navy-900 text-ivory-50 shadow-[0_24px_50px_rgba(8,18,30,0.45)] md:hidden"
             >
-              <div className="mx-auto flex max-w-7xl flex-col px-5 pt-5 pb-6">
+              <div className="mx-auto flex w-full max-w-7xl flex-col px-5 pt-5 pb-6 sm:px-8 lg:px-10">
                 <ul className="flex flex-col divide-y divide-ivory-50/10">
-                  {NAV_LINKS.map((link) => (
-                    <li key={link.href}>
-                      <a
-                        href={link.href}
-                        onClick={closeMenu}
-                        className="flex items-center justify-between py-3.5 text-base font-medium text-ivory-50 transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
-                      >
-                        <span>{link.label}</span>
-                        <ArrowRight
-                          className="h-4 w-4 text-gold-500/80"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    </li>
-                  ))}
+                  {NAV_LINKS.map((link) => {
+                    const isActive = activeSection === link.href.slice(1);
+
+                    return (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          onClick={closeMenu}
+                          aria-current={isActive ? "true" : undefined}
+                          className={cn(
+                            "flex items-center justify-between py-3.5 text-base font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none",
+                            isActive
+                              ? "text-gold-200"
+                              : "text-ivory-50 hover:text-gold-200",
+                          )}
+                        >
+                          <span className="flex items-center gap-3">
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "h-1.5 w-1.5 rounded-full bg-gold-500 transition-opacity duration-200",
+                                isActive ? "opacity-100" : "opacity-0",
+                              )}
+                            />
+                            <span>{link.label}</span>
+                          </span>
+                          <ArrowRight
+                            className="h-4 w-4 text-gold-500/80"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </li>
+                    );
+                  })}
                 </ul>
 
                 <div className="mt-5 flex flex-col gap-3">
@@ -193,7 +265,11 @@ export function Navbar() {
                   <a
                     href="#contacto"
                     onClick={closeMenu}
-                    className="inline-flex w-full items-center justify-between rounded-full border border-ivory-50/20 bg-ivory-50 py-2 pr-2 pl-5 text-sm font-semibold text-navy-900 transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500"
+                    aria-current={isContactActive ? "true" : undefined}
+                    className={cn(
+                      "inline-flex w-full items-center justify-between rounded-full border border-ivory-50/20 bg-ivory-50 py-2 pr-2 pl-5 text-sm font-semibold text-navy-900 transition-colors hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none",
+                      isContactActive && "ring-2 ring-gold-500",
+                    )}
                   >
                     <span>Consultar</span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gold-500 text-navy-950">

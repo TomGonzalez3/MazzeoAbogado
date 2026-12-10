@@ -13,32 +13,16 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative overflow-x-clip bg-ivory-100 scroll-mt-20"
     >
-      {/* Desktop full-bleed Oxford Navy left split panel with subtle curved edge */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 hidden overflow-hidden rounded-tr-[52px] bg-navy-900 lg:block lg:w-[calc(50%+76px)] xl:w-[calc(50%+98px)]"
-      >
-        <Image
-          src={siteConfig.images.heroTexture}
-          alt=""
-          fill
-          priority
-          sizes="60vw"
-          className="object-cover object-right opacity-28 mix-blend-luminosity"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/86 to-navy-900/72" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-navy-950/35" />
-        <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/35 via-gold-500/15 to-transparent" />
-      </div>
-
-      <div className="relative mx-auto max-w-7xl lg:px-8">
+      {/* Desktop full-bleed Oxford Navy backdrop lives inside the 7/12 column so the
+          Navy/Parchment seam always matches the grid boundary at any viewport width. */}
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:min-h-[630px] lg:grid-cols-12 xl:min-h-[675px]">
           {/* Left column: editorial statement & pill CTAs */}
-          <div className="relative overflow-hidden bg-navy-900 px-5 pt-12 pb-14 sm:px-8 sm:pt-16 sm:pb-16 lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:overflow-visible lg:bg-transparent lg:px-0 lg:py-20 lg:pr-14 xl:py-24 xl:pr-16">
-            {/* Mobile-only dark texture layer */}
+          <div className="relative pt-12 pb-14 sm:pt-16 sm:pb-16 lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:py-20 lg:pr-14 xl:py-24 xl:pr-16">
+            {/* Mobile-only dark texture layer, extended to the viewport edges */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 lg:hidden"
+              className="pointer-events-none absolute inset-y-0 -right-5 -left-5 overflow-hidden bg-navy-900 sm:-right-8 sm:-left-8 lg:hidden"
             >
               <Image
                 src={siteConfig.images.heroTexture}
@@ -48,6 +32,24 @@ export function HeroSection() {
                 className="object-cover object-right-bottom opacity-22 mix-blend-luminosity"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-navy-950/88 via-navy-900/82 to-navy-950/92" />
+            </div>
+
+            {/* Desktop Oxford Navy panel anchored to the column's right edge */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 -left-[100vw] overflow-hidden rounded-tr-[52px] bg-navy-900"
+            >
+              <Image
+                src={siteConfig.images.heroTexture}
+                alt=""
+                fill
+                priority
+                sizes="60vw"
+                className="object-cover object-right opacity-28 mix-blend-luminosity"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/86 to-navy-900/72" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-navy-950/35" />
+              <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/35 via-gold-500/15 to-transparent" />
             </div>
 
             <motion.div
@@ -112,7 +114,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: editorial studio portrait on matching warm parchment */}
-          <div className="relative bg-ivory-100 px-5 py-8 sm:px-8 sm:py-10 lg:col-span-5 lg:flex lg:items-stretch lg:bg-transparent lg:p-0">
+          <div className="relative bg-ivory-100 py-8 sm:py-10 lg:col-span-5 lg:flex lg:items-stretch lg:bg-transparent lg:p-0">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}

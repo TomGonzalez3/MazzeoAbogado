@@ -15,18 +15,7 @@ export function FaqSection() {
       id="preguntas"
       className="scroll-mt-20 border-y border-ivory-200/80 bg-ivory-100 py-20 lg:py-28"
     >
-      <style>{`
-        @keyframes faq-accordion-down {
-          from { height: 0; opacity: 0; }
-          to { height: var(--radix-accordion-content-height); opacity: 1; }
-        }
-        @keyframes faq-accordion-up {
-          from { height: var(--radix-accordion-content-height); opacity: 1; }
-          to { height: 0; opacity: 0; }
-        }
-      `}</style>
-
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-8">
+      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
             <span aria-hidden="true" className="h-px w-8 bg-gold-500" />

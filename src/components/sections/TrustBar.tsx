@@ -20,7 +20,7 @@ export function TrustBar() {
       aria-label="Pilares del estudio"
       className="border-y border-ivory-200 bg-ivory-50"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 divide-y divide-ivory-200 md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {siteConfig.trustPillars.map((pillar, index) => {
             const Icon = TRUST_ICONS[pillar.iconName];
@@ -37,7 +37,8 @@ export function TrustBar() {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 className={cn(
-                  "flex items-start gap-4 py-6 md:px-6 md:py-7 lg:px-7 lg:py-8",
+                  "flex items-start gap-4 py-6 md:py-7 lg:px-7 lg:py-8",
+                  index % 2 === 0 ? "md:pl-0 md:pr-6" : "md:pl-6 md:pr-0",
                   index % 2 === 1 && "md:border-l md:border-ivory-200 lg:border-l-0",
                   index >= 2 && "md:border-t md:border-ivory-200 lg:border-t-0",
                   index === 0 && "lg:pl-0",

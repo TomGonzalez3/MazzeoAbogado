@@ -14,7 +14,7 @@ export function AboutSection() {
       aria-labelledby="about-heading"
       className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Editorial architectural photo column */}
           <motion.div
