@@ -1,0 +1,67 @@
+name: Deploy Mazzeo Landing
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mazzeo-landing
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy static site
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://estudiomazzeo.com.ar' }}
+      VPS_HOST: ${{ secrets.VPS_HOST }}
+      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+      VPS_USER: ${{ secrets.VPS_USER || 'deploy' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build static export
+        run: npm run build
+
+      - name: Configure SSH
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy to Oracle Cloud VPS
+        if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' }}
+        run: |
+          trap 'rm -f ~/.ssh/deploy_key' EXIT
+          rsync -avz --delete -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" out/ "${VPS_USER}@${VPS_HOST}:/var/www/mazzeo-abogado/"
+
+      - name: Cleanup SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+      - name: Deploy skipped (missing secrets)
+        if: ${{ env.VPS_HOST == '' || env.VPS_SSH_KEY == '' }}
+        run: |
+          echo "::notice::Faltan los secrets VPS_HOST / VPS_SSH_KEY. Se omite el deploy a Oracle Cloud; el build se completó correctamente."
