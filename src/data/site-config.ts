@@ -54,8 +54,8 @@ export const siteConfig = {
     instagramUrl: "https://www.instagram.com/abogadomazzeo/",
     jurisdiction: "CABA y Provincia de Buenos Aires",
     jurisdictionShort: "CABA · PBA",
-    whatsappNumber: "5491100000000",
-    whatsappDisplay: "+54 9 11 0000-0000",
+    whatsappNumber: "5491163517511",
+    whatsappDisplay: "+54 9 11 6351-7511",
     email: "consultas@estudiomazzeo.com.ar",
     hours: "Lunes a Viernes de 9:00 a 18:30 hs · Modalidad presencial y online",
     credentials: {
