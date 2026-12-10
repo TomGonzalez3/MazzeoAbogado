@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #08121E;
+  --navy-900: #0C1A2B;
+  --navy-800: #132840;
+  --gold-500: #C9A96E;
+  --gold-600: #B59254;
+  --gold-200: #E8D9B8;
+  --ivory-50: #FBF9F5;
+  --ivory-100: #F4EFE6;
+  --ivory-200: #E9E1D4;
+  --ink-900: #0F1722;
+  --ink-600: #4A5565;
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-gold-500: var(--gold-500);
+  --color-gold-600: var(--gold-600);
+  --color-gold-200: var(--gold-200);
+  --color-ivory-50: var(--ivory-50);
+  --color-ivory-100: var(--ivory-100);
+  --color-ivory-200: var(--ivory-200);
+  --color-ink-900: var(--ink-900);
+  --color-ink-600: var(--ink-600);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--ivory-50);
+  color: var(--ink-900);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}

@@ -1,0 +1,108 @@
+import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+
+import { siteConfig } from "@/data/site-config";
+
+import "./globals.css";
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://estudiomazzeo.com.ar";
+
+const siteDescription =
+  "Estudio jurídico del Dr. Ezequiel Mazzeo. Asesoramiento y representación en Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones en CABA y Provincia de Buenos Aires. Atención directa, lenguaje claro y seguimiento real de tu caso.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: siteConfig.brand.fullTitle,
+    template: `%s | ${siteConfig.brand.name}`,
+  },
+  description: siteDescription,
+  applicationName: siteConfig.brand.fullTitle,
+  authors: [{ name: siteConfig.brand.name }],
+  creator: siteConfig.brand.name,
+  publisher: siteConfig.brand.name,
+  keywords: [
+    "abogado",
+    "abogado CABA",
+    "abogado Provincia de Buenos Aires",
+    "accidentes de tránsito",
+    "ART",
+    "accidentes laborales",
+    "derecho laboral",
+    "sucesiones",
+    "Ezequiel Mazzeo",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  icons: {
+    icon: "/favicon.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    url: "/",
+    siteName: siteConfig.brand.fullTitle,
+    title: siteConfig.hero.title,
+    description: siteDescription,
+    images: [
+      {
+        url: siteConfig.images.heroLawyer,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.hero.title,
+    description: siteDescription,
+    images: [siteConfig.images.heroLawyer],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  category: "legal",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08121E",
+  colorScheme: "light",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es-AR" className={`${cormorant.variable} ${jakarta.variable}`}>
+      <body className="min-h-dvh bg-ivory-50 font-sans text-ink-900 antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}
