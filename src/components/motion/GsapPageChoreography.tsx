@@ -9,14 +9,6 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 
-const HERO_CASCADE_SELECTORS = [
-  '[data-gsap="hero-badge"]',
-  '[data-gsap="hero-title"]',
-  '[data-gsap="hero-subtitle"]',
-  '[data-gsap="hero-ctas"]',
-  '[data-gsap="hero-hours"]',
-] as const;
-
 export function GsapPageChoreography({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -39,28 +31,46 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         // Reveal only what starts below the first fold. Anything already in the
         // initial viewport (e.g. TrustBar on tall monitors) would otherwise flash
         // 1 -> 0 -> 1 when ScrollTrigger fires on creation right after hydration.
-        const isInInitialViewport = (el: HTMLElement) =>
+        const isInInitialViewport = (el: Element) =>
           el.getBoundingClientRect().top < window.innerHeight * 0.96;
 
         // Immediate above-the-fold Hero editorial entrance
-        const heroEls = {
-          badge: root.querySelector<HTMLElement>('[data-gsap="hero-badge"]'),
-          title: root.querySelector<HTMLElement>('[data-gsap="hero-title"]'),
-          subtitle: root.querySelector<HTMLElement>('[data-gsap="hero-subtitle"]'),
-          ctas: root.querySelector<HTMLElement>('[data-gsap="hero-ctas"]'),
-          hours: root.querySelector<HTMLElement>('[data-gsap="hero-hours"]'),
-        };
-        const heroCascadeTargets = HERO_CASCADE_SELECTORS.map((selector) =>
-          root.querySelector<HTMLElement>(selector)
-        ).filter((el): el is HTMLElement => el !== null);
+        const heroBadge = root.querySelector<HTMLElement>(
+          '[data-gsap="hero-badge"]',
+        );
+        const heroLines = gsap.utils.toArray<HTMLElement>(
+          '[data-gsap="hero-line"]',
+          root,
+        );
+        const heroSubtitle = root.querySelector<HTMLElement>(
+          '[data-gsap="hero-subtitle"]',
+        );
+        const heroCtas = root.querySelector<HTMLElement>(
+          '[data-gsap="hero-ctas"]',
+        );
+        const heroHours = root.querySelector<HTMLElement>(
+          '[data-gsap="hero-hours"]',
+        );
         const heroPortrait = root.querySelector<HTMLElement>(
-          '[data-gsap="hero-portrait"]'
+          '[data-gsap="hero-portrait"]',
         );
 
-        if (heroCascadeTargets.length > 0 || heroPortrait) {
+        const heroCascadeTargets = [
+          heroBadge,
+          heroSubtitle,
+          heroCtas,
+          heroHours,
+        ].filter((el): el is HTMLElement => el !== null);
+
+        if (
+          heroCascadeTargets.length > 0 ||
+          heroLines.length > 0 ||
+          heroPortrait
+        ) {
           // 1. Pin the starting state with GSAP while the CSS guard still holds,
           //    so no frame can paint the SSR content and then hide it.
           gsap.set(heroCascadeTargets, { opacity: 0, y: 14 });
+          gsap.set(heroLines, { yPercent: 105, opacity: 0 });
           if (heroPortrait) {
             gsap.set(heroPortrait, { opacity: 0, y: 14, scale: 1.02 });
           }
@@ -69,78 +79,91 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
           //    with zero frames of visible flash.
           document.documentElement.classList.remove("gsap-preload");
 
-          // 3. Animate to the final state (no `.from()`), title and portrait
-          //    moving together as one composition.
+          // 3. Animate to the final state (no `.from()`): masked headline lines
+          //    rise out of their overflow-hidden wrappers while the portrait
+          //    settles into place as one composition.
           const tl = gsap.timeline({
             defaults: { ease: EDITORIAL_EASE },
           });
 
-          if (heroEls.badge) {
+          if (heroBadge) {
             tl.to(
-              heroEls.badge,
+              heroBadge,
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.5,
                 clearProps: "transform,opacity",
               },
-              0
+              0,
             );
           }
 
-          const titleAndPortrait = [heroEls.title, heroPortrait].filter(
-            (el): el is HTMLElement => el !== null
-          );
-          if (titleAndPortrait.length > 0) {
+          if (heroLines.length > 0) {
             tl.to(
-              titleAndPortrait,
+              heroLines,
+              {
+                y: 0,
+                yPercent: 0,
+                opacity: 1,
+                stagger: 0.09,
+                duration: 0.85,
+                clearProps: "transform,opacity",
+              },
+              0.04,
+            );
+          }
+
+          if (heroPortrait) {
+            tl.to(
+              heroPortrait,
               {
                 y: 0,
                 scale: 1,
                 opacity: 1,
-                duration: 0.65,
-                clearProps: "transform,opacity",
+                duration: 0.9,
+                clearProps: "transform,opacity,scale",
               },
-              0.04
+              0.06,
             );
           }
 
-          if (heroEls.subtitle) {
+          if (heroSubtitle) {
             tl.to(
-              heroEls.subtitle,
+              heroSubtitle,
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.55,
                 clearProps: "transform,opacity",
               },
-              0.1
+              0.34,
             );
           }
 
-          if (heroEls.ctas) {
+          if (heroCtas) {
             tl.to(
-              heroEls.ctas,
+              heroCtas,
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.55,
                 clearProps: "transform,opacity",
               },
-              0.16
+              0.42,
             );
           }
 
-          if (heroEls.hours) {
+          if (heroHours) {
             tl.to(
-              heroEls.hours,
+              heroHours,
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.55,
                 clearProps: "transform,opacity",
               },
-              0.22
+              0.5,
             );
           }
         } else {
@@ -170,7 +193,51 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                   start: "top 88%",
                   once: true,
                 },
-              }
+              },
+            );
+          });
+
+        // Masked section headlines: the inner span rises out of its clip box.
+        gsap.utils
+          .toArray<HTMLElement>('[data-gsap="mask-reveal"]', root)
+          .forEach((el) => {
+            if (isInInitialViewport(el)) {
+              return;
+            }
+            gsap.from(el, {
+              yPercent: 105,
+              duration: 0.8,
+              ease: EDITORIAL_EASE,
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 90%",
+                once: true,
+              },
+            });
+          });
+
+        // Thin rules that draw themselves in from the left.
+        gsap.utils
+          .toArray<HTMLElement>('[data-gsap="draw-line"]', root)
+          .forEach((el) => {
+            if (isInInitialViewport(el)) {
+              return;
+            }
+            gsap.fromTo(
+              el,
+              { scaleX: 0, transformOrigin: "left center" },
+              {
+                scaleX: 1,
+                duration: 0.75,
+                ease: EDITORIAL_EASE,
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top 92%",
+                  once: true,
+                },
+              },
             );
           });
 
@@ -204,7 +271,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             }
             const items = gsap.utils.toArray<HTMLElement>(
               '[data-gsap="stagger-item"]',
-              group
+              group,
             );
             if (items.length === 0) {
               return;
@@ -225,41 +292,68 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             });
           });
 
-        gsap.utils
-          .toArray<HTMLElement>('[data-gsap="about-frame"]', root)
-          .forEach((el) => {
-            gsap.from(el, {
-              x: -10,
-              y: -10,
-              opacity: 0,
-              duration: 0.75,
-              ease: EDITORIAL_EASE,
-              clearProps: "transform",
-              scrollTrigger: {
-                trigger: el,
-                start: "top 85%",
-                once: true,
-              },
-            });
-          });
+        // Coverage map: the province outline draws itself, then the graticule
+        // and the fill fade in. Elements keep their final state by default, so
+        // reduced motion (or a skipped trigger) never leaves the map invisible.
+        const coverageSection = root.querySelector<HTMLElement>("#cobertura");
+        const mapTrigger = coverageSection ?? root;
 
-        gsap.utils
-          .toArray<HTMLElement>('[data-gsap="about-seal"]', root)
-          .forEach((el) => {
-            gsap.from(el, {
-              y: 16,
-              opacity: 0,
-              duration: 0.65,
-              delay: 0.15,
+        if (!isInInitialViewport(mapTrigger)) {
+          const mapOutline = root.querySelector<SVGPathElement>(
+            '[data-gsap="map-draw"]',
+          );
+          if (mapOutline) {
+            gsap.fromTo(
+              mapOutline,
+              { strokeDashoffset: 100 },
+              {
+                strokeDashoffset: 0,
+                duration: 1.5,
+                ease: "power2.inOut",
+                scrollTrigger: {
+                  trigger: mapTrigger,
+                  start: "top 78%",
+                  once: true,
+                },
+              },
+            );
+          }
+
+          const mapFill = gsap.utils.toArray<SVGPathElement>(
+            '[data-gsap="map-fill"]',
+            root,
+          );
+          if (mapFill.length > 0) {
+            gsap.from(mapFill, {
+              opacity: 0.25,
+              duration: 1.2,
               ease: EDITORIAL_EASE,
-              clearProps: "transform",
               scrollTrigger: {
-                trigger: el,
-                start: "top 88%",
+                trigger: mapTrigger,
+                start: "top 78%",
                 once: true,
               },
             });
-          });
+          }
+
+          const mapGrid = gsap.utils.toArray<SVGGElement>(
+            '[data-gsap="map-grid"]',
+            root,
+          );
+          if (mapGrid.length > 0) {
+            gsap.from(mapGrid, {
+              opacity: 0,
+              duration: 1,
+              delay: 0.2,
+              ease: EDITORIAL_EASE,
+              scrollTrigger: {
+                trigger: mapTrigger,
+                start: "top 78%",
+                once: true,
+              },
+            });
+          }
+        }
 
         // Footer editorial headline
         gsap.utils
@@ -287,8 +381,12 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         return () => {
           document.documentElement.classList.remove("gsap-preload");
           gsap.set(
-            [...heroCascadeTargets, ...(heroPortrait ? [heroPortrait] : [])],
-            { clearProps: "transform,opacity,scale" }
+            [
+              ...heroCascadeTargets,
+              ...heroLines,
+              ...(heroPortrait ? [heroPortrait] : []),
+            ],
+            { clearProps: "transform,opacity,scale" },
           );
         };
       });
@@ -299,10 +397,10 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         () => {
           const heroSection = root.querySelector<HTMLElement>("#inicio");
           const heroTexture = root.querySelector<HTMLElement>(
-            '[data-gsap="hero-texture-parallax"]'
+            '[data-gsap="hero-texture-parallax"]',
           );
           const heroPortraitParallax = root.querySelector<HTMLElement>(
-            '[data-gsap="hero-portrait-parallax"]'
+            '[data-gsap="hero-portrait-parallax"]',
           );
 
           if (heroTexture) {
@@ -318,16 +416,18 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                   end: "bottom top",
                   scrub: true,
                 },
-              }
+              },
             );
           }
 
+          // Keep the torso anchored at the section foot while it climbs in front
+          // of the top bar: a tiny downward drift avoids a gap under the cut-out.
           if (heroPortraitParallax) {
             gsap.fromTo(
               heroPortraitParallax,
               { yPercent: 0 },
               {
-                yPercent: 4,
+                yPercent: 3,
                 ease: "none",
                 scrollTrigger: {
                   trigger: heroSection ?? heroPortraitParallax,
@@ -335,30 +435,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                   end: "bottom top",
                   scrub: true,
                 },
-              }
+              },
             );
           }
-
-          // Process timeline scrubbed connector line (desktop only)
-          const processSection = root.querySelector<HTMLElement>("#proceso");
-          gsap.utils
-            .toArray<HTMLElement>('[data-gsap="process-line"]', root)
-            .forEach((el) => {
-              gsap.fromTo(
-                el,
-                { scaleX: 0, transformOrigin: "left center" },
-                {
-                  scaleX: 1,
-                  ease: "none",
-                  scrollTrigger: {
-                    trigger: processSection ?? el,
-                    start: "top 75%",
-                    end: "center 45%",
-                    scrub: 0.6,
-                  },
-                }
-              );
-            });
 
           // About section architectural parallax (desktop only)
           gsap.utils
@@ -377,17 +456,17 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                     end: "bottom top",
                     scrub: true,
                   },
-                }
+                },
               );
             });
-        }
+        },
       );
 
       return () => {
         mm.revert();
       };
     },
-    { scope: rootRef }
+    { scope: rootRef },
   );
 
   useEffect(() => {

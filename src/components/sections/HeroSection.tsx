@@ -9,15 +9,18 @@ export function HeroSection() {
   const portraitAlt = `Dr. ${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`;
 
   return (
+    // No z-index, transform, opacity or isolation here: this section must stay
+    // outside the stacking context game so the cut-out portrait (z-40) can pass
+    // in front of the fixed Navbar (z-30) while scrolling.
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative scroll-mt-20 overflow-x-clip bg-ivory-100"
+      className="relative scroll-mt-[68px] overflow-x-clip bg-ivory-100"
     >
-      {/* Desktop: architectural texture on the light half of the composition */}
+      {/* Desktop: architectural texture on the ivory half of the composition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 left-[56%] hidden overflow-hidden lg:block"
+        className="pointer-events-none absolute inset-y-0 right-0 left-[56%] z-0 hidden overflow-hidden lg:block"
       >
         <Image
           src={siteConfig.images.aboutTribunales}
@@ -30,10 +33,12 @@ export function HeroSection() {
         <div className="absolute inset-0 bg-gradient-to-t from-ivory-100/70 via-transparent to-ivory-100/40" />
       </div>
 
-      {/* Desktop: asymmetric navy panel on the left */}
+      {/* Desktop: asymmetric navy panel on the left. Full bleed from the very
+          top so it reads as one continuous surface with the top bar instead of
+          a floating card. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[57%] overflow-hidden bg-navy-900 lg:block lg:rounded-tr-[44px] xl:w-[56%]"
+        className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[57%] overflow-hidden bg-navy-900 lg:block xl:w-[56%]"
       >
         <Image
           src={siteConfig.images.heroTexture}
@@ -48,14 +53,16 @@ export function HeroSection() {
         <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/40 via-gold-500/15 to-transparent" />
       </div>
 
-      {/* Desktop: cut-out portrait breaking the split */}
+      {/* Desktop: cut-out portrait breaking the split, above the top bar. The
+          bottom mask dissolves the torso into the composition instead of
+          slicing it against the straight edge of the next section. */}
       <div
         data-gsap="hero-portrait"
-        className="pointer-events-none absolute bottom-0 left-[47%] z-10 hidden aspect-[692/995] h-[84%] select-none lg:block xl:left-[49%] xl:h-[88%]"
+        className="pointer-events-none absolute bottom-0 left-[50%] z-40 hidden aspect-[692/995] h-[82%] select-none lg:block xl:left-[50%] xl:h-[85%]"
       >
         <div
           data-gsap="hero-portrait-parallax"
-          className="relative size-full"
+          className="relative size-full [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
         >
           <Image
             src={siteConfig.images.heroLawyerCutout}
@@ -63,32 +70,47 @@ export function HeroSection() {
             fill
             priority
             sizes="(min-width: 1024px) 36vw, 320px"
-            className="object-contain object-bottom drop-shadow-[0_24px_48px_rgba(6,16,30,0.28)]"
+            className="object-contain object-bottom"
           />
         </div>
       </div>
 
-      <div className="relative z-20">
+      <div className="relative z-10">
         <div className="bg-navy-900 lg:bg-transparent">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-            <div className="relative pt-24 pb-14 sm:pt-28 lg:max-w-[52%] lg:pt-28 lg:pb-20 xl:max-w-[50%] xl:pt-32">
-              <p
-                data-gsap="hero-badge"
-                className="inline-flex max-w-full items-center rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-2 text-center text-[10px] leading-[1.5] font-medium tracking-[0.14em] text-gold-200 uppercase sm:py-1.5 sm:text-[11px] sm:tracking-[0.16em]"
-              >
-                CABA · Provincia de Buenos Aires · Atención directa
-              </p>
+            <div className="relative pt-24 pb-14 sm:pt-28 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
+              <div data-gsap="hero-badge" className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 bg-gold-500/80"
+                />
+                <span className="text-[11px] font-medium tracking-[0.2em] text-gold-200/85 uppercase">
+                  CABA · Provincia de Buenos Aires
+                </span>
+              </div>
 
               <h1
                 id="hero-heading"
-                data-gsap="hero-title"
-                className="mt-7 font-serif text-[2.65rem] leading-[1.03] font-normal tracking-[-0.02em] text-ivory-50 sm:text-5xl lg:text-[4rem] xl:text-[4.55rem]"
+                className="mt-7 font-serif text-[3.1rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
               >
-                Defensa legal
-                <br />
-                clara y directa
-                <br />
-                <span className="italic text-gold-500">en tu caso.</span>
+                <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                  <span data-gsap="hero-line" className="block">
+                    Defensa legal
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                  <span data-gsap="hero-line" className="block">
+                    clara y directa
+                  </span>
+                </span>
+                <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
+                  <span
+                    data-gsap="hero-line"
+                    className="block italic text-gold-500"
+                  >
+                    en tu caso.
+                  </span>
+                </span>
               </h1>
 
               <p
@@ -159,7 +181,7 @@ export function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/50 via-ivory-100/70 to-ivory-100/95" />
           </div>
 
-          <div className="relative flex w-full items-end justify-center">
+          <div className="relative flex w-full items-end justify-center [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
             <Image
               src={siteConfig.images.heroLawyerCutout}
               alt={portraitAlt}

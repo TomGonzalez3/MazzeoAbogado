@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 
 import { siteConfig } from "@/data/site-config";
 
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
   style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-serif",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const instrumentSans = Instrument_Sans({
   weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
 });
@@ -102,7 +102,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-AR"
-      className={`${cormorant.variable} ${jakarta.variable}`}
+      className={`${instrumentSerif.variable} ${instrumentSans.variable}`}
       suppressHydrationWarning
     >
       <head>

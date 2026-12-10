@@ -80,11 +80,14 @@ html.lenis-active {
   }
 }
 
-/* Pre-hydration guard for the Hero entrance: hides the six choreographed Hero
+/* Pre-hydration guard for the Hero entrance: hides the above-the-fold hero
    elements before the first paint so GSAP starts from a known state instead of
    flashing SSR `opacity: 1` content. The animation is a failsafe: if JS never
    runs, the elements still become visible on their own. Never applied to the
-   parallax layers (`hero-texture-parallax`, `hero-portrait-parallax`). */
+   parallax layers (`hero-texture-parallax`, `hero-portrait-parallax`) nor to
+   `[data-gsap="mask-reveal"]`: those live below the fold and are animated by
+   ScrollTrigger, so hiding them here would leave them invisible when the
+   reduced-motion branch skips GSAP entirely. */
 @keyframes gsap-preload-failsafe {
   to {
     opacity: 1;
@@ -93,7 +96,7 @@ html.lenis-active {
 }
 
 html.gsap-preload [data-gsap="hero-badge"],
-html.gsap-preload [data-gsap="hero-title"],
+html.gsap-preload [data-gsap="hero-line"],
 html.gsap-preload [data-gsap="hero-subtitle"],
 html.gsap-preload [data-gsap="hero-ctas"],
 html.gsap-preload [data-gsap="hero-hours"],
@@ -101,6 +104,36 @@ html.gsap-preload [data-gsap="hero-portrait"] {
   opacity: 0;
   transform: translateY(14px);
   animation: gsap-preload-failsafe 0.35s ease-out 1.4s forwards;
+}
+
+/* Soft heartbeat on the CABA marker of the coverage map. */
+@keyframes caba-pulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.caba-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: caba-pulse 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caba-pulse-ring {
+    animation: none;
+    opacity: 0.35;
+    transform: none;
+  }
 }
 
 @keyframes faq-accordion-down {

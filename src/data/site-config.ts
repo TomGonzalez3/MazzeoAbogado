@@ -67,7 +67,7 @@ export const siteConfig = {
   images: {
     heroLawyer: "/images/hero-lawyer.png",
     heroLawyerCutout: "/images/hero-lawyer-cutout.png",
-    aboutLawyerOffice: "/images/about-lawyer-office.png",
+    aboutLawyerOffice: "",
     heroTexture: "/images/hero-texture-justice.png",
     aboutTribunales: "/images/about-tribunales.png",
   },
@@ -116,6 +116,7 @@ export const siteConfig = {
     eyebrow: "Sobre mí",
     title: "Cercanía, estrategia y criterio legal.",
     compactTitle: "Hablás directo con quien lleva tu caso.",
+    showOfficePhoto: false,
     compactBio:
       "Atiendo personalmente cada expediente en CABA y Provincia de Buenos Aires. Te explico tus opciones en palabras simples, defino con vos el reclamo que conviene y te mantengo al tanto de cada avance.",
     lead: "Soy Ezequiel Mazzeo, abogado dedicado a acompañar a personas y familias cuando necesitan respuestas claras y un profesional presente.",
@@ -288,7 +289,7 @@ export const siteConfig = {
   },
   sections: {
     trustBar: false,
-    fullProcess: true,
+    fullProcess: false,
     fullAbout: true,
     fullFaq: true,
   },

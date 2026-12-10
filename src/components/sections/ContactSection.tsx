@@ -250,12 +250,15 @@ export function ContactSection({
               Contacto directo
             </p>
 
-            <h2
-              id="contact-heading"
-              className="mt-4 font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
-            >
-              Contame <span className="italic text-gold-600">tu caso</span>
-            </h2>
+            <div className="mt-4 overflow-hidden pb-[0.08em]">
+              <h2
+                id="contact-heading"
+                data-gsap="mask-reveal"
+                className="font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
+              >
+                Contame <span className="italic text-gold-600">tu caso</span>
+              </h2>
+            </div>
 
             <p className="mt-5 max-w-md text-base leading-relaxed text-ink-600">
               Escribime por WhatsApp o prepará tu mensaje acá. La primera

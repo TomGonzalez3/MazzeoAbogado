@@ -14,7 +14,6 @@ import { CoverageSection } from "@/components/sections/CoverageSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PracticeAreasSection } from "@/components/sections/PracticeAreasSection";
-import { ProcessBandSection } from "@/components/sections/ProcessBandSection";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { siteConfig, type PracticeAreaId } from "@/data/site-config";
 
@@ -39,7 +38,6 @@ export function LandingPageClient() {
               <PracticeAreasSection
                 onSelectArea={(areaId) => setSelectedArea(areaId)}
               />
-              <ProcessBandSection />
               <CoverageSection />
               <FaqSection />
               <ContactSection

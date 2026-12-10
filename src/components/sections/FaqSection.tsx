@@ -41,20 +41,20 @@ export function FaqSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-4 text-center font-serif text-[5.5rem] leading-none text-navy-900/[0.035] select-none sm:top-6 sm:text-[7rem] lg:text-[8.5rem]"
       >
-        DUDAS
+        CONSULTAS
       </p>
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
-          <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
-            Preguntas frecuentes
-          </p>
-          <h2
-            id="faq-heading"
-            className="mt-4 font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.5rem]"
-          >
-            Preguntas <span className="italic text-gold-500">frecuentes</span>
-          </h2>
+          <div className="overflow-hidden pb-[0.08em]">
+            <h2
+              id="faq-heading"
+              data-gsap="mask-reveal"
+              className="font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.5rem]"
+            >
+              Preguntas <span className="italic text-gold-500">frecuentes</span>
+            </h2>
+          </div>
         </div>
 
         <Accordion.Root

@@ -1,3 +1,5 @@
+"use client";
+
 import type { SVGProps } from "react";
 
 /**
@@ -15,21 +17,132 @@ const CABA =
 const GRID_X = [85.8, 127.5, 169.3, 211.1, 252.8, 294.6, 336.4];
 const GRID_Y = [66.4, 118.3, 170.3, 222.2, 274.2, 326.1, 378.1, 430];
 
-const CABA_X = 276;
-const CABA_Y = 98.3;
-const LA_PLATA_X = 296.5;
-const LA_PLATA_Y = 114.2;
+/**
+ * Proyección verificada con Python sobre la retícula del mapa
+ * (Δx = 41.7667 px/grado de longitud, Δy = 51.9429 px/grado de latitud,
+ * origen CABA -58.3816 / -34.6037 → 276.0 / 98.3):
+ *
+ *   caba        -58.3816 -34.6037 → 276.0  98.3   (enclave)
+ *   laplata     -57.9545 -34.9214 → 293.84 114.80 (dentro del contorno)
+ *   junin       -60.9490 -34.5850 → 168.77  97.33 (dentro del contorno)
+ *   mardelplata -57.5570 -38.0050 → 310.44 274.97 (costa atlántica, dentro)
+ *   bahiablanca -62.2660 -38.7190 → 113.76 312.06 (dentro del contorno)
+ */
+export type ZoneId =
+  | "caba"
+  | "laplata"
+  | "junin"
+  | "mardelplata"
+  | "bahiablanca";
+
+export interface CoverageZone {
+  id: ZoneId;
+  name: string;
+  regionLabel: string;
+  detail: string;
+  x: number;
+  y: number;
+  labelX: number;
+  labelY: number;
+  labelAnchor: "start" | "middle" | "end";
+}
+
+export const CABA_ZONE: CoverageZone = {
+  id: "caba",
+  name: "CABA",
+  regionLabel: "Ciudad Autónoma de Buenos Aires",
+  detail:
+    "Fuero local y trato directo: consultas presenciales o por videollamada, coordinadas el mismo día hábil.",
+  x: 276.0,
+  y: 98.3,
+  labelX: 254,
+  labelY: 101.5,
+  labelAnchor: "end",
+};
+
+export const COVERAGE_ZONES: readonly CoverageZone[] = [
+  CABA_ZONE,
+  {
+    id: "laplata",
+    name: "La Plata",
+    regionLabel: "Capital provincial y Conurbano Sur",
+    detail:
+      "Departamentos judiciales de la capital y del sur del Conurbano, con seguimiento del expediente online.",
+    x: 293.8,
+    y: 114.8,
+    labelX: 287,
+    labelY: 126,
+    labelAnchor: "end",
+  },
+  {
+    id: "junin",
+    name: "Junín",
+    regionLabel: "Norte bonaerense",
+    detail:
+      "Reclamos por accidentes, ART y sucesiones en los departamentos judiciales del norte de la Provincia.",
+    x: 168.8,
+    y: 97.3,
+    labelX: 168.8,
+    labelY: 88,
+    labelAnchor: "middle",
+  },
+  {
+    id: "mardelplata",
+    name: "Mar del Plata",
+    regionLabel: "Costa Atlántica",
+    detail:
+      "Casos de la Costa Atlántica sin viajes: reuniones virtuales y respuesta directa por WhatsApp.",
+    x: 310.4,
+    y: 275,
+    labelX: 303,
+    labelY: 286,
+    labelAnchor: "end",
+  },
+  {
+    id: "bahiablanca",
+    name: "Bahía Blanca",
+    regionLabel: "Sur bonaerense",
+    detail:
+      "Atención para el sur de la Provincia, con la misma coordinación presencial o remota según el caso.",
+    x: 113.8,
+    y: 312.1,
+    labelX: 113.8,
+    labelY: 302,
+    labelAnchor: "middle",
+  },
+];
+
+/** Curva suave desde CABA hasta la zona activa. */
+function connectorPath(from: CoverageZone, to: CoverageZone): string {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy) || 1;
+  const midX = (from.x + to.x) / 2;
+  const midY = (from.y + to.y) / 2;
+  const bend = Math.min(length * 0.24, 30);
+  const controlX = midX + (-dy / length) * bend;
+  const controlY = midY + (dx / length) * bend;
+
+  return `M${from.x} ${from.y} Q${controlX.toFixed(1)} ${controlY.toFixed(1)} ${to.x} ${to.y}`;
+}
 
 export function BuenosAiresMap({
+  activeZone = "caba",
+  onSelectZone,
   className,
   ...props
-}: SVGProps<SVGSVGElement>) {
+}: SVGProps<SVGSVGElement> & {
+  activeZone?: ZoneId;
+  onSelectZone?: (id: ZoneId) => void;
+}) {
+  const activeTarget = COVERAGE_ZONES.find((zone) => zone.id === activeZone);
+
   return (
     <svg
       viewBox="0 0 420 460"
       xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Mapa de cobertura en Ciudad Autónoma de Buenos Aires y Provincia de Buenos Aires"
+      role="group"
+      aria-label="Mapa interactivo de cobertura en Ciudad Autónoma de Buenos Aires y Provincia de Buenos Aires"
       className={className}
       {...props}
     >
@@ -41,7 +154,7 @@ export function BuenosAiresMap({
         </radialGradient>
       </defs>
 
-      <g aria-hidden="true">
+      <g aria-hidden="true" data-gsap="map-grid">
         {GRID_X.map((x) => (
           <line
             key={`meridian-${x}`}
@@ -68,88 +181,35 @@ export function BuenosAiresMap({
         ))}
       </g>
 
+      <path d={PROVINCIA} fill="#0F203A" data-gsap="map-fill" />
       <path
         d={PROVINCIA}
-        fill="#0F203A"
+        fill="none"
         stroke="#C59B5F"
         strokeOpacity="0.55"
         strokeWidth="1.25"
         strokeLinejoin="round"
+        pathLength={100}
+        strokeDasharray="100"
+        data-gsap="map-draw"
       />
 
-      <circle
-        cx={CABA_X}
-        cy={CABA_Y}
-        r="26"
-        fill="url(#mz-map-caba-halo)"
-      />
-
-      <path
-        d={CABA}
-        fill="#E7D2AF"
-        stroke="#C59B5F"
-        strokeOpacity="0.7"
-        strokeWidth="0.6"
-        strokeLinejoin="round"
-      />
-
-      <circle
-        cx={CABA_X}
-        cy={CABA_Y}
-        r="3.4"
-        fill="none"
-        stroke="#E7D2AF"
-        strokeOpacity="0.55"
-        strokeWidth="0.6"
-      />
-      <circle cx={CABA_X} cy={CABA_Y} r="1.5" fill="#FFF4DE" />
+      {activeTarget && activeTarget.id !== "caba" && (
+        <path
+          d={connectorPath(CABA_ZONE, activeTarget)}
+          fill="none"
+          stroke="#C59B5F"
+          strokeOpacity="0.85"
+          strokeWidth="0.9"
+          strokeDasharray="3 3"
+          strokeLinecap="round"
+        />
+      )}
 
       <g
         style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
         aria-hidden="true"
       >
-        <line
-          x1={258}
-          y1={99.2}
-          x2={270}
-          y2={98.3}
-          stroke="#E7D2AF"
-          strokeOpacity="0.45"
-          strokeWidth="0.6"
-        />
-        <text
-          x={254}
-          y={101.5}
-          textAnchor="end"
-          fontSize="8.5"
-          letterSpacing="1.6"
-          fill="#E7D2AF"
-          fillOpacity="0.92"
-        >
-          CABA
-        </text>
-
-        <circle
-          cx={LA_PLATA_X}
-          cy={LA_PLATA_Y}
-          r="1.3"
-          fill="none"
-          stroke="#C59B5F"
-          strokeOpacity="0.5"
-          strokeWidth="0.5"
-        />
-        <text
-          x={290}
-          y={117}
-          textAnchor="end"
-          fontSize="6.5"
-          letterSpacing="1.3"
-          fill="#C59B5F"
-          fillOpacity="0.62"
-        >
-          LA PLATA
-        </text>
-
         <text
           x={188}
           y={226}
@@ -173,6 +233,135 @@ export function BuenosAiresMap({
           BUENOS AIRES
         </text>
       </g>
+
+      <circle cx={CABA_ZONE.x} cy={CABA_ZONE.y} r="26" fill="url(#mz-map-caba-halo)" />
+      <circle
+        cx={CABA_ZONE.x}
+        cy={CABA_ZONE.y}
+        r="16"
+        fill="none"
+        stroke="#C59B5F"
+        strokeOpacity="0.45"
+        strokeWidth="0.7"
+        className="caba-pulse-ring"
+        aria-hidden="true"
+      />
+
+      <path
+        d={CABA}
+        fill="#E7D2AF"
+        stroke="#C59B5F"
+        strokeOpacity="0.7"
+        strokeWidth="0.6"
+        strokeLinejoin="round"
+      />
+
+      <g
+        style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+        aria-hidden="true"
+      >
+        {COVERAGE_ZONES.map((zone) => {
+          const isActive = zone.id === activeZone;
+
+          return (
+            <g key={`${zone.id}-leader`}>
+              {zone.id === "caba" && (
+                <line
+                  x1={258}
+                  y1={99.2}
+                  x2={270}
+                  y2={98.3}
+                  stroke="#E7D2AF"
+                  strokeOpacity="0.45"
+                  strokeWidth="0.6"
+                />
+              )}
+              <text
+                x={zone.labelX}
+                y={zone.labelY}
+                textAnchor={zone.labelAnchor}
+                fontSize={zone.id === "caba" ? 8.5 : 6.5}
+                letterSpacing={zone.id === "caba" ? 1.6 : 1.3}
+                fill={isActive ? "#E7D2AF" : "#C59B5F"}
+                fillOpacity={isActive ? 0.95 : zone.id === "caba" ? 0.92 : 0.62}
+              >
+                {zone.name.toUpperCase()}
+              </text>
+            </g>
+          );
+        })}
+      </g>
+
+      {COVERAGE_ZONES.map((zone) => {
+        const isActive = zone.id === activeZone;
+        const isCaba = zone.id === "caba";
+
+        return (
+          <g
+            key={zone.id}
+            role="button"
+            tabIndex={0}
+            aria-label={`${zone.name} — ${zone.regionLabel}`}
+            aria-pressed={isActive}
+            onClick={() => onSelectZone?.(zone.id)}
+            onMouseEnter={() => onSelectZone?.(zone.id)}
+            onFocus={() => onSelectZone?.(zone.id)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onSelectZone?.(zone.id);
+              }
+            }}
+            className="cursor-pointer outline-none focus-visible:outline-none"
+          >
+            {/* Generous invisible hitbox: easy to tap on mobile */}
+            <circle cx={zone.x} cy={zone.y} r={16} fill="transparent" />
+
+            {isActive && (
+              <circle
+                cx={zone.x}
+                cy={zone.y}
+                r={isCaba ? 5.2 : 6.4}
+                fill="none"
+                stroke="#E7D2AF"
+                strokeOpacity="0.55"
+                strokeWidth="0.7"
+              />
+            )}
+
+            {isCaba ? (
+              <>
+                <circle
+                  cx={zone.x}
+                  cy={zone.y}
+                  r="3.4"
+                  fill="none"
+                  stroke="#E7D2AF"
+                  strokeOpacity="0.55"
+                  strokeWidth="0.6"
+                />
+                <circle cx={zone.x} cy={zone.y} r="1.5" fill="#FFF4DE" />
+              </>
+            ) : (
+              <>
+                <circle
+                  cx={zone.x}
+                  cy={zone.y}
+                  r={isActive ? 3.4 : 2.6}
+                  fill={isActive ? "#E7D2AF" : "#C59B5F"}
+                  fillOpacity={isActive ? 1 : 0.85}
+                />
+                <circle
+                  cx={zone.x}
+                  cy={zone.y}
+                  r={isActive ? 1.3 : 1}
+                  fill="#081426"
+                />
+              </>
+            )}
+          </g>
+        );
+      })}
     </svg>
   );
 }

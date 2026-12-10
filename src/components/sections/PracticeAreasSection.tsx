@@ -78,14 +78,17 @@ export function PracticeAreasSection({
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
-            Áreas de práctica
+            Especialidades
           </p>
-          <h2
-            id="areas-heading"
-            className="mt-4 font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.6rem]"
-          >
-            Áreas de <span className="italic text-gold-500">práctica</span>
-          </h2>
+          <div className="mt-4 overflow-hidden pb-[0.08em]">
+            <h2
+              id="areas-heading"
+              data-gsap="mask-reveal"
+              className="font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.8rem]"
+            >
+              Áreas de <span className="italic text-gold-500">práctica</span>
+            </h2>
+          </div>
           <p className="mx-auto mt-5 max-w-lg text-base leading-relaxed text-ink-600">
             Elegí la situación que más se parezca a la tuya y contame qué pasó.
             Cada caso se evalúa con la documentación a la vista.
@@ -105,18 +108,24 @@ export function PracticeAreasSection({
               value={area.id}
               data-gsap="stagger-item"
               className={cn(
-                "border-b border-navy-900/12",
+                "relative border-b border-navy-900/12",
                 index === 0 && "border-t border-navy-900/12",
               )}
             >
+              <span
+                aria-hidden="true"
+                data-gsap="draw-line"
+                className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-gold-500/30"
+              />
+
               <Accordion.Header>
-                <Accordion.Trigger className="group grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 px-2 py-7 text-left transition-colors duration-300 hover:bg-ivory-100/70 focus-visible:bg-ivory-100/70 focus-visible:outline-none sm:gap-x-6 sm:px-4 sm:py-9">
+                <Accordion.Trigger className="group relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 px-2 py-7 text-left transition-colors duration-300 hover:bg-ivory-100/70 focus-visible:bg-ivory-100/70 focus-visible:outline-none sm:gap-x-6 sm:px-4 sm:py-9">
                   <span className="mt-2 font-serif text-sm leading-none text-gold-700">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
                   <span className="min-w-0">
-                    <span className="block font-serif text-2xl leading-[1.1] font-normal text-navy-900 sm:text-3xl lg:text-[2.1rem]">
+                    <span className="block font-serif text-2xl leading-[1.1] font-normal text-navy-900 transition-transform duration-300 group-hover:translate-x-2 sm:text-3xl lg:text-[2.1rem]">
                       {area.title}
                     </span>
                     <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-ink-600 line-clamp-2 lg:text-[0.95rem]">
@@ -128,9 +137,14 @@ export function PracticeAreasSection({
                     <ArrowUpRight
                       aria-hidden="true"
                       strokeWidth={1.4}
-                      className="size-5 text-navy-900/45 transition-transform duration-300 ease-out group-hover:text-gold-600 group-data-[state=open]:rotate-45 group-data-[state=open]:text-gold-600"
+                      className="size-5 text-navy-900/45 transition-transform duration-300 ease-out group-hover:rotate-45 group-hover:text-gold-600 group-data-[state=open]:rotate-45 group-data-[state=open]:text-gold-600"
                     />
                   </span>
+
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gold-500 transition-transform duration-500 group-hover:scale-x-100"
+                  />
                 </Accordion.Trigger>
               </Accordion.Header>
 

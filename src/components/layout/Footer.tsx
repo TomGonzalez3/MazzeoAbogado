@@ -18,13 +18,15 @@ export function Footer() {
       <div className="rounded-t-[36px] bg-navy-950 pt-16 pb-24 text-ivory-50 lg:rounded-t-[48px] lg:pt-24 lg:pb-12">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-            <h2
-              data-gsap="footer-headline"
-              className="font-serif text-5xl leading-[0.95] font-normal tracking-[-0.025em] text-balance text-ivory-50 sm:text-7xl lg:text-[5.75rem] xl:text-[6.25rem]"
-            >
-              Hablemos de{" "}
-              <span className="italic text-gold-500">tu caso.</span>
-            </h2>
+            <div className="overflow-hidden pb-[0.08em]">
+              <h2
+                data-gsap="footer-headline"
+                className="font-serif text-5xl leading-[0.95] font-normal tracking-[-0.025em] text-balance text-ivory-50 sm:text-7xl lg:text-[6rem] xl:text-[6.5rem]"
+              >
+                Hablemos de{" "}
+                <span className="italic text-gold-500">tu caso.</span>
+              </h2>
+            </div>
 
             <a
               href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
