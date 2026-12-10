@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import * as Accordion from "@radix-ui/react-accordion";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -18,6 +19,7 @@ import {
   MapPin,
   MessageCircle,
   Pencil,
+  Plus,
   Send,
 } from "lucide-react";
 
@@ -40,7 +42,7 @@ interface ConsultationForm {
   message: string;
 }
 
-type FormErrors = Partial<Record<"name" | "phone" | "message", string>>;
+type FormErrors = Partial<Record<"name" | "phone", string>>;
 
 const EMPTY_FORM: ConsultationForm = {
   name: "",
@@ -56,6 +58,16 @@ const AREA_OPTIONS: { id: AreaValue; label: string }[] = [
   })),
   { id: "otra", label: "Otra consulta" },
 ];
+
+const ESSENTIAL_FAQ_IDS: string[] = [
+  "costo-consulta",
+  "cobertura-geografica",
+  "modalidad-online",
+];
+
+const ESSENTIAL_FAQS = siteConfig.faqs.filter((faq) =>
+  ESSENTIAL_FAQ_IDS.includes(faq.id),
+);
 
 function areaLabel(area: AreaValue): string {
   return (
@@ -74,11 +86,6 @@ function validate(form: ConsultationForm): FormErrors {
     errors.phone = "Necesitamos un teléfono o WhatsApp válido para responderte.";
   }
 
-  if (form.message.trim().length < 10) {
-    errors.message =
-      "Contanos un poco más (al menos 10 caracteres) para entender tu situación.";
-  }
-
   return errors;
 }
 
@@ -87,6 +94,7 @@ function buildConsultationMessage(
   area: AreaValue,
 ): string {
   const locality = form.locality.trim();
+  const message = form.message.trim();
 
   return [
     "Hola Dr. Mazzeo, quisiera hacer una consulta.",
@@ -95,19 +103,16 @@ function buildConsultationMessage(
     `Área: ${areaLabel(area)}`,
     `Teléfono: ${form.phone.trim()}`,
     ...(locality ? [`Localidad: ${locality}`] : []),
-    "",
-    "Consulta:",
-    form.message.trim(),
+    ...(message ? ["", "Consulta:", message] : []),
     "",
     "Enviado desde el sitio web.",
   ].join("\n");
 }
 
-function ContactRow({
+function ContactChip({
   icon,
   label,
   value,
-  note,
   href,
   onCopy,
   copied,
@@ -115,94 +120,50 @@ function ContactRow({
   icon: ReactNode;
   label: string;
   value: string;
-  note?: string;
-  href?: string;
+  href: string;
   onCopy?: () => void;
   copied?: boolean;
 }) {
-  const body = (
-    <>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 [&_svg]:size-[18px]">
-        {icon}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold tracking-[0.16em] text-gold-700 uppercase">
-          {label}
-        </span>
-        <span className="mt-0.5 block break-words [overflow-wrap:anywhere] text-sm font-medium text-navy-950">
-          {value}
-        </span>
-        {note ? (
-          <span className="mt-1 block text-xs leading-relaxed text-ink-600">
-            {note}
-          </span>
-        ) : null}
-      </span>
-      {href ? (
-        <ArrowUpRight
-          className="mt-1 size-4 shrink-0 text-ink-600/50 transition-colors group-hover:text-gold-600"
-          aria-hidden="true"
-        />
-      ) : null}
-    </>
-  );
-
-  const rowClass =
-    "group flex items-start gap-4 rounded-2xl border border-ivory-200 bg-white/80 p-4 transition-colors sm:p-5";
-
-  if (href && onCopy) {
-    return (
-      <div
-        data-gsap="stagger-item"
-        className="group flex items-stretch gap-1 rounded-2xl border border-ivory-200 bg-white/80 p-2 transition-colors hover:border-gold-500/50 hover:bg-white sm:p-2.5"
-      >
-        <a
-          href={href}
-          target={href.startsWith("http") ? "_blank" : undefined}
-          rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="flex min-w-0 flex-1 items-start gap-4 rounded-xl p-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none sm:p-2.5"
-        >
-          {body}
-        </a>
-        <span className="flex items-center pr-1">
-          <button
-            type="button"
-            onClick={onCopy}
-            aria-label={`Copiar ${label}`}
-            className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-ivory-200 bg-ivory-50 px-2 text-[11px] font-semibold text-ink-600 transition-colors hover:border-gold-500/60 hover:bg-white hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
-          >
-            {copied ? (
-              <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
-            ) : (
-              <Copy className="size-3.5 text-gold-600" aria-hidden="true" />
-            )}
-            <span aria-live="polite">{copied ? "Copiado" : null}</span>
-          </button>
-        </span>
-      </div>
-    );
-  }
-
-  if (href) {
-    return (
-      <a
-        data-gsap="stagger-item"
-        href={href}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-        className={cn(
-          rowClass,
-          "hover:border-gold-500/50 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
-        )}
-      >
-        {body}
-      </a>
-    );
-  }
+  const isExternal = href.startsWith("http");
 
   return (
-    <div data-gsap="stagger-item" className={rowClass}>
-      {body}
+    <div className="flex min-w-0 items-center gap-1 rounded-full border border-ivory-200 bg-white/80 p-1 pl-1.5 transition-colors hover:border-gold-500/50">
+      <a
+        href={href}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-full py-1 pr-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+      >
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 [&_svg]:size-3.5">
+          {icon}
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[10px] font-semibold tracking-[0.14em] text-gold-700 uppercase">
+            {label}
+          </span>
+          <span className="block truncate text-xs font-medium text-navy-950">
+            {value}
+          </span>
+        </span>
+      </a>
+
+      {onCopy ? (
+        <button
+          type="button"
+          onClick={onCopy}
+          aria-label={`Copiar ${label}`}
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-ivory-200 bg-ivory-50 transition-colors hover:border-gold-500/60 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+        >
+          {copied ? (
+            <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
+          ) : (
+            <Copy className="size-3.5 text-gold-600" aria-hidden="true" />
+          )}
+          <span className="sr-only" aria-live="polite">
+            {copied ? "Copiado" : ""}
+          </span>
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -228,6 +189,7 @@ export function ContactSection({
 }) {
   const [form, setForm] = useState<ConsultationForm>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [showOptional, setShowOptional] = useState(false);
   const [uncontrolledArea, setUncontrolledArea] =
     useState<AreaValue>(selectedArea);
   const [readyMessage, setReadyMessage] = useState<string | null>(null);
@@ -283,6 +245,11 @@ export function ContactSection({
     onAreaChange?.(area);
   }
 
+  function handleToggleOptional() {
+    setShowOptional((prev) => !prev);
+    window.setTimeout(dispatchLayoutChange, 260);
+  }
+
   function updateField(field: FormField, value: string) {
     setForm((prev) => {
       if (field === "name") return { ...prev, name: value };
@@ -291,7 +258,7 @@ export function ContactSection({
       return { ...prev, message: value };
     });
 
-    if (field === "name" || field === "phone" || field === "message") {
+    if (field === "name" || field === "phone") {
       setErrors((prev) => {
         const next = { ...prev };
         delete next[field];
@@ -340,75 +307,38 @@ export function ContactSection({
   const whatsappHref = readyMessage
     ? buildWhatsAppUrl(readyMessage)
     : buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill);
+  const trimmedMessage = form.message.trim();
+  const trimmedLocality = form.locality.trim();
 
   return (
-    <section id="contacto" className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-10">
-        <div className="min-w-0">
-          <div data-gsap="reveal-up">
-            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
-              <span
-                aria-hidden="true"
-                data-gsap="gold-line"
-                className="h-px w-8 bg-gold-500"
-              />
-              Contacto directo
-            </p>
-
-            <h2 className="mt-4 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-              Contanos tu consulta y te respondemos a la brevedad
-            </h2>
-
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-600 sm:text-base">
-              Elegí el canal que te resulte más cómodo. Respondemos consultas
-              de lunes a viernes y coordinamos una primera evaluación sin costo,
-              presencial o por videollamada.
-            </p>
-          </div>
-
-          <div data-gsap="stagger-group" className="mt-8 grid grid-cols-1 gap-3">
-            <ContactRow
-              icon={<MessageCircle aria-hidden="true" />}
-              label="WhatsApp"
-              value={siteConfig.brand.whatsappDisplay}
-              note="Respuesta directa en el día."
-              href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
-              copied={copiedContact === "whatsapp"}
-              onCopy={() =>
-                handleCopyContact("whatsapp", siteConfig.brand.whatsappDisplay)
-              }
+    <section id="contacto" className="scroll-mt-16 bg-ivory-50 py-12 lg:py-16">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-12 lg:px-10">
+        <div
+          data-gsap="reveal-up"
+          className="min-w-0 lg:col-start-1 lg:row-start-1 lg:order-1"
+        >
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
+            <span
+              aria-hidden="true"
+              data-gsap="gold-line"
+              className="h-px w-8 bg-gold-500"
             />
-            <ContactRow
-              icon={<Mail aria-hidden="true" />}
-              label="Email"
-              value={siteConfig.brand.email}
-              href={`mailto:${siteConfig.brand.email}`}
-              copied={copiedContact === "email"}
-              onCopy={() => handleCopyContact("email", siteConfig.brand.email)}
-            />
-            <ContactRow
-              icon={<AtSign aria-hidden="true" />}
-              label="Instagram"
-              value={siteConfig.brand.instagramHandle}
-              href={siteConfig.brand.instagramUrl}
-            />
-            <ContactRow
-              icon={<MapPin aria-hidden="true" />}
-              label="Jurisdicción y horarios"
-              value={siteConfig.brand.jurisdiction}
-              note={siteConfig.brand.hours}
-            />
-          </div>
+            Contacto directo
+          </p>
 
-          <p className="mt-6 max-w-lg border-l-2 border-gold-500/60 pl-4 text-xs leading-relaxed text-ink-600">
-            La primera evaluación de tu caso es confidencial y siempre directa
-            con el Dr. Mazzeo, sin intermediarios ni gestores.
+          <h2 className="mt-3 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.5rem]">
+            Contanos tu consulta
+          </h2>
+
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-600">
+            Elegí WhatsApp o completá el formulario. La primera evaluación no
+            tiene costo y la respondemos a la brevedad.
           </p>
         </div>
 
         <div
           data-gsap="reveal-up"
-          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8 lg:min-h-[580px]"
+          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm sm:p-7 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <AnimatePresence mode="wait" initial={false}>
             {readyMessage ? (
@@ -443,13 +373,13 @@ export function ContactSection({
                   </p>
                   <p className="mt-2 text-xs text-ink-600">
                     {form.phone.trim()}
-                    {form.locality.trim()
-                      ? ` · ${form.locality.trim()}`
-                      : null}
+                    {trimmedLocality ? ` · ${trimmedLocality}` : null}
                   </p>
-                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed whitespace-pre-line text-ink-600">
-                    {form.message.trim()}
-                  </p>
+                  {trimmedMessage ? (
+                    <p className="mt-3 line-clamp-4 text-sm leading-relaxed whitespace-pre-line text-ink-600">
+                      {trimmedMessage}
+                    </p>
+                  ) : null}
                 </div>
 
                 <a
@@ -538,12 +468,12 @@ export function ContactSection({
                   enviar.
                 </p>
 
-                <form onSubmit={handleSubmit} noValidate className="mt-6">
+                <form onSubmit={handleSubmit} noValidate className="mt-5">
                   <fieldset>
                     <legend className={labelClass}>
                       Área de la consulta
                     </legend>
-                    <div className="mt-3 flex flex-wrap gap-2">
+                    <div className="mt-2.5 flex flex-wrap gap-2">
                       {AREA_OPTIONS.map((option) => {
                         const isActive = activeArea === option.id;
 
@@ -554,7 +484,7 @@ export function ContactSection({
                             aria-pressed={isActive}
                             onClick={() => handleAreaSelect(option.id)}
                             className={cn(
-                              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none",
+                              "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none",
                               isActive
                                 ? "border-navy-950 bg-navy-950 text-ivory-50 shadow-sm"
                                 : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-gold-500/60 hover:text-navy-950",
@@ -567,7 +497,7 @@ export function ContactSection({
                     </div>
                   </fieldset>
 
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
                       <label htmlFor="contact-name" className={labelClass}>
                         Nombre y apellido
@@ -632,63 +562,75 @@ export function ContactSection({
                         </p>
                       ) : null}
                     </div>
-
-                    <div className="sm:col-span-2">
-                      <label htmlFor="contact-locality" className={labelClass}>
-                        Localidad{" "}
-                        <span className="font-normal tracking-normal text-ink-600/70 normal-case">
-                          (CABA / Zona GBA / Provincia)
-                        </span>
-                      </label>
-                      <input
-                        id="contact-locality"
-                        name="locality"
-                        type="text"
-                        autoComplete="address-level2"
-                        value={form.locality}
-                        onChange={(event) =>
-                          handleFieldChange("locality", event)
-                        }
-                        placeholder="Ej. Caballito, CABA"
-                        className={cn(fieldClass, "mt-2", fieldOkClass)}
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label htmlFor="contact-message" className={labelClass}>
-                        Contanos brevemente qué ocurrió
-                      </label>
-                      <textarea
-                        id="contact-message"
-                        name="message"
-                        rows={5}
-                        value={form.message}
-                        onChange={(event) =>
-                          handleFieldChange("message", event)
-                        }
-                        placeholder="Fechas, lugar y qué necesitás resolver. Con esos datos podemos orientarte mejor."
-                        aria-required="true"
-                        aria-invalid={Boolean(errors.message)}
-                        aria-describedby={
-                          errors.message ? "contact-message-error" : undefined
-                        }
-                        className={cn(
-                          fieldClass,
-                          "mt-2 resize-none",
-                          errors.message ? fieldErrorClass : fieldOkClass,
-                        )}
-                      />
-                      {errors.message ? (
-                        <p id="contact-message-error" className={errorClass}>
-                          {errors.message}
-                        </p>
-                      ) : null}
-                    </div>
                   </div>
 
                   <button
+                    type="button"
+                    aria-expanded={showOptional}
+                    aria-controls="contact-optional"
+                    onClick={handleToggleOptional}
+                    className="mt-4 inline-flex items-center gap-2 rounded-full px-1 text-xs font-semibold text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    <Plus
+                      className={cn(
+                        "size-3.5 transition-transform duration-200",
+                        showOptional ? "rotate-45" : null,
+                      )}
+                      aria-hidden="true"
+                    />
+                    {showOptional
+                      ? "Ocultar detalle opcional"
+                      : "+ Agregar detalle o localidad (opcional)"}
+                  </button>
+
+                  {showOptional ? (
+                    <div
+                      id="contact-optional"
+                      className="mt-4 grid gap-4 border-t border-ivory-200 pt-4"
+                    >
+                      <div>
+                        <label htmlFor="contact-locality" className={labelClass}>
+                          Localidad{" "}
+                          <span className="font-normal tracking-normal text-ink-600/70 normal-case">
+                            (CABA / Zona GBA / Provincia)
+                          </span>
+                        </label>
+                        <input
+                          id="contact-locality"
+                          name="locality"
+                          type="text"
+                          autoComplete="address-level2"
+                          value={form.locality}
+                          onChange={(event) =>
+                            handleFieldChange("locality", event)
+                          }
+                          placeholder="Ej. Caballito, CABA"
+                          className={cn(fieldClass, "mt-2", fieldOkClass)}
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="contact-message" className={labelClass}>
+                          Contanos brevemente qué ocurrió
+                        </label>
+                        <textarea
+                          id="contact-message"
+                          name="message"
+                          rows={3}
+                          value={form.message}
+                          onChange={(event) =>
+                            handleFieldChange("message", event)
+                          }
+                          placeholder="Fechas, lugar y qué necesitás resolver."
+                          className={cn(fieldClass, "mt-2 resize-none")}
+                        />
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <button
                     type="submit"
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-950 px-5 py-3.5 text-sm font-semibold text-ivory-50 shadow-sm transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-950 px-5 py-3.5 text-sm font-semibold text-ivory-50 shadow-sm transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     <Send
                       className="size-4 text-gold-500"
@@ -704,6 +646,86 @@ export function ContactSection({
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:order-1">
+          <div data-gsap="stagger-group" className="grid gap-2">
+            <ContactChip
+              icon={<MessageCircle aria-hidden="true" />}
+              label="WhatsApp"
+              value={siteConfig.brand.whatsappDisplay}
+              href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
+              copied={copiedContact === "whatsapp"}
+              onCopy={() =>
+                handleCopyContact("whatsapp", siteConfig.brand.whatsappDisplay)
+              }
+            />
+            <ContactChip
+              icon={<AtSign aria-hidden="true" />}
+              label="Instagram"
+              value={siteConfig.brand.instagramHandle}
+              href={siteConfig.brand.instagramUrl}
+            />
+            <ContactChip
+              icon={<Mail aria-hidden="true" />}
+              label="Email"
+              value={siteConfig.brand.email}
+              href={`mailto:${siteConfig.brand.email}`}
+              copied={copiedContact === "email"}
+              onCopy={() => handleCopyContact("email", siteConfig.brand.email)}
+            />
+          </div>
+
+          <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-ink-600">
+            <MapPin
+              className="mt-0.5 size-3.5 shrink-0 text-gold-600"
+              aria-hidden="true"
+            />
+            <span>
+              {siteConfig.brand.jurisdiction} · {siteConfig.brand.hours}
+            </span>
+          </p>
+
+          <div id="preguntas" className="mt-6 scroll-mt-20">
+            <p className="text-[11px] font-semibold tracking-[0.2em] text-gold-700 uppercase">
+              Preguntas esenciales
+            </p>
+            <Accordion.Root
+              type="single"
+              collapsible
+              onValueChange={() =>
+                window.setTimeout(dispatchLayoutChange, 300)
+              }
+              className="mt-2 border-t border-ivory-200"
+            >
+              {ESSENTIAL_FAQS.map((faq) => (
+                <Accordion.Item
+                  key={faq.id}
+                  value={faq.id}
+                  className="border-b border-ivory-200"
+                >
+                  <Accordion.Header>
+                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors hover:text-gold-600 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none">
+                      <span className="font-serif text-sm leading-snug font-semibold text-navy-900 sm:text-base">
+                        {faq.question}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="flex size-6 shrink-0 items-center justify-center rounded-full border border-ivory-200 text-navy-950 transition-colors group-data-[state=open]:border-navy-950 group-data-[state=open]:bg-navy-950 group-data-[state=open]:text-gold-500"
+                      >
+                        <Plus className="size-3.5 transition-transform duration-300 ease-out group-data-[state=open]:rotate-45" />
+                      </span>
+                    </Accordion.Trigger>
+                  </Accordion.Header>
+                  <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_220ms_ease-out] data-[state=open]:animate-[faq-accordion-down_280ms_ease-out] motion-reduce:animate-none">
+                    <div className="pb-4 pr-2 text-xs leading-relaxed text-ink-600 sm:text-sm">
+                      {faq.answer}
+                    </div>
+                  </Accordion.Content>
+                </Accordion.Item>
+              ))}
+            </Accordion.Root>
+          </div>
         </div>
       </div>
     </section>
