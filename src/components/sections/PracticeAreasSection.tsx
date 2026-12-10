@@ -3,6 +3,7 @@
 import {
   type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
+  useEffect,
   useRef,
   useState,
 } from "react";
@@ -23,6 +24,7 @@ import {
   type PracticeArea,
   type PracticeAreaId,
 } from "@/data/site-config";
+import { dispatchLayoutChange } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 const practiceAreaIcons = {
@@ -56,6 +58,17 @@ export function PracticeAreasSection({
   const activeArea = areas.find((area) => area.id === activeId) ?? areas[0];
   const mobileTabRefs = useRef(new Map<string, HTMLButtonElement>());
   const desktopTabRefs = useRef(new Map<string, HTMLButtonElement>());
+  const hasMountedRef = useRef(false);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const timeoutId = window.setTimeout(dispatchLayoutChange, 340);
+    return () => window.clearTimeout(timeoutId);
+  }, [activeId]);
 
   function handleTabKeyDown(
     event: ReactKeyboardEvent<HTMLButtonElement>,
@@ -90,10 +103,28 @@ export function PracticeAreasSection({
 
   function handleSelectArea(areaId: PracticeAreaId) {
     onSelectArea?.(areaId);
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById("contacto")?.scrollIntoView({
+    if (typeof window === "undefined") return;
+
+    const target = document.getElementById("contacto");
+    if (!target) return;
+
+    if (
+      document.documentElement.classList.contains("lenis") ||
+      document.documentElement.classList.contains("lenis-active")
+    ) {
+      const tempLink = document.createElement("a");
+      tempLink.href = "#contacto";
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      tempLink.remove();
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    target.scrollIntoView({
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   }
@@ -101,9 +132,13 @@ export function PracticeAreasSection({
   return (
     <section id="areas" className="scroll-mt-20 bg-ivory-100 py-20 lg:py-28">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="max-w-2xl">
+        <div data-gsap="reveal-up" className="max-w-2xl">
           <div className="inline-flex items-center gap-3">
-            <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+            <span
+              aria-hidden="true"
+              data-gsap="gold-line"
+              className="h-px w-8 bg-gold-500"
+            />
             <p className="text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
               Áreas de práctica
             </p>
@@ -111,7 +146,11 @@ export function PracticeAreasSection({
           <h2 className="mt-4 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
             Un abordaje preciso para cada tipo de caso.
           </h2>
-          <span aria-hidden="true" className="mt-6 block h-px w-16 bg-gold-500" />
+          <span
+            aria-hidden="true"
+            data-gsap="gold-line"
+            className="mt-6 block h-px w-16 bg-gold-500"
+          />
           <p className="mt-6 text-sm leading-relaxed text-ink-600 sm:text-base">
             Trabajo en CABA y en toda la Provincia de Buenos Aires sobre cuatro
             frentes concretos. Elegí el área que más se parezca a tu situación y
@@ -120,7 +159,10 @@ export function PracticeAreasSection({
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:items-start lg:gap-12">
+        <div
+          data-gsap="reveal-up"
+          className="mt-12 grid gap-8 lg:mt-16 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.35fr)] lg:items-start lg:gap-12"
+        >
           <div className="min-w-0">
             <div
               role="tablist"
@@ -261,7 +303,7 @@ export function PracticeAreasSection({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-ivory-200 bg-white shadow-[0_28px_70px_-48px_rgba(12,26,43,0.55)] lg:min-h-[470px]"
+                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-ivory-200 bg-white shadow-[0_28px_70px_-48px_rgba(12,26,43,0.55)] lg:min-h-[580px]"
                 >
                   <div
                     aria-hidden="true"

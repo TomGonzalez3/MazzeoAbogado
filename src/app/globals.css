@@ -39,6 +39,7 @@ html {
 }
 
 /* Lenis drives scrolling programmatically; disable native smooth behavior to avoid fighting it. */
+html.lenis,
 html.lenis-active {
   scroll-behavior: auto;
 }

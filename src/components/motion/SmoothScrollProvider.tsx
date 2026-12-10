@@ -22,7 +22,19 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       touchMultiplier: 1.2,
     });
 
-    document.documentElement.classList.add("lenis-active");
+    const rootEl = document.documentElement;
+    const ensureLenisActiveClass = () => {
+      if (!rootEl.classList.contains("lenis-active")) {
+        rootEl.classList.add("lenis-active");
+      }
+    };
+
+    ensureLenisActiveClass();
+    const classObserver = new MutationObserver(ensureLenisActiveClass);
+    classObserver.observe(rootEl, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
 
     const handleScroll = () => {
       ScrollTrigger.update();
@@ -91,9 +103,10 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     document.addEventListener("click", handleAnchorClick);
 
     return () => {
+      classObserver.disconnect();
       gsap.ticker.remove(update);
       document.removeEventListener("click", handleAnchorClick);
-      document.documentElement.classList.remove("lenis-active");
+      rootEl.classList.remove("lenis-active");
       lenis.off("scroll", handleScroll);
       lenis.destroy();
     };

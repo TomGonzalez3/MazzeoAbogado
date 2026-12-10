@@ -26,6 +26,7 @@ import {
   siteConfig,
   type PracticeAreaId,
 } from "@/data/site-config";
+import { dispatchLayoutChange } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type AreaValue = PracticeAreaId | "otra";
@@ -128,7 +129,7 @@ function ContactRow({
         <span className="block text-[11px] font-semibold tracking-[0.16em] text-gold-700 uppercase">
           {label}
         </span>
-        <span className="mt-0.5 block break-words text-sm font-medium text-navy-950">
+        <span className="mt-0.5 block break-words [overflow-wrap:anywhere] text-sm font-medium text-navy-950">
           {value}
         </span>
         {note ? (
@@ -151,12 +152,15 @@ function ContactRow({
 
   if (href && onCopy) {
     return (
-      <div className="group flex items-stretch gap-1 rounded-2xl border border-ivory-200 bg-white/80 p-2 transition-colors hover:border-gold-500/50 hover:bg-white sm:p-2.5">
+      <div
+        data-gsap="stagger-item"
+        className="group flex items-stretch gap-1 rounded-2xl border border-ivory-200 bg-white/80 p-2 transition-colors hover:border-gold-500/50 hover:bg-white sm:p-2.5"
+      >
         <a
           href={href}
           target={href.startsWith("http") ? "_blank" : undefined}
           rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-          className="flex flex-1 items-start gap-4 rounded-xl p-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none sm:p-2.5"
+          className="flex min-w-0 flex-1 items-start gap-4 rounded-xl p-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none sm:p-2.5"
         >
           {body}
         </a>
@@ -182,6 +186,7 @@ function ContactRow({
   if (href) {
     return (
       <a
+        data-gsap="stagger-item"
         href={href}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
@@ -195,7 +200,11 @@ function ContactRow({
     );
   }
 
-  return <div className={rowClass}>{body}</div>;
+  return (
+    <div data-gsap="stagger-item" className={rowClass}>
+      {body}
+    </div>
+  );
 }
 
 const fieldClass =
@@ -229,6 +238,7 @@ export function ContactSection({
     "whatsapp" | "email" | null
   >(null);
   const contactCopyTimeout = useRef<number | null>(null);
+  const hasMountedRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -237,6 +247,16 @@ export function ContactSection({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    const timeoutId = window.setTimeout(dispatchLayoutChange, 320);
+    return () => window.clearTimeout(timeoutId);
+  }, [readyMessage]);
 
   const activeArea = onAreaChange ? selectedArea : uncontrolledArea;
 
@@ -323,24 +343,30 @@ export function ContactSection({
 
   return (
     <section id="contacto" className="scroll-mt-20 bg-ivory-50 py-20 lg:py-28">
-      <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-10">
-        <div>
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
-            <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
-            Contacto directo
-          </p>
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16 lg:px-10">
+        <div className="min-w-0">
+          <div data-gsap="reveal-up">
+            <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
+              <span
+                aria-hidden="true"
+                data-gsap="gold-line"
+                className="h-px w-8 bg-gold-500"
+              />
+              Contacto directo
+            </p>
 
-          <h2 className="mt-4 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-            Contanos tu consulta y te respondemos a la brevedad
-          </h2>
+            <h2 className="mt-4 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
+              Contanos tu consulta y te respondemos a la brevedad
+            </h2>
 
-          <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-600 sm:text-base">
-            Elegí el canal que te resulte más cómodo. Respondemos consultas de
-            lunes a viernes y coordinamos una primera evaluación sin costo,
-            presencial o por videollamada.
-          </p>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-600 sm:text-base">
+              Elegí el canal que te resulte más cómodo. Respondemos consultas
+              de lunes a viernes y coordinamos una primera evaluación sin costo,
+              presencial o por videollamada.
+            </p>
+          </div>
 
-          <div className="mt-8 grid gap-3">
+          <div data-gsap="stagger-group" className="mt-8 grid grid-cols-1 gap-3">
             <ContactRow
               icon={<MessageCircle aria-hidden="true" />}
               label="WhatsApp"
@@ -380,7 +406,10 @@ export function ContactSection({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8 lg:min-h-[580px]">
+        <div
+          data-gsap="reveal-up"
+          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8 lg:min-h-[580px]"
+        >
           <AnimatePresence mode="wait" initial={false}>
             {readyMessage ? (
               <motion.div

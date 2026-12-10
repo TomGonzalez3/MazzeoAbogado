@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "motion/react";
 import { ArrowRight, MessageCircle, Scale } from "lucide-react";
 
 import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
@@ -45,20 +44,19 @@ export function HeroSection() {
                 fill
                 priority
                 sizes="60vw"
-                className="object-cover object-right opacity-28 mix-blend-luminosity"
+                data-gsap="hero-texture-parallax"
+                className="scale-110 object-cover object-right opacity-28 mix-blend-luminosity"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/86 to-navy-900/72" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-navy-950/35" />
               <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/35 via-gold-500/15 to-transparent" />
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 max-w-2xl"
-            >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-gold-500/30 bg-navy-800/75 px-4 py-1.5 text-xs font-medium tracking-wide text-gold-200 backdrop-blur-sm">
+            <div className="relative z-10 max-w-2xl">
+              <div
+                data-gsap="hero-badge"
+                className="inline-flex items-center gap-2.5 rounded-full border border-gold-500/30 bg-navy-800/75 px-4 py-1.5 text-xs font-medium tracking-wide text-gold-200 backdrop-blur-sm"
+              >
                 <Scale
                   className="h-3.5 w-3.5 shrink-0 text-gold-500"
                   aria-hidden="true"
@@ -68,16 +66,23 @@ export function HeroSection() {
 
               <h1
                 id="hero-heading"
+                data-gsap="hero-title"
                 className="mt-6 font-serif text-4xl leading-[1.06] font-semibold tracking-[-0.015em] text-balance text-ivory-50 sm:text-5xl lg:text-[3.5rem] xl:text-[3.95rem]"
               >
                 {siteConfig.hero.title}
               </h1>
 
-              <p className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-ivory-100/85 sm:text-[1.06rem]">
+              <p
+                data-gsap="hero-subtitle"
+                className="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-ivory-100/85 sm:text-[1.06rem]"
+              >
                 {siteConfig.hero.subtitle}
               </p>
 
-              <div className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <div
+                data-gsap="hero-ctas"
+                className="mt-9 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
+              >
                 <a
                   href={buildWhatsAppUrl(
                     siteConfig.hero.primaryWhatsappPrefill,
@@ -103,36 +108,38 @@ export function HeroSection() {
                 </a>
               </div>
 
-              <p className="mt-8 flex items-center gap-2.5 text-xs leading-relaxed text-ivory-200/75">
+              <p
+                data-gsap="hero-hours"
+                className="mt-8 flex items-center gap-2.5 text-xs leading-relaxed text-ivory-200/75"
+              >
                 <span
                   aria-hidden="true"
                   className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold-500"
                 />
                 <span>{siteConfig.brand.hours}</span>
               </p>
-            </motion.div>
+            </div>
           </div>
 
           {/* Right column: editorial studio portrait on matching warm parchment */}
           <div className="relative bg-ivory-100 py-8 sm:py-10 lg:col-span-5 lg:flex lg:items-stretch lg:bg-transparent lg:p-0">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.65,
-                delay: 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <div
+              data-gsap="hero-portrait"
               className="relative mx-auto aspect-[3/4] max-h-[460px] w-full max-w-[380px] overflow-hidden rounded-2xl border border-ivory-200/90 bg-ivory-100 shadow-[0_18px_45px_rgba(12,26,43,0.08)] lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[630px] lg:max-h-none lg:max-w-none lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none xl:min-h-[675px]"
             >
-              <Image
-                src={siteConfig.images.heroLawyer}
-                alt={`Dr. ${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 44vw, 380px"
-                className="object-cover object-top"
-              />
+              <div
+                data-gsap="hero-portrait-parallax"
+                className="absolute inset-0"
+              >
+                <Image
+                  src={siteConfig.images.heroLawyer}
+                  alt={`Dr. ${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 44vw, 380px"
+                  className="object-cover object-top"
+                />
+              </div>
               {/* Seamless parchment edge feathering on desktop so the portrait integrates effortlessly */}
               <div
                 aria-hidden="true"
@@ -142,7 +149,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ivory-100/35 via-transparent to-transparent"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

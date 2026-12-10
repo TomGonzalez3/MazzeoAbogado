@@ -2,7 +2,6 @@
 
 import type { LucideIcon } from "lucide-react";
 import { Clock, MapPin, ShieldCheck, UserCheck } from "lucide-react";
-import { motion } from "motion/react";
 
 import { siteConfig, type TrustPillarIcon } from "@/data/site-config";
 import { cn } from "@/lib/utils";
@@ -21,21 +20,17 @@ export function TrustBar() {
       className="border-y border-ivory-200 bg-ivory-50"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 divide-y divide-ivory-200 md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div
+          data-gsap="stagger-group"
+          className="grid grid-cols-1 divide-y divide-ivory-200 md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x"
+        >
           {siteConfig.trustPillars.map((pillar, index) => {
             const Icon = TRUST_ICONS[pillar.iconName];
 
             return (
-              <motion.div
+              <div
                 key={pillar.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{
-                  duration: 0.45,
-                  delay: index * 0.07,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                data-gsap="stagger-item"
                 className={cn(
                   "flex items-start gap-4 py-6 md:py-7 lg:px-7 lg:py-8",
                   index % 2 === 0 ? "md:pl-0 md:pr-6" : "md:pl-6 md:pr-0",
@@ -60,7 +55,7 @@ export function TrustBar() {
                     {pillar.description}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

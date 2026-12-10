@@ -23,15 +23,22 @@ export function Footer() {
         <div className="flex flex-col gap-8 border-b border-gold-500/20 pb-14 lg:flex-row lg:items-end lg:justify-between lg:pb-16">
           <div>
             <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
-              <span aria-hidden="true" className="h-px w-8 bg-gold-500/60" />
+              <span
+                aria-hidden="true"
+                data-gsap="gold-line"
+                className="h-px w-8 bg-gold-500/60"
+              />
               Estudio Jurídico · CABA y PBA
             </p>
-            <h2 className="mt-5 font-serif text-4xl leading-[0.98] font-semibold text-ivory-50 text-balance sm:text-6xl lg:text-7xl">
+            <h2
+              data-gsap="footer-headline"
+              className="mt-5 font-serif text-4xl leading-[0.98] font-semibold text-ivory-50 text-balance sm:text-6xl lg:text-7xl"
+            >
               Hablemos de tu caso.
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div data-gsap="reveal-up" className="flex flex-wrap gap-3">
             <a
               href={whatsappHref}
               target="_blank"

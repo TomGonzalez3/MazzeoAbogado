@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
@@ -20,7 +19,7 @@ export function ProcessSection() {
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-2xl text-center">
+        <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
             Cómo trabajamos
           </p>
@@ -29,6 +28,8 @@ export function ProcessSection() {
           </h2>
           <span
             aria-hidden="true"
+            data-gsap="gold-line"
+            data-gsap-origin="center center"
             className="mx-auto mt-6 block h-px w-16 bg-gold-500/70"
           />
           <p className="mt-6 text-sm leading-relaxed text-ivory-100/75 sm:text-base">
@@ -38,19 +39,20 @@ export function ProcessSection() {
           </p>
         </div>
 
-        <div className="relative mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-16 lg:gap-8">
+        <div
+          data-gsap="stagger-group"
+          className="relative mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:mt-16 lg:gap-8"
+        >
           <div
             aria-hidden="true"
+            data-gsap="process-line"
             className="pointer-events-none absolute inset-x-8 top-14 hidden h-px bg-gradient-to-r from-transparent via-gold-500/30 to-transparent md:block"
           />
 
-          {siteConfig.processSteps.map((step, index) => (
-            <motion.article
+          {siteConfig.processSteps.map((step) => (
+            <article
               key={step.number}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: index * 0.12, ease: "easeOut" }}
+              data-gsap="stagger-item"
               className="relative z-10 rounded-2xl border border-gold-500/20 bg-navy-800/60 p-7 lg:p-8"
             >
               <span className="block font-serif text-4xl leading-none text-gold-500 lg:text-5xl">
@@ -62,11 +64,14 @@ export function ProcessSection() {
               <p className="mt-3 text-sm leading-relaxed text-ivory-100/80">
                 {step.description}
               </p>
-            </motion.article>
+            </article>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:mt-14">
+        <div
+          data-gsap="reveal-up"
+          className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:mt-14"
+        >
           <a
             href="#contacto"
             className="group inline-flex items-center justify-center gap-3 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-900 transition-colors duration-300 hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
