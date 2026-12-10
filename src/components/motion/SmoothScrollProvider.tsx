@@ -1,0 +1,103 @@
+"use client";
+
+import { useEffect, type ReactNode } from "react";
+import Lenis from "lenis";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+
+const NAV_SCROLL_OFFSET = -76;
+
+export function SmoothScrollProvider({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+
+    document.documentElement.classList.add("lenis-active");
+
+    const handleScroll = () => {
+      ScrollTrigger.update();
+    };
+
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    lenis.on("scroll", handleScroll);
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    const handleAnchorClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const eventTarget = event.target;
+      if (!(eventTarget instanceof Element)) {
+        return;
+      }
+
+      const anchor = eventTarget.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!anchor) {
+        return;
+      }
+
+      const href = anchor.getAttribute("href");
+      if (!href || href === "#") {
+        return;
+      }
+
+      let target: HTMLElement | null = null;
+      try {
+        target = document.querySelector<HTMLElement>(href);
+      } catch {
+        const id = decodeURIComponent(href.slice(1));
+        target = document.getElementById(id);
+      }
+
+      if (!target) {
+        return;
+      }
+
+      event.preventDefault();
+
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
+      lenis.scrollTo(target, { offset: NAV_SCROLL_OFFSET });
+
+      if (window.location.hash !== href) {
+        window.history.pushState(null, "", href);
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
+    return () => {
+      gsap.ticker.remove(update);
+      document.removeEventListener("click", handleAnchorClick);
+      document.documentElement.classList.remove("lenis-active");
+      lenis.off("scroll", handleScroll);
+      lenis.destroy();
+    };
+  }, []);
+
+  return <>{children}</>;
+}
