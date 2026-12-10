@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #08121E;
-  --navy-900: #0C1A2B;
-  --navy-800: #132840;
-  --gold-500: #C9A96E;
-  --gold-600: #B59254;
-  --gold-700: #85642A;
-  --gold-200: #E8D9B8;
+  --navy-950: #061124;
+  --navy-900: #0A1E3D;
+  --navy-800: #132F5C;
+  --gold-500: #D4AF37;
+  --gold-600: #B99224;
+  --gold-700: #876511;
+  --gold-200: #F2DF9E;
   --ivory-50: #FBF9F5;
   --ivory-100: #F4EFE6;
   --ivory-200: #E9E1D4;
-  --ink-900: #0F1722;
+  --ink-900: #0C1726;
   --ink-600: #4A5565;
 }
 
@@ -48,6 +48,29 @@ html.lenis-active {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Pre-hydration guard for the Hero entrance: hides the six choreographed Hero
+   elements before the first paint so GSAP starts from a known state instead of
+   flashing SSR `opacity: 1` content. The animation is a failsafe: if JS never
+   runs, the elements still become visible on their own. Never applied to the
+   parallax layers (`hero-texture-parallax`, `hero-portrait-parallax`). */
+@keyframes gsap-preload-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.gsap-preload [data-gsap="hero-badge"],
+html.gsap-preload [data-gsap="hero-title"],
+html.gsap-preload [data-gsap="hero-subtitle"],
+html.gsap-preload [data-gsap="hero-ctas"],
+html.gsap-preload [data-gsap="hero-hours"],
+html.gsap-preload [data-gsap="hero-portrait"] {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: gsap-preload-failsafe 0.35s ease-out 1.4s forwards;
 }
 
 @keyframes faq-accordion-down {

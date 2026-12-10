@@ -15,7 +15,7 @@ export function ProcessSection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle_at_center,rgba(201,169,110,0.14),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.16),transparent_70%)] blur-2xl"
       />
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">

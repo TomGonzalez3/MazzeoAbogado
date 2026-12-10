@@ -47,7 +47,7 @@ export function HeroSection() {
                 data-gsap="hero-texture-parallax"
                 className="scale-110 object-cover object-right opacity-28 mix-blend-luminosity"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/86 to-navy-900/72" />
+              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-900/78 to-navy-900/62" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-navy-950/35" />
               <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/35 via-gold-500/15 to-transparent" />
             </div>
@@ -89,7 +89,7 @@ export function HeroSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-between gap-4 rounded-full bg-gold-500 py-2 pr-2 pl-6 text-sm font-semibold text-navy-950 shadow-[0_12px_30px_rgba(201,169,110,0.28)] transition-all duration-200 hover:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 sm:justify-start"
+                  className="group inline-flex items-center justify-between gap-4 rounded-full bg-gold-500 py-2 pr-2 pl-6 text-sm font-semibold text-navy-950 shadow-[0_12px_30px_rgba(212,175,55,0.30)] transition-all duration-200 hover:bg-gold-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 sm:justify-start"
                 >
                   <span>{siteConfig.hero.primaryCta}</span>
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 transition-transform duration-200 group-hover:scale-105">

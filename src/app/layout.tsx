@@ -89,7 +89,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08121E",
+  themeColor: "#061124",
   colorScheme: "light",
 };
 
@@ -99,7 +99,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html
+      lang="es-AR"
+      className={`${cormorant.variable} ${jakarta.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gsap-preload');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh bg-ivory-50 font-sans text-ink-900 antialiased">
         {children}
       </body>

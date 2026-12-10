@@ -26,19 +26,19 @@ export function MazzeoMonogram({
     <svg {...svgProps}>
       {isEmblem && (
         <>
-          <circle cx="60" cy="60" r="58" fill="#0C1A2B" />
+          <circle cx="60" cy="60" r="58" fill="#0A1E3D" />
           <circle
             cx="60"
             cy="60"
             r="55.2"
-            stroke="#C9A96E"
+            stroke="#D4AF37"
             strokeWidth="2.4"
           />
           <circle
             cx="60"
             cy="60"
             r="50.6"
-            stroke="#C9A96E"
+            stroke="#D4AF37"
             strokeWidth="0.95"
             strokeOpacity="0.85"
           />
@@ -57,15 +57,15 @@ export function MazzeoMonogram({
           <>
             <path
               d="M 18 60 C 18 58 20.2 57.2 23.5 57.2 L 70 57 L 70 63 L 23.5 62.8 C 20.2 62.8 18 62 18 60 Z"
-              fill="#0C1A2B"
-              stroke="#0C1A2B"
+              fill="#0A1E3D"
+              stroke="#0A1E3D"
               strokeWidth="3.2"
               strokeLinejoin="round"
             />
             <path
               d="M 74.2 57.2 L 82.6 54.4 C 89.2 56.1 96.6 58.1 104.2 60 C 96.6 61.9 89.2 63.9 82.6 65.6 L 74.2 62.8 Z"
-              fill="#0C1A2B"
-              stroke="#0C1A2B"
+              fill="#0A1E3D"
+              stroke="#0A1E3D"
               strokeWidth="3.2"
               strokeLinejoin="round"
             />
@@ -75,12 +75,12 @@ export function MazzeoMonogram({
         {/* Barrel */}
         <path
           d="M 18.5 60 C 18.5 58.3 20.4 57.6 23.5 57.6 L 69.5 57.3 L 69.5 62.7 L 23.5 62.4 C 20.4 62.4 18.5 61.7 18.5 60 Z"
-          fill="#C9A96E"
+          fill="#D4AF37"
         />
         {/* Specular highlight along barrel */}
         <path
           d="M 22 59.1 L 68.5 58.9"
-          stroke="#E5CD9B"
+          stroke="#F2DF9E"
           strokeWidth="0.9"
           strokeLinecap="round"
           strokeOpacity="0.85"
@@ -92,17 +92,17 @@ export function MazzeoMonogram({
           width="2.6"
           height="6.8"
           rx="0.6"
-          fill="#C9A96E"
+          fill="#D4AF37"
         />
         {/* Nib */}
         <path
           d="M 74.4 57.4 L 82.5 54.7 C 89 56.3 96.5 58.2 103.8 60 C 96.5 61.8 89 63.7 82.5 65.3 L 74.4 62.6 Z"
-          fill="#C9A96E"
+          fill="#D4AF37"
         />
         {/* Nib upper facet highlight */}
         <path
           d="M 75.2 58.2 L 82.6 55.8 C 88.2 57.2 94.6 58.7 100.8 60"
-          stroke="#E5CD9B"
+          stroke="#F2DF9E"
           strokeWidth="0.7"
           strokeOpacity="0.7"
         />
@@ -111,14 +111,14 @@ export function MazzeoMonogram({
           cx="86.4"
           cy="60"
           r="1.4"
-          fill={isEmblem ? "#0C1A2B" : "#0C1A2B"}
+          fill={isEmblem ? "#0A1E3D" : "#0A1E3D"}
         />
         <line
           x1="87.8"
           y1="60"
           x2="103"
           y2="60"
-          stroke="#0C1A2B"
+          stroke="#0A1E3D"
           strokeWidth="1.05"
           strokeLinecap="round"
         />

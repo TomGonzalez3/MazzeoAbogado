@@ -29,8 +29,27 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
 
       const mm = gsap.matchMedia();
 
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        // Reduced motion: the pre-paint guard is never applied by the inline
+        // script, but clear it defensively so content can never stay hidden.
+        document.documentElement.classList.remove("gsap-preload");
+      });
+
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Reveal only what starts below the first fold. Anything already in the
+        // initial viewport (e.g. TrustBar on tall monitors) would otherwise flash
+        // 1 -> 0 -> 1 when ScrollTrigger fires on creation right after hydration.
+        const isInInitialViewport = (el: HTMLElement) =>
+          el.getBoundingClientRect().top < window.innerHeight * 0.96;
+
         // Immediate above-the-fold Hero editorial entrance
+        const heroEls = {
+          badge: root.querySelector<HTMLElement>('[data-gsap="hero-badge"]'),
+          title: root.querySelector<HTMLElement>('[data-gsap="hero-title"]'),
+          subtitle: root.querySelector<HTMLElement>('[data-gsap="hero-subtitle"]'),
+          ctas: root.querySelector<HTMLElement>('[data-gsap="hero-ctas"]'),
+          hours: root.querySelector<HTMLElement>('[data-gsap="hero-hours"]'),
+        };
         const heroCascadeTargets = HERO_CASCADE_SELECTORS.map((selector) =>
           root.querySelector<HTMLElement>(selector)
         ).filter((el): el is HTMLElement => el !== null);
@@ -39,43 +58,104 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         );
 
         if (heroCascadeTargets.length > 0 || heroPortrait) {
+          // 1. Pin the starting state with GSAP while the CSS guard still holds,
+          //    so no frame can paint the SSR content and then hide it.
+          gsap.set(heroCascadeTargets, { opacity: 0, y: 14 });
+          if (heroPortrait) {
+            gsap.set(heroPortrait, { opacity: 0, y: 14, scale: 1.02 });
+          }
+
+          // 2. Release the CSS guard in the same tick: CSS and GSAP hand over
+          //    with zero frames of visible flash.
+          document.documentElement.classList.remove("gsap-preload");
+
+          // 3. Animate to the final state (no `.from()`), title and portrait
+          //    moving together as one composition.
           const tl = gsap.timeline({
             defaults: { ease: EDITORIAL_EASE },
           });
 
-          if (heroCascadeTargets.length > 0) {
-            tl.from(
-              heroCascadeTargets,
+          if (heroEls.badge) {
+            tl.to(
+              heroEls.badge,
               {
-                y: 22,
-                opacity: 0,
-                duration: 0.65,
-                stagger: 0.08,
-                clearProps: "transform",
+                y: 0,
+                opacity: 1,
+                duration: 0.5,
+                clearProps: "transform,opacity",
               },
               0
             );
           }
 
-          if (heroPortrait) {
-            tl.from(
-              heroPortrait,
+          const titleAndPortrait = [heroEls.title, heroPortrait].filter(
+            (el): el is HTMLElement => el !== null
+          );
+          if (titleAndPortrait.length > 0) {
+            tl.to(
+              titleAndPortrait,
               {
-                y: 18,
-                scale: 1.03,
-                opacity: 0,
-                duration: 0.8,
-                clearProps: "transform",
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                duration: 0.65,
+                clearProps: "transform,opacity",
               },
-              0
+              0.04
             );
           }
+
+          if (heroEls.subtitle) {
+            tl.to(
+              heroEls.subtitle,
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.55,
+                clearProps: "transform,opacity",
+              },
+              0.1
+            );
+          }
+
+          if (heroEls.ctas) {
+            tl.to(
+              heroEls.ctas,
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.55,
+                clearProps: "transform,opacity",
+              },
+              0.16
+            );
+          }
+
+          if (heroEls.hours) {
+            tl.to(
+              heroEls.hours,
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.55,
+                clearProps: "transform,opacity",
+              },
+              0.22
+            );
+          }
+        } else {
+          // No Hero targets in scope (e.g. a page without the Hero): never leave
+          // the guard class behind.
+          document.documentElement.classList.remove("gsap-preload");
         }
 
         // Editorial gold divider lines
         gsap.utils
           .toArray<HTMLElement>('[data-gsap="gold-line"]', root)
           .forEach((el) => {
+            if (isInInitialViewport(el)) {
+              return;
+            }
             const origin = el.dataset.gsapOrigin || "left center";
             gsap.fromTo(
               el,
@@ -98,6 +178,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         gsap.utils
           .toArray<HTMLElement>('[data-gsap="reveal-up"]', root)
           .forEach((el) => {
+            if (isInInitialViewport(el)) {
+              return;
+            }
             gsap.from(el, {
               y: 24,
               opacity: 0,
@@ -116,6 +199,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         gsap.utils
           .toArray<HTMLElement>('[data-gsap="stagger-group"]', root)
           .forEach((group) => {
+            if (isInInitialViewport(group)) {
+              return;
+            }
             const items = gsap.utils.toArray<HTMLElement>(
               '[data-gsap="stagger-item"]',
               group
@@ -221,6 +307,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         gsap.utils
           .toArray<HTMLElement>('[data-gsap="footer-headline"]', root)
           .forEach((el) => {
+            if (isInInitialViewport(el)) {
+              return;
+            }
             gsap.from(el, {
               y: 32,
               opacity: 0,
@@ -234,6 +323,16 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               },
             });
           });
+
+        // If the motion preference flips mid-session (or the component unmounts)
+        // never leave the Hero stuck on the hidden start state.
+        return () => {
+          document.documentElement.classList.remove("gsap-preload");
+          gsap.set(
+            [...heroCascadeTargets, ...(heroPortrait ? [heroPortrait] : [])],
+            { clearProps: "transform,opacity,scale" }
+          );
+        };
       });
 
       // Subtle desktop-only scrubbed Hero parallax
