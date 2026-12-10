@@ -101,10 +101,11 @@ const fieldOkClass =
 const fieldErrorClass =
   "border-red-300 focus:border-red-400 focus:ring-red-200/50";
 const labelClass =
-  "block text-[11px] font-medium tracking-[0.18em] text-ink-600 uppercase";
-const errorClass = "mt-1.5 text-xs leading-relaxed text-red-600";
+  "block text-xs font-medium tracking-[0.14em] text-ink-600 uppercase lg:text-[11px] lg:tracking-[0.18em]";
+const errorClass =
+  "mt-1.5 text-[13px] leading-relaxed text-red-600 lg:text-xs";
 const secondaryButtonClass =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-ivory-200 bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ivory-200 bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none lg:min-h-0";
 
 export function ContactSection({
   selectedArea,
@@ -241,44 +242,44 @@ export function ContactSection({
     <section
       id="contacto"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 bg-ivory-100 py-20 lg:py-28"
+      className="scroll-mt-20 bg-ivory-100 py-10 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-14">
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-5">
             <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
               Contacto directo
             </p>
 
-            <div className="mt-4 overflow-hidden pb-[0.08em]">
+            <div className="mt-3 overflow-hidden pb-[0.08em] sm:mt-4">
               <h2
                 id="contact-heading"
                 data-gsap="mask-reveal"
-                className="font-serif text-4xl leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
+                className="font-serif text-[2.2rem] leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
               >
                 Contame <span className="italic text-gold-600">tu caso</span>
               </h2>
             </div>
 
-            <p className="mt-5 max-w-md text-base leading-relaxed text-ink-600">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-600 sm:mt-5 sm:text-base">
               Escribime por WhatsApp o prepará tu mensaje acá. La primera
               evaluación no tiene costo y te respondo en el día.
             </p>
 
-            <div className="mt-9 border-t border-navy-900/10">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-4">
+            <div className="mt-6 border-t border-navy-900/10 lg:mt-9">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-3 lg:py-4">
                 <a
                   href={buildWhatsAppUrl(
                     siteConfig.hero.primaryWhatsappPrefill,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group min-w-0 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
+                  className="group flex min-h-11 min-w-0 flex-col justify-center focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
                 >
-                  <span className="block text-[11px] font-medium tracking-[0.18em] text-gold-700 uppercase">
+                  <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     WhatsApp directo
                   </span>
-                  <span className="mt-1 block truncate text-sm font-medium text-navy-900 transition-colors group-hover:text-gold-700">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.whatsappDisplay}
                   </span>
                 </a>
@@ -291,7 +292,7 @@ export function ContactSection({
                     )
                   }
                   aria-label="Copiar el número de WhatsApp"
-                  className="inline-flex size-8 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
+                  className="-my-1.5 inline-flex size-11 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "whatsapp" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -304,15 +305,15 @@ export function ContactSection({
                 </button>
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-4">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-3 lg:py-4">
                 <a
                   href={`mailto:${siteConfig.brand.email}`}
-                  className="group min-w-0 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
+                  className="group flex min-h-11 min-w-0 flex-col justify-center focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
                 >
-                  <span className="block text-[11px] font-medium tracking-[0.18em] text-gold-700 uppercase">
+                  <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     Correo electrónico
                   </span>
-                  <span className="mt-1 block truncate text-sm font-medium text-navy-900 transition-colors group-hover:text-gold-700">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.email}
                   </span>
                 </a>
@@ -322,7 +323,7 @@ export function ContactSection({
                     handleCopyContact("email", siteConfig.brand.email)
                   }
                   aria-label="Copiar el correo electrónico"
-                  className="inline-flex size-8 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
+                  className="-my-1.5 inline-flex size-11 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "email" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -335,17 +336,17 @@ export function ContactSection({
                 </button>
               </div>
 
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-4">
+              <div className="hidden grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-navy-900/10 py-4 lg:grid">
                 <a
                   href={siteConfig.brand.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group min-w-0 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none"
                 >
-                  <span className="block text-[11px] font-medium tracking-[0.18em] text-gold-700 uppercase">
+                  <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     Instagram
                   </span>
-                  <span className="mt-1 block truncate text-sm font-medium text-navy-900 transition-colors group-hover:text-gold-700">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.instagramHandle}
                   </span>
                 </a>
@@ -355,11 +356,11 @@ export function ContactSection({
                 />
               </div>
 
-              <div className="border-b border-navy-900/10 py-4">
-                <span className="block text-[11px] font-medium tracking-[0.18em] text-gold-700 uppercase">
+              <div className="border-b border-navy-900/10 py-3 lg:py-4">
+                <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                   Horarios y jurisdicción
                 </span>
-                <span className="mt-1 block text-sm leading-relaxed text-navy-900">
+                <span className="mt-1 block text-[13px] leading-relaxed text-navy-900 sm:text-sm">
                   {siteConfig.brand.jurisdiction} ·{" "}
                   {siteConfig.brand.hours}
                 </span>
@@ -368,7 +369,7 @@ export function ContactSection({
           </div>
 
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-7">
-            <div className="rounded-[28px] border border-ivory-200 bg-white p-7 shadow-[0_20px_60px_rgba(8,20,38,0.05)] sm:p-10">
+            <div className="rounded-[24px] border border-ivory-200 bg-white p-5 shadow-[0_20px_60px_rgba(8,20,38,0.05)] sm:p-10 lg:rounded-[28px]">
               <AnimatePresence mode="wait" initial={false}>
                 {readyMessage ? (
                   <motion.div
@@ -511,7 +512,7 @@ export function ContactSection({
                                 aria-pressed={isActive}
                                 onClick={() => handleAreaSelect(option.id)}
                                 className={cn(
-                                  "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm",
+                                  "min-h-11 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm lg:min-h-0 lg:py-1.5",
                                   isActive
                                     ? "border-navy-900 bg-navy-900 text-ivory-50"
                                     : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-navy-900/35 hover:text-navy-950",
@@ -596,7 +597,7 @@ export function ContactSection({
                         aria-expanded={showOptional}
                         aria-controls="contact-optional"
                         onClick={handleToggleOptional}
-                        className="mt-5 inline-flex items-center gap-2 rounded-full text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-5 lg:min-h-0"
                       >
                         <Plus
                           className={cn(

@@ -15,13 +15,13 @@ const navigationLinks = [
 export function Footer() {
   return (
     <footer className="bg-ivory-100">
-      <div className="rounded-t-[36px] bg-navy-950 pt-16 pb-24 text-ivory-50 lg:rounded-t-[48px] lg:pt-24 lg:pb-12">
+      <div className="rounded-t-[32px] bg-navy-950 pt-12 pb-16 text-ivory-50 lg:rounded-t-[48px] lg:pt-24 lg:pb-12">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
             <div className="overflow-hidden pb-[0.08em]">
               <h2
                 data-gsap="footer-headline"
-                className="font-serif text-5xl leading-[0.95] font-normal tracking-[-0.025em] text-balance text-ivory-50 sm:text-7xl lg:text-[6rem] xl:text-[6.5rem]"
+                className="font-serif text-[2.6rem] leading-[0.95] font-normal tracking-[-0.025em] text-balance text-ivory-50 sm:text-7xl lg:text-[6rem] xl:text-[6.5rem]"
               >
                 Hablemos de{" "}
                 <span className="italic text-gold-500">tu caso.</span>
@@ -45,8 +45,8 @@ export function Footer() {
             </a>
           </div>
 
-          <div className="mt-14 grid gap-10 border-t border-ivory-50/10 pt-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:items-start lg:gap-14">
-            <div className="flex items-start gap-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-ivory-50/10 pt-7 sm:pt-10 lg:mt-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto] lg:items-start lg:gap-14">
+            <div className="col-span-2 flex items-start gap-3 sm:col-span-1 lg:col-span-1">
               <MazzeoMonogram
                 size={40}
                 variant="emblem"
@@ -76,12 +76,12 @@ export function Footer() {
               <p className="text-[11px] font-medium tracking-[0.22em] text-gold-200/60 uppercase">
                 Recorrido
               </p>
-              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+              <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-0.5 text-sm sm:mt-4 lg:gap-y-2.5">
                 {navigationLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+                      className="inline-flex min-h-11 items-center text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                     >
                       {link.label}
                     </a>
@@ -94,7 +94,7 @@ export function Footer() {
               <p className="text-[11px] font-medium tracking-[0.22em] text-gold-200/60 uppercase">
                 Contacto
               </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-2 space-y-0.5 text-sm sm:mt-4 lg:space-y-2.5">
                 <li>
                   <a
                     href={buildWhatsAppUrl(
@@ -102,7 +102,7 @@ export function Footer() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+                    className="inline-flex min-h-11 items-center text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                   >
                     {siteConfig.brand.whatsappDisplay}
                   </a>
@@ -110,7 +110,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${siteConfig.brand.email}`}
-                    className="text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+                    className="inline-flex min-h-11 items-center break-all text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:break-normal lg:py-0"
                   >
                     {siteConfig.brand.email}
                   </a>
@@ -120,7 +120,7 @@ export function Footer() {
                     href={siteConfig.brand.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-ivory-200/80 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                   >
                     <AtSign className="size-3.5 text-gold-500" aria-hidden="true" />
                     {siteConfig.brand.instagramHandle}
@@ -130,7 +130,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 border-t border-ivory-50/10 pt-6 text-xs leading-relaxed text-ivory-200/55 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+          <div className="mt-7 flex flex-col gap-3 border-t border-ivory-50/10 pt-5 text-[13px] leading-relaxed text-ivory-200/60 sm:flex-row sm:items-center sm:justify-between sm:gap-8 lg:mt-10 lg:pt-6 lg:text-xs lg:text-ivory-200/55">
             <p>
               © {new Date().getFullYear()} {siteConfig.brand.name} ·{" "}
               {siteConfig.brand.titleSuffix}. Todos los derechos reservados.

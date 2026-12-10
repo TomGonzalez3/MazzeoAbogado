@@ -209,6 +209,7 @@ export function BuenosAiresMap({
       <g
         style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
         aria-hidden="true"
+        className="hidden lg:block"
       >
         <text
           x={188}
@@ -259,6 +260,7 @@ export function BuenosAiresMap({
       <g
         style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
         aria-hidden="true"
+        className="hidden lg:block"
       >
         {COVERAGE_ZONES.map((zone) => {
           const isActive = zone.id === activeZone;
@@ -292,76 +294,148 @@ export function BuenosAiresMap({
         })}
       </g>
 
-      {COVERAGE_ZONES.map((zone) => {
-        const isActive = zone.id === activeZone;
-        const isCaba = zone.id === "caba";
+      {/* Desktop keeps the full interactive map. */}
+      <g className="hidden lg:block">
+        {COVERAGE_ZONES.map((zone) => {
+          const isActive = zone.id === activeZone;
+          const isCaba = zone.id === "caba";
 
-        return (
-          <g
-            key={zone.id}
-            role="button"
-            tabIndex={0}
-            aria-label={`${zone.name} — ${zone.regionLabel}`}
-            aria-pressed={isActive}
-            onClick={() => onSelectZone?.(zone.id)}
-            onMouseEnter={() => onSelectZone?.(zone.id)}
-            onFocus={() => onSelectZone?.(zone.id)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onSelectZone?.(zone.id);
-              }
-            }}
-            className="cursor-pointer outline-none focus-visible:outline-none"
-          >
-            {/* Generous invisible hitbox: easy to tap on mobile */}
-            <circle cx={zone.x} cy={zone.y} r={16} fill="transparent" />
+          return (
+            <g
+              key={zone.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`${zone.name} — ${zone.regionLabel}`}
+              aria-pressed={isActive}
+              onClick={() => onSelectZone?.(zone.id)}
+              onMouseEnter={() => onSelectZone?.(zone.id)}
+              onFocus={() => onSelectZone?.(zone.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelectZone?.(zone.id);
+                }
+              }}
+              className="group cursor-pointer outline-none focus-visible:outline-none"
+            >
+              {/* Generous invisible hitbox for the desktop map */}
+              <circle cx={zone.x} cy={zone.y} r={18} fill="transparent" />
 
-            {isActive && (
+              {/* Keyboard-only focus ring drawn inside the SVG (an outline on a
+                  <g> is not rendered reliably across browsers). */}
               <circle
                 cx={zone.x}
                 cy={zone.y}
-                r={isCaba ? 5.2 : 6.4}
+                r={8.5}
                 fill="none"
                 stroke="#E7D2AF"
-                strokeOpacity="0.55"
-                strokeWidth="0.7"
+                strokeWidth="1.5"
+                strokeDasharray="2 1.5"
+                className="opacity-0 transition-opacity duration-150 group-focus-visible:opacity-100"
               />
-            )}
 
-            {isCaba ? (
-              <>
+              {isActive && (
                 <circle
                   cx={zone.x}
                   cy={zone.y}
-                  r="3.4"
+                  r={isCaba ? 5.2 : 6.4}
                   fill="none"
                   stroke="#E7D2AF"
                   strokeOpacity="0.55"
-                  strokeWidth="0.6"
+                  strokeWidth="0.7"
                 />
-                <circle cx={zone.x} cy={zone.y} r="1.5" fill="#FFF4DE" />
-              </>
-            ) : (
-              <>
+              )}
+
+              {isCaba ? (
+                <>
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r="3.4"
+                    fill="none"
+                    stroke="#E7D2AF"
+                    strokeOpacity="0.55"
+                    strokeWidth="0.6"
+                  />
+                  <circle cx={zone.x} cy={zone.y} r="1.5" fill="#FFF4DE" />
+                </>
+              ) : (
+                <>
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r={isActive ? 3.4 : 2.6}
+                    fill={isActive ? "#E7D2AF" : "#C59B5F"}
+                    fillOpacity={isActive ? 1 : 0.85}
+                  />
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r={isActive ? 1.3 : 1}
+                    fill="#081426"
+                  />
+                </>
+              )}
+            </g>
+          );
+        })}
+      </g>
+
+      {/* Mobile shows a simplified, non-interactive map: selection lives in
+          the 44px region buttons below, so no tiny SVG target is needed. */}
+      <g className="lg:hidden" aria-hidden="true">
+        {COVERAGE_ZONES.map((zone) => {
+          const isActive = zone.id === activeZone;
+          const isCaba = zone.id === "caba";
+
+          return (
+            <g key={`mobile-${zone.id}`}>
+              {isActive && (
                 <circle
                   cx={zone.x}
                   cy={zone.y}
-                  r={isActive ? 3.4 : 2.6}
-                  fill={isActive ? "#E7D2AF" : "#C59B5F"}
-                  fillOpacity={isActive ? 1 : 0.85}
+                  r={isCaba ? 6 : 7}
+                  fill="none"
+                  stroke="#E7D2AF"
+                  strokeOpacity="0.55"
+                  strokeWidth="0.8"
                 />
-                <circle
-                  cx={zone.x}
-                  cy={zone.y}
-                  r={isActive ? 1.3 : 1}
-                  fill="#081426"
-                />
-              </>
-            )}
-          </g>
-        );
-      })}
+              )}
+
+              {isCaba ? (
+                <>
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r="3.8"
+                    fill="none"
+                    stroke="#E7D2AF"
+                    strokeOpacity="0.6"
+                    strokeWidth="0.7"
+                  />
+                  <circle cx={zone.x} cy={zone.y} r="1.8" fill="#FFF4DE" />
+                </>
+              ) : (
+                <>
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r={isActive ? 4 : 3}
+                    fill={isActive ? "#E7D2AF" : "#C59B5F"}
+                    fillOpacity={isActive ? 1 : 0.85}
+                  />
+                  <circle
+                    cx={zone.x}
+                    cy={zone.y}
+                    r={isActive ? 1.5 : 1.1}
+                    fill="#081426"
+                  />
+                </>
+              )}
+            </g>
+          );
+        })}
+      </g>
     </svg>
   );
 }

@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, FileText, MessageCircle } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 
 import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
 
-const SHOW_AFTER_PX = 320;
+const SHOW_AFTER_PX = 420;
 
 export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
+  const [insideContact, setInsideContact] = useState(false);
+  const [typing, setTyping] = useState(false);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const whatsappHref = buildWhatsAppUrl(
     siteConfig.hero.primaryWhatsappPrefill,
@@ -28,15 +31,82 @@ export function WhatsAppFloat() {
     };
   }, []);
 
+  // Hide the mobile action when the contact form or the footer is on screen:
+  // the section already offers every channel, so the floating button would only
+  // cover fields and duplicate the visible actions.
+  useEffect(() => {
+    const contact = document.getElementById("contacto");
+    const footer = document.querySelector("footer");
+
+    if (!contact || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+
+    const intersecting = new Map<Element, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          intersecting.set(entry.target, entry.isIntersecting);
+        }
+        setInsideContact(
+          Array.from(intersecting.values()).some(Boolean),
+        );
+      },
+      { rootMargin: "0px 0px -25% 0px", threshold: 0 },
+    );
+
+    observer.observe(contact);
+    if (footer) observer.observe(footer);
+
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the button out of the way while the on-screen keyboard is open.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+
+    const handleFocusIn = (event: Event) => {
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        target.closest("input, textarea, select")
+      ) {
+        setTyping(true);
+      }
+    };
+    const handleFocusOut = () => setTyping(false);
+    const handleViewportResize = () => {
+      if (!viewport) return;
+      setKeyboardOpen(viewport.height < window.innerHeight - 160);
+    };
+
+    document.addEventListener("focusin", handleFocusIn);
+    document.addEventListener("focusout", handleFocusOut);
+    viewport?.addEventListener("resize", handleViewportResize);
+    handleViewportResize();
+
+    return () => {
+      document.removeEventListener("focusin", handleFocusIn);
+      document.removeEventListener("focusout", handleFocusOut);
+      viewport?.removeEventListener("resize", handleViewportResize);
+    };
+  }, []);
+
   const enterFrom = prefersReducedMotion
     ? false
     : { opacity: 0, y: 16, scale: 0.96 };
 
+  const showMobileButton = visible && !insideContact && !typing && !keyboardOpen;
+
   return (
     <AnimatePresence>
-      {visible ? (
-        <motion.div
-          key="mobile-action-bar"
+      {showMobileButton ? (
+        <motion.a
+          key="mobile-whatsapp-button"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Consultar por WhatsApp al Dr. Mazzeo"
           initial={enterFrom}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={
@@ -48,26 +118,10 @@ export function WhatsAppFloat() {
             duration: prefersReducedMotion ? 0 : 0.26,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="fixed inset-x-4 bottom-3 z-40 flex items-center gap-1.5 rounded-full border border-gold-500/35 bg-navy-950/95 p-1.5 shadow-[0_16px_40px_rgba(6,16,30,0.35)] backdrop-blur-md sm:hidden"
+          className="fixed right-4 bottom-[calc(env(safe-area-inset-bottom)+1rem)] z-40 flex size-14 items-center justify-center rounded-full border border-gold-200/40 bg-navy-950/95 text-gold-500 shadow-[0_16px_40px_rgba(6,16,30,0.35)] backdrop-blur-md transition-colors hover:bg-navy-900 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none sm:hidden"
         >
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Consultar por WhatsApp al Dr. Mazzeo"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gold-500 px-3 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
-          >
-            <MessageCircle className="size-4" aria-hidden="true" />
-            WhatsApp
-          </a>
-          <a
-            href="#contacto"
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-full px-3 py-2.5 text-sm font-medium text-ivory-50 transition-colors hover:text-gold-200 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
-          >
-            <FileText className="size-4 text-gold-500" aria-hidden="true" />
-            Formulario
-          </a>
-        </motion.div>
+          <MessageCircle className="size-6" strokeWidth={1.7} aria-hidden="true" />
+        </motion.a>
       ) : null}
 
       {visible ? (

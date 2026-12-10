@@ -67,6 +67,9 @@ export const siteConfig = {
   images: {
     heroLawyer: "/images/hero-lawyer.png",
     heroLawyerCutout: "/images/hero-lawyer-cutout.png",
+    // Lighter derivatives for mobile only. The desktop keeps the PNG originals.
+    heroLawyerCutoutMobile: "/images/hero-lawyer-cutout-mobile.webp",
+    aboutTribunalesMobile: "/images/about-tribunales-mobile.webp",
     aboutLawyerOffice: "",
     heroTexture: "/images/hero-texture-justice.png",
     aboutTribunales: "/images/about-tribunales.png",

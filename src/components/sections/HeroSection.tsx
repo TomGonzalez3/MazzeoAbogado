@@ -5,6 +5,11 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
 
+// 1×1 transparent fallback for art-directed <picture> textures: mobile never
+// downloads the multi-megabyte desktop PNGs that sit behind `hidden lg:block`.
+const TRANSPARENT_PX =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
 export function HeroSection() {
   const portraitAlt = `Dr. ${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`;
 
@@ -40,14 +45,18 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[57%] overflow-hidden bg-navy-900 lg:block xl:w-[56%]"
       >
-        <Image
-          src={siteConfig.images.heroTexture}
-          alt=""
-          fill
-          sizes="60vw"
-          data-gsap="hero-texture-parallax"
-          className="scale-110 object-cover object-right opacity-[0.17] mix-blend-luminosity"
-        />
+        <picture>
+          <source
+            media="(min-width: 1024px)"
+            srcSet={siteConfig.images.heroTexture}
+          />
+          <img
+            src={TRANSPARENT_PX}
+            alt=""
+            data-gsap="hero-texture-parallax"
+            className="absolute inset-0 h-full w-full scale-110 object-cover object-right opacity-[0.17] mix-blend-luminosity"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-850/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-navy-950/35" />
         <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/40 via-gold-500/15 to-transparent" />
@@ -64,21 +73,25 @@ export function HeroSection() {
           data-gsap="hero-portrait-parallax"
           className="relative size-full [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
         >
-          <Image
-            src={siteConfig.images.heroLawyerCutout}
-            alt={portraitAlt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 36vw, 320px"
-            className="object-contain object-bottom"
-          />
+          <picture>
+            <source
+              media="(min-width: 1024px)"
+              srcSet={siteConfig.images.heroLawyerCutout}
+            />
+            <img
+              src={TRANSPARENT_PX}
+              alt={portraitAlt}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-contain object-bottom"
+            />
+          </picture>
         </div>
       </div>
 
       <div className="relative z-10">
         <div className="bg-navy-900 lg:bg-transparent">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-            <div className="relative pt-24 pb-14 sm:pt-28 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
+            <div className="relative pt-16 pb-8 sm:pt-28 sm:pb-14 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
               <div data-gsap="hero-badge" className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
@@ -91,7 +104,7 @@ export function HeroSection() {
 
               <h1
                 id="hero-heading"
-                className="mt-7 font-serif text-[3.1rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
+                className="mt-5 font-serif text-[2.6rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 sm:mt-7 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
               >
                 <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                   <span data-gsap="hero-line" className="block">
@@ -115,14 +128,14 @@ export function HeroSection() {
 
               <p
                 data-gsap="hero-subtitle"
-                className="mt-6 max-w-md text-base leading-relaxed text-ivory-100/75 lg:text-[1.05rem]"
+                className="mt-4 max-w-md text-base leading-relaxed text-ivory-100/75 sm:mt-6 lg:text-[1.05rem]"
               >
                 {siteConfig.hero.subtitle}
               </p>
 
               <div
                 data-gsap="hero-ctas"
-                className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+                className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
               >
                 <a
                   href={buildWhatsAppUrl(
@@ -159,10 +172,13 @@ export function HeroSection() {
 
               <p
                 data-gsap="hero-hours"
-                className="mt-7 text-xs tracking-wide text-ivory-200/70"
+                className="mt-5 text-[13px] leading-relaxed tracking-wide text-ivory-200/80 sm:mt-7 sm:text-xs"
               >
-                Primera evaluación sin costo · Respuesta en el día ·{" "}
-                {siteConfig.brand.whatsappDisplay}
+                Primera evaluación sin costo · Respuesta en el día
+                <span className="hidden lg:inline">
+                  {" "}
+                  · {siteConfig.brand.whatsappDisplay}
+                </span>
               </p>
             </div>
           </div>
@@ -172,7 +188,7 @@ export function HeroSection() {
         <div className="relative overflow-hidden bg-ivory-100 lg:hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             <Image
-              src={siteConfig.images.aboutTribunales}
+              src={siteConfig.images.aboutTribunalesMobile}
               alt=""
               fill
               sizes="100vw"
@@ -182,15 +198,20 @@ export function HeroSection() {
           </div>
 
           <div className="relative flex w-full items-end justify-center [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
-            <Image
-              src={siteConfig.images.heroLawyerCutout}
-              alt={portraitAlt}
-              width={692}
-              height={995}
-              priority
-              sizes="(min-width: 640px) 320px, 270px"
-              className="h-auto w-[270px] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,16,30,0.18)] sm:w-[320px]"
-            />
+            <picture>
+              <source
+                media="(max-width: 1023px)"
+                srcSet={siteConfig.images.heroLawyerCutoutMobile}
+              />
+              <img
+                src={TRANSPARENT_PX}
+                alt={portraitAlt}
+                width={640}
+                height={920}
+                fetchPriority="high"
+                className="h-auto w-[220px] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,16,30,0.18)] sm:w-[320px]"
+              />
+            </picture>
           </div>
         </div>
       </div>

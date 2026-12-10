@@ -71,7 +71,7 @@ export function Navbar() {
         <div className="flex items-center gap-7 lg:gap-10">
           <a
             href="#inicio"
-            className="group flex items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="group flex min-h-11 items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
             aria-label={`${siteConfig.brand.fullTitle} — Volver al inicio`}
           >
             <MazzeoMonogram
@@ -123,7 +123,7 @@ export function Navbar() {
           <a
             href="#contacto"
             aria-current={activeSection === "contacto" ? "true" : undefined}
-            className="inline-flex items-center rounded-full bg-gold-500 px-4 py-1.5 text-xs font-medium text-navy-950 transition-colors duration-300 hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="inline-flex min-h-11 items-center rounded-full bg-gold-500 px-4 py-2 text-xs font-medium text-navy-950 transition-colors duration-300 hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
           >
             Consultar
           </a>

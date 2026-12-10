@@ -35,7 +35,7 @@ export function FaqSection() {
     <section
       id="preguntas"
       aria-labelledby="faq-heading"
-      className="relative scroll-mt-20 overflow-x-clip bg-ivory-50 py-16 lg:py-24"
+      className="relative scroll-mt-20 overflow-x-clip bg-ivory-50 py-12 lg:py-24"
     >
       <p
         aria-hidden="true"
@@ -62,7 +62,7 @@ export function FaqSection() {
           collapsible
           onValueChange={handleAccordionChange}
           data-gsap="stagger-group"
-          className="mx-auto mt-12 max-w-3xl border-t border-navy-900/12"
+          className="mx-auto mt-8 max-w-3xl border-t border-navy-900/12 lg:mt-12"
         >
           {siteConfig.faqs.map((faq) => (
             <Accordion.Item
@@ -72,7 +72,7 @@ export function FaqSection() {
               className="border-b border-navy-900/12"
             >
               <Accordion.Header>
-                <Accordion.Trigger className="group flex w-full items-start justify-between gap-6 py-6 text-left transition-colors duration-300 hover:text-gold-700 focus-visible:text-gold-700 focus-visible:outline-none sm:py-7">
+                <Accordion.Trigger className="group flex min-h-11 w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-300 hover:text-gold-700 focus-visible:text-gold-700 focus-visible:outline-none sm:py-7">
                   <span className="font-serif text-lg leading-snug font-normal text-navy-900 transition-colors duration-300 group-hover:text-gold-700 sm:text-xl lg:text-[1.35rem]">
                     {faq.question}
                   </span>
@@ -88,7 +88,7 @@ export function FaqSection() {
               </Accordion.Header>
 
               <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_240ms_ease-out] data-[state=open]:animate-[faq-accordion-down_300ms_ease-out] motion-reduce:animate-none">
-                <p className="max-w-2xl pr-8 pb-7 text-sm leading-relaxed text-ink-600 sm:text-[0.95rem]">
+                <p className="max-w-2xl pr-8 pb-6 text-[15px] leading-relaxed text-ink-600 sm:pb-7 sm:text-[0.95rem]">
                   {faq.answer}
                 </p>
               </Accordion.Content>
