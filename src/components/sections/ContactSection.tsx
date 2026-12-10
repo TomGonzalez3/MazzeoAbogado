@@ -1,0 +1,606 @@
+"use client";
+
+import { type ChangeEvent, type FormEvent, type ReactNode, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowUpRight,
+  AtSign,
+  Check,
+  Copy,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Pencil,
+  Send,
+} from "lucide-react";
+
+import {
+  buildWhatsAppUrl,
+  siteConfig,
+  type PracticeAreaId,
+} from "@/data/site-config";
+import { cn } from "@/lib/utils";
+
+type AreaValue = PracticeAreaId | "otra";
+
+type FormField = "name" | "phone" | "locality" | "message";
+
+interface ConsultationForm {
+  name: string;
+  phone: string;
+  locality: string;
+  message: string;
+}
+
+type FormErrors = Partial<Record<"name" | "phone" | "message", string>>;
+
+const EMPTY_FORM: ConsultationForm = {
+  name: "",
+  phone: "",
+  locality: "",
+  message: "",
+};
+
+const AREA_OPTIONS: { id: AreaValue; label: string }[] = [
+  ...siteConfig.practiceAreas.map((area) => ({
+    id: area.id,
+    label: area.shortTitle,
+  })),
+  { id: "otra", label: "Otra consulta" },
+];
+
+function areaLabel(area: AreaValue): string {
+  return (
+    AREA_OPTIONS.find((option) => option.id === area)?.label ?? "Otra consulta"
+  );
+}
+
+function validate(form: ConsultationForm): FormErrors {
+  const errors: FormErrors = {};
+
+  if (form.name.trim().length < 2) {
+    errors.name = "Ingresá tu nombre y apellido para saber con quién hablamos.";
+  }
+
+  if (form.phone.replace(/\D/g, "").length < 6) {
+    errors.phone = "Necesitamos un teléfono o WhatsApp válido para responderte.";
+  }
+
+  if (form.message.trim().length < 10) {
+    errors.message =
+      "Contanos un poco más (al menos 10 caracteres) para entender tu situación.";
+  }
+
+  return errors;
+}
+
+function buildConsultationMessage(
+  form: ConsultationForm,
+  area: AreaValue,
+): string {
+  const locality = form.locality.trim();
+
+  return [
+    "Hola Dr. Mazzeo, quisiera hacer una consulta.",
+    "",
+    `Nombre: ${form.name.trim()}`,
+    `Área: ${areaLabel(area)}`,
+    `Teléfono: ${form.phone.trim()}`,
+    ...(locality ? [`Localidad: ${locality}`] : []),
+    "",
+    "Consulta:",
+    form.message.trim(),
+    "",
+    "Enviado desde el sitio web.",
+  ].join("\n");
+}
+
+function ContactRow({
+  icon,
+  label,
+  value,
+  note,
+  href,
+}: {
+  icon: ReactNode;
+  label: string;
+  value: string;
+  note?: string;
+  href?: string;
+}) {
+  const body = (
+    <>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 [&_svg]:size-[18px]">
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-semibold tracking-[0.16em] text-gold-600 uppercase">
+          {label}
+        </span>
+        <span className="mt-0.5 block truncate text-sm font-medium text-navy-950">
+          {value}
+        </span>
+        {note ? (
+          <span className="mt-1 block text-xs leading-relaxed text-ink-600">
+            {note}
+          </span>
+        ) : null}
+      </span>
+      {href ? (
+        <ArrowUpRight
+          className="mt-1 size-4 shrink-0 text-ink-600/50 transition-colors group-hover:text-gold-600"
+          aria-hidden="true"
+        />
+      ) : null}
+    </>
+  );
+
+  const rowClass =
+    "group flex items-start gap-4 rounded-2xl border border-ivory-200 bg-white/80 p-4 transition-colors sm:p-5";
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+        className={cn(
+          rowClass,
+          "hover:border-gold-500/50 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
+        )}
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return <div className={rowClass}>{body}</div>;
+}
+
+const fieldClass =
+  "w-full rounded-xl border bg-ivory-50/60 px-4 py-3 text-sm text-navy-950 outline-none transition placeholder:text-ink-600/50 focus:bg-white focus:ring-2";
+const fieldOkClass =
+  "border-ivory-200 focus:border-gold-500 focus:ring-gold-500/20";
+const fieldErrorClass =
+  "border-red-300 focus:border-red-400 focus:ring-red-200/50";
+const labelClass =
+  "block text-xs font-semibold tracking-[0.12em] text-ink-600 uppercase";
+const errorClass = "mt-1.5 text-xs leading-relaxed text-red-600";
+const secondaryButtonClass =
+  "inline-flex items-center justify-center gap-2 rounded-xl border border-ivory-200 bg-white px-4 py-2.5 text-xs font-semibold text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none";
+
+export function ContactSection({
+  selectedArea,
+  onAreaChange,
+}: {
+  selectedArea: PracticeAreaId | "otra";
+  onAreaChange?: (area: PracticeAreaId | "otra") => void;
+}) {
+  const [form, setForm] = useState<ConsultationForm>(EMPTY_FORM);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [uncontrolledArea, setUncontrolledArea] =
+    useState<AreaValue>(selectedArea);
+  const [readyMessage, setReadyMessage] = useState<string | null>(null);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
+
+  const activeArea = onAreaChange ? selectedArea : uncontrolledArea;
+
+  function handleAreaSelect(area: AreaValue) {
+    setUncontrolledArea(area);
+    onAreaChange?.(area);
+  }
+
+  function updateField(field: FormField, value: string) {
+    setForm((prev) => {
+      if (field === "name") return { ...prev, name: value };
+      if (field === "phone") return { ...prev, phone: value };
+      if (field === "locality") return { ...prev, locality: value };
+      return { ...prev, message: value };
+    });
+
+    if (field === "name" || field === "phone" || field === "message") {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+  }
+
+  function handleFieldChange(
+    field: FormField,
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) {
+    updateField(field, event.target.value);
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const nextErrors = validate(form);
+    setErrors(nextErrors);
+
+    if (Object.keys(nextErrors).length > 0) {
+      return;
+    }
+
+    setCopyState("idle");
+    setReadyMessage(buildConsultationMessage(form, activeArea));
+  }
+
+  async function handleCopy() {
+    if (!readyMessage) return;
+
+    try {
+      await navigator.clipboard.writeText(readyMessage);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    }
+  }
+
+  function handleEdit() {
+    setReadyMessage(null);
+    setCopyState("idle");
+  }
+
+  const whatsappHref = readyMessage
+    ? buildWhatsAppUrl(readyMessage)
+    : buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill);
+
+  return (
+    <section id="contacto" className="bg-ivory-50 py-20 lg:py-28">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
+        <div>
+          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.28em] text-gold-600 uppercase">
+            <span aria-hidden="true" className="h-px w-8 bg-gold-500" />
+            Contacto directo
+          </p>
+
+          <h2 className="mt-5 max-w-xl font-serif text-3xl leading-[1.08] text-navy-950 text-balance sm:text-4xl lg:text-[2.75rem]">
+            Contanos tu consulta y te respondemos a la brevedad
+          </h2>
+
+          <p className="mt-5 max-w-lg text-sm leading-relaxed text-ink-600 sm:text-base">
+            Elegí el canal que te resulte más cómodo. Respondemos consultas de
+            lunes a viernes y coordinamos una primera evaluación sin costo,
+            presencial o por videollamada.
+          </p>
+
+          <div className="mt-8 grid gap-3">
+            <ContactRow
+              icon={<MessageCircle aria-hidden="true" />}
+              label="WhatsApp"
+              value={siteConfig.brand.whatsappDisplay}
+              note="Respuesta directa en el día."
+              href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
+            />
+            <ContactRow
+              icon={<Mail aria-hidden="true" />}
+              label="Email"
+              value={siteConfig.brand.email}
+              href={`mailto:${siteConfig.brand.email}`}
+            />
+            <ContactRow
+              icon={<AtSign aria-hidden="true" />}
+              label="Instagram"
+              value={siteConfig.brand.instagramHandle}
+              href={siteConfig.brand.instagramUrl}
+            />
+            <ContactRow
+              icon={<MapPin aria-hidden="true" />}
+              label="Jurisdicción y horarios"
+              value={siteConfig.brand.jurisdiction}
+              note={siteConfig.brand.hours}
+            />
+          </div>
+
+          <p className="mt-6 max-w-lg border-l-2 border-gold-500/60 pl-4 text-xs leading-relaxed text-ink-600">
+            Los datos de contacto de esta versión de demostración se actualizan
+            desde un único lugar del sitio. La primera evaluación de tu caso es
+            siempre directa con el Dr. Mazzeo, sin intermediarios.
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-ivory-200 bg-white p-6 shadow-sm sm:p-8">
+          <AnimatePresence mode="wait" initial={false}>
+            {readyMessage ? (
+              <motion.div
+                key="confirmation"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="inline-flex size-11 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
+                  <Check className="size-5" aria-hidden="true" />
+                </span>
+
+                <p className="mt-4 text-xs font-semibold tracking-[0.24em] text-gold-600 uppercase">
+                  Consulta lista
+                </p>
+                <h3 className="mt-1 font-serif text-2xl leading-snug text-navy-950">
+                  Revisá y enviá por WhatsApp
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                  Armamos el mensaje con tus datos. Al abrirlo en WhatsApp podés
+                  enviarlo desde tu teléfono, sin cargar nada de nuevo.
+                </p>
+
+                <div className="mt-5 rounded-xl border border-ivory-200 bg-ivory-50/70 p-4">
+                  <p className="text-sm font-semibold text-navy-950">
+                    {form.name.trim()}
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-semibold tracking-[0.14em] text-gold-600 uppercase">
+                    {areaLabel(activeArea)}
+                  </p>
+                  <p className="mt-2 text-xs text-ink-600">
+                    {form.phone.trim()}
+                    {form.locality.trim()
+                      ? ` · ${form.locality.trim()}`
+                      : null}
+                  </p>
+                  <p className="mt-3 line-clamp-4 text-sm leading-relaxed whitespace-pre-line text-ink-600">
+                    {form.message.trim()}
+                  </p>
+                </div>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3.5 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-600/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  Abrir en WhatsApp con mi consulta
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+
+                <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className={secondaryButtonClass}
+                  >
+                    {copyState === "copied" ? (
+                      <Check
+                        className="size-4 text-emerald-600"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Copy
+                        className="size-4 text-gold-600"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {copyState === "copied"
+                      ? "Resumen copiado"
+                      : "Copiar resumen"}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleEdit}
+                    className={secondaryButtonClass}
+                  >
+                    <Pencil
+                      className="size-4 text-gold-600"
+                      aria-hidden="true"
+                    />
+                    Editar consulta
+                  </button>
+                </div>
+
+                <p
+                  aria-live="polite"
+                  className={cn(
+                    "mt-3 text-xs leading-relaxed",
+                    copyState === "error" ? "text-red-600" : "text-ink-600",
+                  )}
+                >
+                  {copyState === "copied"
+                    ? "Copiamos el resumen al portapapeles. También podés abrirlo directo en WhatsApp."
+                    : copyState === "error"
+                      ? "No pudimos copiar automáticamente. Mantené presionado el resumen para copiarlo a mano."
+                      : "Tu consulta no se guarda en ningún servidor: viaja con vos al abrir WhatsApp."}
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="form"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-semibold tracking-[0.24em] text-gold-600 uppercase">
+                      Consulta guiada
+                    </p>
+                    <h3 className="mt-1 font-serif text-2xl leading-snug text-navy-950">
+                      Prepará tu mensaje
+                    </h3>
+                  </div>
+                  <span className="hidden shrink-0 rounded-full border border-gold-500/30 bg-gold-200/30 px-3 py-1 text-[11px] font-medium text-gold-600 sm:inline">
+                    Sin costo
+                  </span>
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                  Completá los datos y abrí WhatsApp con el mensaje listo para
+                  enviar.
+                </p>
+
+                <form onSubmit={handleSubmit} noValidate className="mt-6">
+                  <fieldset>
+                    <legend className={labelClass}>
+                      Área de la consulta
+                    </legend>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {AREA_OPTIONS.map((option) => {
+                        const isActive = activeArea === option.id;
+
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            aria-pressed={isActive}
+                            onClick={() => handleAreaSelect(option.id)}
+                            className={cn(
+                              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none",
+                              isActive
+                                ? "border-navy-950 bg-navy-950 text-ivory-50 shadow-sm"
+                                : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-gold-500/60 hover:text-navy-950",
+                            )}
+                          >
+                            {option.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label htmlFor="contact-name" className={labelClass}>
+                        Nombre y apellido
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        value={form.name}
+                        onChange={(event) =>
+                          handleFieldChange("name", event)
+                        }
+                        placeholder="Ej. Ana Pérez"
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={
+                          errors.name ? "contact-name-error" : undefined
+                        }
+                        className={cn(
+                          fieldClass,
+                          "mt-2",
+                          errors.name ? fieldErrorClass : fieldOkClass,
+                        )}
+                      />
+                      {errors.name ? (
+                        <p id="contact-name-error" className={errorClass}>
+                          {errors.name}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-phone" className={labelClass}>
+                        Teléfono o WhatsApp
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel"
+                        value={form.phone}
+                        onChange={(event) =>
+                          handleFieldChange("phone", event)
+                        }
+                        placeholder="Ej. 11 5555 5555"
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.phone)}
+                        aria-describedby={
+                          errors.phone ? "contact-phone-error" : undefined
+                        }
+                        className={cn(
+                          fieldClass,
+                          "mt-2",
+                          errors.phone ? fieldErrorClass : fieldOkClass,
+                        )}
+                      />
+                      {errors.phone ? (
+                        <p id="contact-phone-error" className={errorClass}>
+                          {errors.phone}
+                        </p>
+                      ) : null}
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label htmlFor="contact-locality" className={labelClass}>
+                        Localidad{" "}
+                        <span className="font-normal tracking-normal text-ink-600/70 normal-case">
+                          (CABA / Zona GBA / Provincia)
+                        </span>
+                      </label>
+                      <input
+                        id="contact-locality"
+                        name="locality"
+                        type="text"
+                        autoComplete="address-level2"
+                        value={form.locality}
+                        onChange={(event) =>
+                          handleFieldChange("locality", event)
+                        }
+                        placeholder="Ej. Caballito, CABA"
+                        className={cn(fieldClass, "mt-2", fieldOkClass)}
+                      />
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label htmlFor="contact-message" className={labelClass}>
+                        Contanos brevemente qué ocurrió
+                      </label>
+                      <textarea
+                        id="contact-message"
+                        name="message"
+                        rows={5}
+                        value={form.message}
+                        onChange={(event) =>
+                          handleFieldChange("message", event)
+                        }
+                        placeholder="Fechas, lugar y qué necesitás resolver. Con esos datos podemos orientarte mejor."
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={
+                          errors.message ? "contact-message-error" : undefined
+                        }
+                        className={cn(
+                          fieldClass,
+                          "mt-2 resize-none",
+                          errors.message ? fieldErrorClass : fieldOkClass,
+                        )}
+                      />
+                      {errors.message ? (
+                        <p id="contact-message-error" className={errorClass}>
+                          {errors.message}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-950 px-5 py-3.5 text-sm font-semibold text-ivory-50 shadow-sm transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    <Send
+                      className="size-4 text-gold-500"
+                      aria-hidden="true"
+                    />
+                    Preparar mi consulta
+                  </button>
+
+                  <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-600">
+                    No se envía nada hasta que confirmes en WhatsApp.
+                  </p>
+                </form>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </section>
+  );
+}
