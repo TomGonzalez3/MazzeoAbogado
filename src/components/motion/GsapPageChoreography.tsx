@@ -51,8 +51,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         const heroHours = root.querySelector<HTMLElement>(
           '[data-gsap="hero-hours"]',
         );
-        const heroPortrait = root.querySelector<HTMLElement>(
+        const heroPortraits = gsap.utils.toArray<HTMLElement>(
           '[data-gsap="hero-portrait"]',
+          root,
         );
 
         const heroCascadeTargets = [
@@ -65,14 +66,14 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         if (
           heroCascadeTargets.length > 0 ||
           heroLines.length > 0 ||
-          heroPortrait
+          heroPortraits.length > 0
         ) {
           // 1. Pin the starting state with GSAP while the CSS guard still holds,
           //    so no frame can paint the SSR content and then hide it.
           gsap.set(heroCascadeTargets, { opacity: 0, y: 14 });
           gsap.set(heroLines, { yPercent: 105, opacity: 0 });
-          if (heroPortrait) {
-            gsap.set(heroPortrait, { opacity: 0, y: 14, scale: 1.02 });
+          if (heroPortraits.length > 0) {
+            gsap.set(heroPortraits, { opacity: 0, y: 14, scale: 1.02 });
           }
 
           // 2. Release the CSS guard in the same tick: CSS and GSAP hand over
@@ -114,9 +115,9 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             );
           }
 
-          if (heroPortrait) {
+          if (heroPortraits.length > 0) {
             tl.to(
-              heroPortrait,
+              heroPortraits,
               {
                 y: 0,
                 scale: 1,
@@ -384,7 +385,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             [
               ...heroCascadeTargets,
               ...heroLines,
-              ...(heroPortrait ? [heroPortrait] : []),
+              ...heroPortraits,
             ],
             { clearProps: "transform,opacity,scale" },
           );

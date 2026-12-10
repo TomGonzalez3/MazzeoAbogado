@@ -19,7 +19,7 @@ export function HeroSection() {
     <section
       id="inicio"
       aria-labelledby="hero-heading"
-      className="relative scroll-mt-[68px] overflow-x-clip bg-ivory-100"
+      className="relative scroll-mt-[68px] overflow-x-clip bg-navy-950 lg:bg-ivory-100"
     >
       {/* Desktop: architectural texture on the ivory half of the composition */}
       <div
@@ -77,10 +77,21 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="relative z-10">
-        <div className="bg-navy-900 lg:bg-transparent">
+      {/* Mobile: the whole hero is one continuous navy scene. The textile
+          texture and the top/bottom vignette sit behind the copy so the
+          portrait stage below never reads as a separate light band. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden"
+      >
+        <div className="absolute inset-0 bg-mobile-hero-texture opacity-[0.11] mix-blend-luminosity" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-900/25 to-navy-950/80" />
+      </div>
+
+      <div className="relative z-10 flex min-h-svh flex-col lg:block lg:min-h-0">
+        <div className="lg:bg-transparent">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-            <div className="relative pt-16 pb-8 sm:pt-28 sm:pb-14 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
+            <div className="relative pt-16 pb-6 sm:pt-28 sm:pb-14 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
               <div data-gsap="hero-badge" className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
@@ -93,7 +104,7 @@ export function HeroSection() {
 
               <h1
                 id="hero-heading"
-                className="mt-5 font-serif text-[2.4rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 min-[360px]:text-[2.6rem] sm:mt-7 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
+                className="mt-4 font-serif text-[2.4rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 min-[360px]:text-[2.6rem] sm:mt-7 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
               >
                 <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                   <span data-gsap="hero-line" className="block">
@@ -117,14 +128,14 @@ export function HeroSection() {
 
               <p
                 data-gsap="hero-subtitle"
-                className="mt-4 max-w-md text-base leading-relaxed text-ivory-100/75 sm:mt-6 lg:text-[1.05rem]"
+                className="mt-3 max-w-md text-base leading-relaxed text-ivory-100/75 sm:mt-6 lg:text-[1.05rem]"
               >
                 {siteConfig.hero.subtitle}
               </p>
 
               <div
                 data-gsap="hero-ctas"
-                className="mt-6 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
+                className="mt-5 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
               >
                 <a
                   href={buildWhatsAppUrl(
@@ -161,7 +172,7 @@ export function HeroSection() {
 
               <p
                 data-gsap="hero-hours"
-                className="mt-5 text-[13px] leading-relaxed tracking-wide text-ivory-200/80 sm:mt-7 sm:text-xs"
+                className="mt-4 text-[13px] leading-relaxed tracking-wide text-ivory-200/80 sm:mt-7 sm:text-xs"
               >
                 Primera evaluación sin costo · Respuesta en el día
                 <span className="hidden lg:inline">
@@ -173,31 +184,30 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Mobile: portrait stage on ivory, same navy → ivory transition */}
-        <div className="relative overflow-hidden bg-ivory-100 lg:hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-mobile-hero-texture opacity-[0.16] mix-blend-multiply"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/50 via-ivory-100/70 to-ivory-100/95" />
-          </div>
-
-          <div className="relative flex w-full items-end justify-center [mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_82%,transparent_100%)]">
-            <picture>
-              <source
-                media="(max-width: 1023px)"
-                srcSet={siteConfig.images.heroLawyerCutoutMobile}
-              />
-              <img
-                src={TRANSPARENT_PX}
-                alt={portraitAlt}
-                width={640}
-                height={920}
-                fetchPriority="high"
-                className="h-auto w-[200px] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,16,30,0.18)] min-[360px]:w-[220px] sm:w-[320px]"
-              />
-            </picture>
+        {/* Mobile: the cut-out is anchored to the foot of the same navy scene.
+            A soft bottom mask dissolves the torso into the hero background, so
+            the portrait reads as part of the scene instead of a photo strip. */}
+        <div className="relative isolate -mt-6 flex-auto h-[clamp(230px,40svh,410px)] overflow-hidden lg:hidden">
+          <div
+            data-gsap="hero-portrait"
+            className="relative flex h-full w-full items-start justify-center"
+          >
+            <div className="relative size-full [mask-image:linear-gradient(to_bottom,#000_0%,#000_64%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_0%,#000_64%,transparent_100%)]">
+              <picture>
+                <source
+                  media="(max-width: 1023px)"
+                  srcSet={siteConfig.images.heroLawyerCutoutMobile}
+                />
+                <img
+                  src={TRANSPARENT_PX}
+                  alt={portraitAlt}
+                  width={640}
+                  height={920}
+                  fetchPriority="high"
+                  className="absolute top-0 left-1/2 h-auto w-[clamp(250px,86vw,420px)] max-w-none -translate-x-1/2 object-contain object-top select-none"
+                />
+              </picture>
+            </div>
           </div>
         </div>
       </div>
