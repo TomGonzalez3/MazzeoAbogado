@@ -55,14 +55,14 @@ export function WhatsAppFloat() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Consultar por WhatsApp al Dr. Mazzeo"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-3 py-2.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-3 py-2.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             WhatsApp
           </a>
           <a
             href="#contacto"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory-50/20 px-3 py-2.5 text-xs font-semibold text-ivory-50 transition-colors hover:border-gold-500/60 hover:text-gold-200 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory-50/20 px-3 py-2.5 text-sm font-semibold text-ivory-50 transition-colors hover:border-gold-500/60 hover:text-gold-200 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
           >
             <FileText className="size-4 text-gold-500" aria-hidden="true" />
             Formulario

@@ -73,7 +73,7 @@ export function Navbar() {
           : "border-ivory-200/70 bg-ivory-50/95 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center sm:h-16 justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-8 lg:px-10">
         <a
           href="#inicio"
           className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 sm:gap-3"
@@ -85,10 +85,10 @@ export function Navbar() {
             className="shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
           />
           <span className="flex flex-col">
-            <span className="font-serif text-[1.05rem] leading-none font-semibold tracking-[0.14em] text-navy-900 sm:text-[1.15rem]">
+            <span className="font-serif text-lg leading-none font-semibold tracking-[0.14em] text-navy-900 sm:text-xl">
               {siteConfig.brand.shortName}
             </span>
-            <span className="mt-1 text-[0.6rem] leading-none font-semibold tracking-[0.26em] text-gold-700 uppercase">
+            <span className="mt-1 text-[0.68rem] leading-none font-semibold tracking-[0.26em] text-gold-700 uppercase sm:text-xs">
               {siteConfig.brand.titleSuffix}
             </span>
           </span>
@@ -107,7 +107,7 @@ export function Navbar() {
                 href={link.href}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "group relative py-1 text-sm font-medium transition-colors duration-200 hover:text-navy-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
+                  "group relative py-1 text-[0.95rem] font-medium transition-colors duration-200 hover:text-navy-900 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-4 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:text-base",
                   isActive ? "text-navy-900" : "text-ink-600",
                 )}
               >
@@ -129,7 +129,7 @@ export function Navbar() {
             href="#contacto"
             aria-current={isContactActive ? "true" : undefined}
             className={cn(
-              "group inline-flex items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-sm font-medium text-ivory-50 shadow-sm transition-all duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none",
+              "group inline-flex items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-sm font-medium text-ivory-50 shadow-sm transition-all duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:text-[0.95rem]",
               isContactActive && "ring-2 ring-gold-500/70 ring-offset-2 ring-offset-ivory-50",
             )}
           >
@@ -144,7 +144,7 @@ export function Navbar() {
           href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full bg-gold-500 py-2 pr-2 pl-4 text-xs font-semibold text-navy-950 shadow-sm transition-colors duration-200 hover:bg-gold-600 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none md:hidden"
+          className="group inline-flex items-center gap-2 rounded-full bg-gold-500 py-2 pr-2 pl-4 text-sm font-semibold text-navy-950 shadow-sm transition-colors duration-200 hover:bg-gold-600 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none md:hidden"
         >
           <span>WhatsApp</span>
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-950 text-gold-500">

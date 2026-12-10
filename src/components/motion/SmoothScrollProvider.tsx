@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const NAV_SCROLL_OFFSET = -68;
+const NAV_SCROLL_OFFSET = -76;
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {

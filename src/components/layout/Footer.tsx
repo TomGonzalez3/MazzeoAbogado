@@ -30,14 +30,14 @@ export function Footer() {
                 </span>
                 {siteConfig.brand.titleSuffix}
               </p>
-              <p className="mt-0.5 text-xs text-ivory-200/80">
+              <p className="mt-0.5 text-sm text-ivory-200/80">
                 {siteConfig.brand.jurisdiction}
               </p>
             </div>
           </div>
 
           <nav aria-label="Navegación del sitio">
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
               {navigationLinks.map((link) => (
                 <li key={link.href}>
                   <a
@@ -55,7 +55,7 @@ export function Footer() {
             href={siteConfig.brand.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs text-ivory-200/85 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
+            className="inline-flex items-center gap-1.5 text-sm text-ivory-200/85 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none"
           >
             <AtSign className="size-3.5 text-gold-500" aria-hidden="true" />
             {siteConfig.brand.instagramHandle}
@@ -69,7 +69,7 @@ export function Footer() {
           MAZZEO
         </p>
 
-        <div className="flex flex-col gap-2.5 border-t border-gold-500/20 pt-3.5 text-xs leading-relaxed text-ivory-200/75 sm:gap-3 sm:flex-row sm:pt-5 sm:items-center sm:justify-between sm:gap-8">
+        <div className="flex flex-col gap-2.5 border-t border-gold-500/20 pt-3.5 text-xs leading-relaxed text-ivory-200/75 sm:gap-3 sm:flex-row sm:pt-5 sm:items-center sm:justify-between sm:gap-8 sm:text-sm">
           <p>
             © {new Date().getFullYear()} {siteConfig.brand.name} ·{" "}
             {siteConfig.brand.titleSuffix}. Todos los derechos reservados.

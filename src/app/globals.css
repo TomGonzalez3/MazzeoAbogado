@@ -38,6 +38,20 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Progressive root scaling: 16px stays on mobile and standard laptops, while
+   large monitors get slightly larger, more comfortable reading. */
+@media (min-width: 1440px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    font-size: 18.5px;
+  }
+}
+
 /* Lenis drives scrolling programmatically; disable native smooth behavior to avoid fighting it. */
 html.lenis,
 html.lenis-active {

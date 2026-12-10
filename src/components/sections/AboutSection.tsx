@@ -14,7 +14,7 @@ export function AboutSection() {
     <section
       id="sobre-mi"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 border-y border-gold-500/20 bg-navy-900 py-6 text-ivory-50 sm:py-12 lg:py-16"
+      className="scroll-mt-16 border-y border-gold-500/20 bg-navy-900 py-6 text-ivory-50 sm:scroll-mt-[72px] sm:py-12 lg:py-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div
@@ -35,20 +35,20 @@ export function AboutSection() {
 
             <h2
               id="about-heading"
-              className="mt-3 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-balance text-ivory-50 sm:text-4xl"
+              className="mt-3 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-balance text-ivory-50 sm:text-4xl lg:text-[2.75rem]"
             >
               {siteConfig.about.compactTitle}
             </h2>
 
-            <p className="mt-2 text-sm leading-relaxed text-ivory-100/80 sm:text-base">
+            <p className="mt-2 text-base leading-relaxed text-ivory-100/80 lg:text-[1.08rem]">
               {siteConfig.about.compactBio}
             </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100">
+              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100 sm:text-sm">
                 CABA y Provincia de Buenos Aires
               </span>
-              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100">
+              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100 sm:text-sm">
                 Presencial y online
               </span>
             </div>
@@ -102,10 +102,10 @@ export function AboutSection() {
                 )}
               </span>
               <div>
-                <p className="text-sm font-semibold text-ivory-50">
+                <p className="text-base font-semibold text-ivory-50">
                   {step.shortTitle ?? step.title}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-ivory-100/70">
+                <p className="mt-1 text-sm leading-relaxed text-ivory-100/70">
                   {step.shortDescription ?? step.description}
                 </p>
               </div>
