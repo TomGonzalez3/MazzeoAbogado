@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { MotionConfig } from "motion/react";
 
 import { Footer } from "@/components/layout/Footer";
@@ -15,12 +15,15 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { PracticeAreasSection } from "@/components/sections/PracticeAreasSection";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
+import { MutterIntro } from "@/components/intro/MutterIntro";
 import { siteConfig, type PracticeAreaId } from "@/data/site-config";
 
 export function LandingPageClient() {
+  const [showIntro, setShowIntro] = useState(true);
   const [selectedArea, setSelectedArea] = useState<PracticeAreaId | "otra">(
     "transito",
   );
+  const finishIntro = useCallback(() => setShowIntro(false), []);
 
   const showTestimonials =
     siteConfig.testimonials.enabled && siteConfig.testimonials.items.length > 0;
@@ -30,7 +33,11 @@ export function LandingPageClient() {
       <SmoothScrollProvider>
         <ScrollProgressBar />
         <GsapPageChoreography>
-          <div className="min-h-dvh bg-ivory-50 text-ink-900">
+          <div
+            aria-hidden={showIntro}
+            className="min-h-dvh bg-ivory-50 text-ink-900"
+            inert={showIntro}
+          >
             <Navbar />
             <main>
               <HeroSection />
@@ -99,6 +106,7 @@ export function LandingPageClient() {
             <Footer />
             <WhatsAppFloat />
           </div>
+          {showIntro ? <MutterIntro onComplete={finishIntro} /> : null}
         </GsapPageChoreography>
       </SmoothScrollProvider>
     </MotionConfig>

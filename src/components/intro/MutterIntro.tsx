@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 import styles from "./MutterIntro.module.css";
 
@@ -11,6 +10,7 @@ const MAX_NOISE = 13;
 const TOTAL_TICKS = NAME.length + MAX_NOISE;
 const ANIMATION_MS = TOTAL_TICKS * TICK_MS;
 const HOLD_MS = 760;
+const FADE_MS = 650;
 
 function getScrambledName(step: number) {
   const resolved = Math.min(NAME.length, step);
@@ -39,8 +39,10 @@ function NameLines({ value }: { value: string }) {
   );
 }
 
-export function MutterIntro() {
+export function MutterIntro({ onComplete }: { onComplete: () => void }) {
   const [step, setStep] = useState(0);
+  const [isLeaving, setIsLeaving] = useState(false);
+  const elapsedRef = useRef(0);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -55,8 +57,9 @@ export function MutterIntro() {
     let frameId = 0;
     let inViewport = true;
     let pageVisible = document.visibilityState === "visible";
-    let hasRedirected = false;
     let displayedStep = -1;
+    let leavingStarted = false;
+    const fadeDuration = reduceMotion.matches ? 0 : FADE_MS;
 
     const syncStep = () => {
       const nextStep = Math.min(TOTAL_TICKS, Math.floor(elapsed / TICK_MS));
@@ -66,7 +69,10 @@ export function MutterIntro() {
       }
     };
 
+    elapsedRef.current = elapsed;
     syncStep();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
     const observer =
       section && "IntersectionObserver" in window
@@ -86,6 +92,7 @@ export function MutterIntro() {
     const onMotionPreferenceChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
         elapsed = ANIMATION_MS;
+        elapsedRef.current = elapsed;
         syncStep();
       }
       lastFrame = 0;
@@ -97,13 +104,17 @@ export function MutterIntro() {
     const tick = (now: number) => {
       if (pageVisible && inViewport) {
         if (lastFrame > 0) elapsed += now - lastFrame;
+        elapsed = Math.max(elapsed, elapsedRef.current);
+        elapsedRef.current = elapsed;
         syncStep();
 
-        if (elapsed >= ANIMATION_MS + HOLD_MS) {
-          if (!hasRedirected) {
-            hasRedirected = true;
-            window.location.replace("/");
-          }
+        if (elapsed >= ANIMATION_MS + HOLD_MS && !leavingStarted) {
+          leavingStarted = true;
+          setIsLeaving(true);
+        }
+
+        if (elapsed >= ANIMATION_MS + HOLD_MS + fadeDuration) {
+          onComplete();
           return;
         }
       }
@@ -119,22 +130,33 @@ export function MutterIntro() {
       observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reduceMotion.removeEventListener("change", onMotionPreferenceChange);
+      document.body.style.overflow = previousOverflow;
     };
-  }, []);
+  }, [onComplete]);
 
   const scrambledName = getScrambledName(step);
+  const skipToSite = () => {
+    elapsedRef.current = ANIMATION_MS + HOLD_MS;
+    setStep(TOTAL_TICKS);
+    setIsLeaving(true);
+  };
 
   return (
-    <main className={styles.page}>
+    <div
+      aria-label="Presentación del Dr. Ezequiel Mazzeo"
+      aria-modal="true"
+      className={`${styles.page} ${isLeaving ? styles.leaving : ""}`}
+      data-mutter-intro
+      role="dialog"
+    >
       <section
-        aria-label="Presentación del Dr. Ezequiel Mazzeo"
         className={styles.stage}
-        data-mutter-intro
       >
-        <Link
-          aria-label="Ir al sitio del Dr. Ezequiel Mazzeo"
+        <button
+          aria-label="Continuar al sitio del Dr. Ezequiel Mazzeo"
           className={styles.nameLink}
-          href="/"
+          onClick={skipToSite}
+          type="button"
         >
           <span aria-hidden="true" className={styles.animatedName}>
             <NameLines value={scrambledName} />
@@ -142,8 +164,8 @@ export function MutterIntro() {
           <span aria-hidden="true" className={styles.reducedMotionName}>
             <NameLines value={NAME} />
           </span>
-        </Link>
+        </button>
       </section>
-    </main>
+    </div>
   );
 }

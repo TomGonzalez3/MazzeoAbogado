@@ -27,30 +27,42 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<string>("inicio");
 
   useEffect(() => {
-    const sections = OBSERVED_SECTION_IDS.map((id) =>
-      document.getElementById(id),
-    ).filter((section): section is HTMLElement => section !== null);
+    let frameId = 0;
 
-    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
-      return;
-    }
+    const updateActiveSection = () => {
+      if (frameId) return;
 
-    // A narrow band across the middle of the viewport decides which section is "current".
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      frameId = window.requestAnimationFrame(() => {
+        frameId = 0;
+        const activationPoint = window.innerHeight * 0.45;
+        let currentSection = "inicio";
 
-        if (visibleEntry?.target.id) {
-          setActiveSection(visibleEntry.target.id);
+        for (const id of OBSERVED_SECTION_IDS) {
+          const section = document.getElementById(id);
+          if (!section) continue;
+
+          if (section.getBoundingClientRect().top <= activationPoint) {
+            currentSection = id;
+          } else {
+            break;
+          }
         }
-      },
-      { rootMargin: "-42% 0px -42% 0px", threshold: [0, 0.15, 0.4, 0.75, 1] },
-    );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+        setActiveSection((previous) =>
+          previous === currentSection ? previous : currentSection,
+        );
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   return (
