@@ -7,7 +7,9 @@ const navigationLinks = [
   { label: "Inicio", href: "#inicio" },
   { label: "Áreas", href: "#areas" },
   { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Cobertura", href: "#cobertura" },
+  ...(siteConfig.sections.coverage
+    ? [{ label: "Cobertura", href: "#cobertura" }]
+    : []),
   { label: "Preguntas", href: "#preguntas" },
   { label: "Contacto", href: "#contacto" },
 ];

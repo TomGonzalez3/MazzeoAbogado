@@ -45,7 +45,7 @@ export function LandingPageClient() {
               <PracticeAreasSection
                 onSelectArea={(areaId) => setSelectedArea(areaId)}
               />
-              <CoverageSection />
+              {siteConfig.sections.coverage ? <CoverageSection /> : null}
               <FaqSection />
               <ContactSection
                 selectedArea={selectedArea}

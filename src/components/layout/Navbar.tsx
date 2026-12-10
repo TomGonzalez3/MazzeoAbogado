@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Áreas", href: "#areas" },
-  { label: "Cobertura", href: "#cobertura" },
+  ...(siteConfig.sections.coverage
+    ? [{ label: "Cobertura", href: "#cobertura" }]
+    : []),
   { label: "Preguntas", href: "#preguntas" },
   { label: "Contacto", href: "#contacto" },
 ] as const;
@@ -18,7 +20,7 @@ const OBSERVED_SECTION_IDS = [
   "inicio",
   "sobre-mi",
   "areas",
-  "cobertura",
+  ...(siteConfig.sections.coverage ? (["cobertura"] as const) : []),
   "preguntas",
   "contacto",
 ] as const;

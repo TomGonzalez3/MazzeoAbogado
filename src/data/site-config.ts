@@ -291,6 +291,8 @@ export const siteConfig = {
     items: [] as TestimonialItem[],
   },
   sections: {
+    // Enables the Coverage section and its Navbar/Footer links when true.
+    coverage: false,
     trustBar: false,
     fullProcess: false,
     fullAbout: true,
