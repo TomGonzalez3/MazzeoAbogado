@@ -132,9 +132,9 @@ function ContactChip({
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="flex min-w-0 flex-1 items-center gap-2 rounded-full py-1 pr-2 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+        className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full py-0.5 pr-2 sm:gap-2 sm:py-1 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 [&_svg]:size-3.5">
+        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 sm:size-8 [&_svg]:size-3.5">
           {icon}
         </span>
         <span className="min-w-0">
@@ -152,7 +152,7 @@ function ContactChip({
           type="button"
           onClick={onCopy}
           aria-label={`Copiar ${label}`}
-          className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-ivory-200 bg-ivory-50 transition-colors hover:border-gold-500/60 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-ivory-200 bg-ivory-50 sm:size-8 transition-colors hover:border-gold-500/60 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {copied ? (
             <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
@@ -311,8 +311,8 @@ export function ContactSection({
   const trimmedLocality = form.locality.trim();
 
   return (
-    <section id="contacto" className="scroll-mt-16 bg-ivory-50 py-12 lg:py-16">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-12 lg:px-10">
+    <section id="contacto" className="scroll-mt-16 bg-ivory-50 py-6 sm:py-12 lg:py-16">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-4 px-5 sm:gap-8 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-12 lg:px-10">
         <div
           data-gsap="reveal-up"
           className="min-w-0 lg:col-start-1 lg:row-start-1 lg:order-1"
@@ -326,11 +326,11 @@ export function ContactSection({
             Contacto directo
           </p>
 
-          <h2 className="mt-3 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.5rem]">
+          <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.5rem]">
             Contanos tu consulta
           </h2>
 
-          <p className="mt-3 max-w-lg text-sm leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-600">
             Elegí WhatsApp o completá el formulario. La primera evaluación no
             tiene costo y la respondemos a la brevedad.
           </p>
@@ -338,7 +338,7 @@ export function ContactSection({
 
         <div
           data-gsap="reveal-up"
-          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm sm:p-7 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-3.5 shadow-sm sm:p-7 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <AnimatePresence mode="wait" initial={false}>
             {readyMessage ? (
@@ -463,17 +463,17 @@ export function ContactSection({
                     Sin costo
                   </span>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-600">
                   Completá los datos y abrí WhatsApp con el mensaje listo para
                   enviar.
                 </p>
 
-                <form onSubmit={handleSubmit} noValidate className="mt-5">
+                <form onSubmit={handleSubmit} noValidate className="mt-4 sm:mt-5">
                   <fieldset>
                     <legend className={labelClass}>
                       Área de la consulta
                     </legend>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
+                    <div className="mt-2 flex flex-wrap gap-1.5">
                       {AREA_OPTIONS.map((option) => {
                         const isActive = activeArea === option.id;
 
@@ -497,7 +497,7 @@ export function ContactSection({
                     </div>
                   </fieldset>
 
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-2 sm:gap-4">
                     <div>
                       <label htmlFor="contact-name" className={labelClass}>
                         Nombre y apellido
@@ -569,7 +569,7 @@ export function ContactSection({
                     aria-expanded={showOptional}
                     aria-controls="contact-optional"
                     onClick={handleToggleOptional}
-                    className="mt-4 inline-flex items-center gap-2 rounded-full px-1 text-xs font-semibold text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="mt-3 inline-flex items-center gap-2 rounded-full px-1 sm:mt-4 text-xs font-semibold text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     <Plus
                       className={cn(
@@ -586,7 +586,7 @@ export function ContactSection({
                   {showOptional ? (
                     <div
                       id="contact-optional"
-                      className="mt-4 grid gap-4 border-t border-ivory-200 pt-4"
+                      className="mt-3 grid gap-3 border-t border-ivory-200 pt-3 sm:mt-4 sm:gap-4 sm:pt-4"
                     >
                       <div>
                         <label htmlFor="contact-locality" className={labelClass}>
@@ -630,7 +630,7 @@ export function ContactSection({
 
                   <button
                     type="submit"
-                    className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-950 px-5 py-3.5 text-sm font-semibold text-ivory-50 shadow-sm transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-950 sm:mt-5 px-5 py-3.5 text-sm font-semibold text-ivory-50 shadow-sm transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
                     <Send
                       className="size-4 text-gold-500"
@@ -639,7 +639,7 @@ export function ContactSection({
                     Preparar mi consulta
                   </button>
 
-                  <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-600">
+                  <p className="mt-2 text-center text-[11px] sm:mt-3 leading-relaxed text-ink-600">
                     No se envía nada hasta que confirmes en WhatsApp.
                   </p>
                 </form>
@@ -649,7 +649,7 @@ export function ContactSection({
         </div>
 
         <div className="min-w-0 lg:col-start-1 lg:row-start-2 lg:order-1">
-          <div data-gsap="stagger-group" className="grid gap-2">
+          <div data-gsap="stagger-group" className="grid gap-1.5 sm:gap-2">
             <ContactChip
               icon={<MessageCircle aria-hidden="true" />}
               label="WhatsApp"
@@ -676,7 +676,7 @@ export function ContactSection({
             />
           </div>
 
-          <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-ink-600">
+          <p className="mt-2 flex items-start gap-2 text-[11px] sm:mt-3 leading-relaxed text-ink-600">
             <MapPin
               className="mt-0.5 size-3.5 shrink-0 text-gold-600"
               aria-hidden="true"
@@ -686,7 +686,7 @@ export function ContactSection({
             </span>
           </p>
 
-          <div id="preguntas" className="mt-6 scroll-mt-20">
+          <div id="preguntas" className="mt-4 scroll-mt-20 sm:mt-6">
             <p className="text-[11px] font-semibold tracking-[0.2em] text-gold-700 uppercase">
               Preguntas esenciales
             </p>
@@ -705,7 +705,7 @@ export function ContactSection({
                   className="border-b border-ivory-200"
                 >
                   <Accordion.Header>
-                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors hover:text-gold-600 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none">
+                    <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-2.5 text-left sm:py-3.5 transition-colors hover:text-gold-600 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none">
                       <span className="font-serif text-sm leading-snug font-semibold text-navy-900 sm:text-base">
                         {faq.question}
                       </span>

@@ -14,7 +14,7 @@ export function AboutSection() {
     <section
       id="sobre-mi"
       aria-labelledby="about-heading"
-      className="scroll-mt-16 border-y border-gold-500/20 bg-navy-900 py-12 text-ivory-50 lg:py-16"
+      className="scroll-mt-16 border-y border-gold-500/20 bg-navy-900 py-6 text-ivory-50 sm:py-12 lg:py-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div
@@ -35,16 +35,16 @@ export function AboutSection() {
 
             <h2
               id="about-heading"
-              className="mt-4 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-balance text-ivory-50 sm:text-4xl"
+              className="mt-3 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-balance text-ivory-50 sm:text-4xl"
             >
               {siteConfig.about.compactTitle}
             </h2>
 
-            <p className="mt-4 text-sm leading-relaxed text-ivory-100/80 sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-ivory-100/80 sm:text-base">
               {siteConfig.about.compactBio}
             </p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100">
                 CABA y Provincia de Buenos Aires
               </span>
@@ -54,7 +54,7 @@ export function AboutSection() {
             </div>
 
             {showCredentials && (
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ivory-50/10 pt-4 text-xs text-ivory-100/70">
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ivory-50/10 pt-4 text-xs text-ivory-100/70">
                 {hasCpacf && (
                   <span>
                     <span className="font-semibold tracking-[0.14em] text-gold-500 uppercase">
@@ -84,7 +84,7 @@ export function AboutSection() {
 
         <div
           data-gsap="stagger-group"
-          className="mt-8 grid grid-cols-1 gap-4 border-t border-gold-500/20 pt-7 sm:grid-cols-3"
+          className="mt-4 grid grid-cols-1 gap-3 border-t border-gold-500/20 pt-3 sm:mt-8 sm:gap-4 sm:pt-7 sm:grid-cols-3"
         >
           {siteConfig.processSteps.map((step, index) => (
             <div

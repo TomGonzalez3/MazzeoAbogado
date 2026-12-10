@@ -74,7 +74,7 @@ export function PracticeAreasSection({
     <section
       id="areas"
       aria-labelledby="areas-heading"
-      className="scroll-mt-16 bg-ivory-100 py-12 lg:py-16"
+      className="scroll-mt-16 bg-ivory-100 py-6 sm:py-12 lg:py-16"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div data-gsap="reveal-up" className="max-w-2xl">
@@ -90,18 +90,18 @@ export function PracticeAreasSection({
           </div>
           <h2
             id="areas-heading"
-            className="mt-4 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]"
+            className="mt-3 font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]"
           >
             ¿En qué te puedo ayudar?
           </h2>
-          <p className="mt-4 text-sm leading-relaxed text-ink-600 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-ink-600 sm:text-base">
             Elegí la situación que más se parezca a la tuya y contame qué pasó.
           </p>
         </div>
 
         <div
           data-gsap="stagger-group"
-          className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4"
+          className="mt-4 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-4"
         >
           {areas.map((area) => (
             <button
@@ -109,7 +109,7 @@ export function PracticeAreasSection({
               type="button"
               data-gsap="stagger-item"
               onClick={() => handleSelectArea(area.id)}
-              className="group flex h-full flex-col rounded-2xl border border-ivory-200 bg-white p-4 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/50 hover:shadow-[0_18px_40px_-28px_rgba(12,26,43,0.45)] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 focus-visible:outline-none sm:p-5"
+              className="group flex h-full flex-col rounded-2xl border border-ivory-200 bg-white p-3 sm:p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/50 hover:shadow-[0_18px_40px_-28px_rgba(12,26,43,0.45)] focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-100 focus-visible:outline-none sm:p-5"
             >
               <span className="flex items-center gap-2 text-[0.68rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
                 <AreaIcon
@@ -119,7 +119,7 @@ export function PracticeAreasSection({
                 {area.shortTitle}
               </span>
 
-              <span className="mt-3 font-serif text-lg leading-[1.12] font-semibold text-navy-900 sm:text-xl">
+              <span className="mt-2.5 font-serif text-lg leading-[1.12] font-semibold text-navy-900 sm:text-xl">
                 {area.situationTitle}
               </span>
 
@@ -127,7 +127,7 @@ export function PracticeAreasSection({
                 {area.shortSummary}
               </span>
 
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900">
+              <span className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900">
                 Consultar
                 <ArrowUpRight
                   aria-hidden="true"
@@ -138,7 +138,7 @@ export function PracticeAreasSection({
           ))}
         </div>
 
-        <div className="mt-7 flex flex-col gap-2 border-t border-ivory-200 pt-5 text-sm text-ink-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-4 flex flex-col gap-2 border-t border-ivory-200 pt-3 sm:mt-7 sm:pt-5 text-sm text-ink-600 sm:flex-row sm:items-center sm:justify-between">
           <p>
             <span className="font-semibold text-navy-900">¿Otra situación?</span>{" "}
             Escribime y vemos cómo encararla.

@@ -14,8 +14,8 @@ const navigationLinks = [
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-ivory-50">
-      <div className="mx-auto w-full max-w-7xl px-5 pt-10 pb-24 sm:px-8 sm:pb-10 lg:px-10 lg:py-12">
-        <div className="grid gap-6 border-b border-gold-500/20 pb-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-6 pb-20 sm:px-8 sm:pt-10 sm:pb-10 lg:px-10 lg:py-12">
+        <div className="grid gap-4 border-b border-gold-500/20 pb-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:gap-10">
           <div className="flex items-center gap-3">
             <MazzeoMonogram
               size={40}
@@ -64,12 +64,12 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="my-4 text-center font-serif text-5xl leading-none tracking-[0.18em] text-ivory-50/10 select-none sm:text-7xl lg:text-8xl"
+          className="my-3 hidden text-center font-serif text-5xl leading-none tracking-[0.18em] text-ivory-50/10 select-none sm:my-4 sm:block sm:text-7xl lg:text-8xl"
         >
           MAZZEO
         </p>
 
-        <div className="flex flex-col gap-3 border-t border-gold-500/20 pt-5 text-xs leading-relaxed text-ivory-200/75 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+        <div className="flex flex-col gap-2.5 border-t border-gold-500/20 pt-3.5 text-xs leading-relaxed text-ivory-200/75 sm:gap-3 sm:flex-row sm:pt-5 sm:items-center sm:justify-between sm:gap-8">
           <p>
             © {new Date().getFullYear()} {siteConfig.brand.name} ·{" "}
             {siteConfig.brand.titleSuffix}. Todos los derechos reservados.

@@ -73,7 +73,7 @@ export function Navbar() {
           : "border-ivory-200/70 bg-ivory-50/95 backdrop-blur-md",
       )}
     >
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center sm:h-16 justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <a
           href="#inicio"
           className="group flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 sm:gap-3"

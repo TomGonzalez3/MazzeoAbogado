@@ -30,10 +30,10 @@ export function HeroSection() {
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:min-h-[560px] lg:grid-cols-12 xl:min-h-[600px]">
           {/* Portrait column: first on mobile, editorial right column on desktop */}
-          <div className="relative order-first bg-transparent pt-5 pb-1 sm:pt-7 lg:order-last lg:col-span-5 lg:flex lg:items-stretch lg:bg-ivory-100 lg:py-0">
+          <div className="relative order-first bg-transparent pt-2.5 pb-0 sm:pt-7 sm:pb-1 lg:order-last lg:col-span-5 lg:flex lg:items-stretch lg:bg-ivory-100 lg:py-0">
             <div
               data-gsap="hero-portrait"
-              className="relative mx-auto aspect-[3/4] w-[215px] overflow-hidden rounded-2xl border border-gold-500/30 bg-ivory-100 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:w-[250px] lg:mx-0 lg:aspect-auto lg:h-full lg:w-full lg:max-w-none lg:rounded-none lg:border-0 lg:shadow-none"
+              className="relative mx-auto aspect-[3/4] w-[168px] overflow-hidden rounded-2xl border border-gold-500/30 bg-ivory-100 shadow-[0_18px_45px_rgba(0,0,0,0.28)] sm:w-[250px] lg:mx-0 lg:aspect-auto lg:h-full lg:w-full lg:max-w-none lg:rounded-none lg:border-0 lg:shadow-none"
             >
               <div
                 data-gsap="hero-portrait-parallax"
@@ -61,7 +61,7 @@ export function HeroSection() {
           </div>
 
           {/* Text column: below the portrait on mobile, 7-column navy panel on desktop */}
-          <div className="relative order-last pt-4 pb-10 sm:pt-5 sm:pb-12 lg:order-first lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:border-r lg:border-gold-500/25 lg:py-16 lg:pr-14 xl:py-20 xl:pr-16">
+          <div className="relative order-last pt-2.5 pb-5 sm:pt-5 sm:pb-12 lg:order-first lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:border-r lg:border-gold-500/25 lg:py-16 lg:pr-14 xl:py-20 xl:pr-16">
             {/* Desktop Oxford Navy panel anchored to the column's right edge */}
             <div
               aria-hidden="true"
@@ -96,21 +96,21 @@ export function HeroSection() {
               <h1
                 id="hero-heading"
                 data-gsap="hero-title"
-                className="mt-4 font-serif text-[2rem] leading-[1.06] font-semibold tracking-[-0.015em] text-balance text-ivory-50 sm:mt-5 sm:text-5xl lg:mt-6 lg:text-[3.5rem] xl:text-[3.95rem]"
+                className="mt-3 font-serif text-[2rem] leading-[1.06] font-semibold tracking-[-0.015em] text-balance text-ivory-50 sm:mt-5 sm:text-5xl lg:mt-6 lg:text-[3.5rem] xl:text-[3.95rem]"
               >
                 {siteConfig.hero.title}
               </h1>
 
               <p
                 data-gsap="hero-subtitle"
-                className="mt-3 max-w-xl text-sm leading-relaxed text-ivory-100/85 sm:mt-5 sm:text-base lg:text-[1.06rem]"
+                className="mt-2.5 max-w-xl text-sm leading-relaxed text-ivory-100/85 sm:mt-5 sm:text-base lg:text-[1.06rem]"
               >
                 {siteConfig.hero.subtitle}
               </p>
 
               <div
                 data-gsap="hero-ctas"
-                className="mt-5 flex items-stretch gap-2.5 sm:mt-7 sm:gap-3.5"
+                className="mt-3.5 flex items-stretch gap-2.5 sm:mt-7 sm:gap-3.5"
               >
                 <a
                   href={buildWhatsAppUrl(
@@ -145,7 +145,7 @@ export function HeroSection() {
 
               <p
                 data-gsap="hero-hours"
-                className="mt-4 flex items-center gap-2.5 text-[0.72rem] leading-relaxed text-ivory-200/75 sm:mt-6 sm:text-xs"
+                className="mt-2.5 flex items-center gap-2.5 text-[0.72rem] leading-relaxed text-ivory-200/75 sm:mt-6 sm:text-xs"
               >
                 <span
                   aria-hidden="true"

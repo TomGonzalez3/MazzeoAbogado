@@ -35,11 +35,15 @@ export function LandingPageClient() {
             <Navbar />
             <main>
               <HeroSection />
-              <TrustBar />
+
+              {siteConfig.sections.trustBar ? <TrustBar /> : null}
+
               <PracticeAreasSection
                 onSelectArea={(areaId) => setSelectedArea(areaId)}
               />
-              <ProcessSection />
+
+              {siteConfig.sections.fullProcess ? <ProcessSection /> : null}
+
               <AboutSection />
 
               {showTestimonials ? (
@@ -93,7 +97,8 @@ export function LandingPageClient() {
                 </section>
               ) : null}
 
-              <FaqSection />
+              {siteConfig.sections.fullFaq ? <FaqSection /> : null}
+
               <ContactSection
                 selectedArea={selectedArea}
                 onAreaChange={setSelectedArea}
