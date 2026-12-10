@@ -70,15 +70,15 @@ export const siteConfig = {
     aboutTribunales: "/images/about-tribunales.png",
   },
   hero: {
-    badge: "CABA y Provincia de Buenos Aires · Atención Directa",
-    title: "Defensa legal clara y directa para tu caso.",
+    badge: "CABA y Provincia de Buenos Aires · Atención directa",
+    title: "Asesoramiento legal directo en accidentes, trabajo y sucesiones.",
     subtitle:
-      "Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones. Hablás directo con el Dr. Ezequiel Mazzeo, sin intermediarios.",
+      "Accidentes de tránsito, reclamos ante la ART, conflictos laborales y sucesiones. Hablás con el Dr. Ezequiel Mazzeo desde la primera consulta.",
     primaryCta: "Consultar por WhatsApp",
     primaryWhatsappPrefill: "Hola Dr. Mazzeo, quisiera realizar una consulta legal.",
     secondaryCta: "Ver áreas",
     trustLine:
-      "Atención directa · Respuesta en el día · Primera consulta sin costo",
+      "Atención personal · Respuesta en el día · Primera evaluación sin costo",
   },
   trustPillars: [
     {
@@ -91,7 +91,7 @@ export const siteConfig = {
     {
       id: "trato-directo",
       iconName: "user-check",
-      title: "Trato directo sin intermediarios",
+      title: "Trato personal con tu abogado",
       description:
         "Hablás siempre con el Dr. Mazzeo: no hay gestores ni estudios impersonales de por medio.",
     },
@@ -107,18 +107,18 @@ export const siteConfig = {
       iconName: "shield-check",
       title: "Claridad en honorarios y plazos",
       description:
-        "Antes de avanzar sabés cuánto cuesta, qué plazos manejamos y qué podés esperar de tu caso.",
+        "Antes de avanzar sabés cuánto cuesta, qué plazos manejo y qué podés esperar de tu caso.",
     },
   ] as TrustPillar[],
   about: {
     eyebrow: "Sobre mí",
-    title: "Cercanía, estrategia y respaldo jurídico.",
-    compactTitle: "Trato directo, sin vueltas ni gestores.",
+    title: "Cercanía, estrategia y criterio legal.",
+    compactTitle: "Hablás directo con quien lleva tu caso.",
     compactBio:
-      "Atiendo personalmente cada caso, sin gestores ni intermediarios. Te explico qué opciones tenés en palabras simples y qué conviene a tus intereses. Después impulso el reclamo con seguimiento real, para que sepas siempre en qué etapa está tu expediente.",
-    lead: "Soy Ezequiel Mazzeo, abogado dedicado a acompañar a personas y familias en momentos donde necesitás respuestas concretas y un profesional presente.",
+      "Atiendo personalmente cada expediente en CABA y Provincia de Buenos Aires. Te explico tus opciones en palabras simples, defino con vos el reclamo que conviene y te mantengo al tanto de cada avance.",
+    lead: "Soy Ezequiel Mazzeo, abogado dedicado a acompañar a personas y familias cuando necesitan respuestas claras y un profesional presente.",
     paragraphs: [
-      "Trabajo de manera directa con cada cliente, sin capas de intermediarios ni respuestas armadas. Mi objetivo es que entiendas en qué situación legal estás, qué opciones tenés y cuál conviene a tus intereses, explicado en palabras simples y sin tecnicismos innecesarios. Esa claridad es la base de cualquier estrategia seria: si comprendés tu caso, podés tomar decisiones con tranquilidad.",
+      "Trabajo en forma directa con cada cliente, sin capas en el medio ni respuestas armadas. Mi objetivo es que entiendas en qué situación legal estás, qué opciones tenés y cuál conviene a tus intereses, explicado en palabras simples y sin tecnicismos innecesarios. Esa claridad es la base de cualquier estrategia seria: si comprendés tu caso, podés tomar decisiones con tranquilidad.",
       "Cada expediente se arma con un plan concreto: qué documentación reunir, qué pasos seguir y en qué plazos. Después impulso el reclamo con seguimiento permanente, ya sea en una negociación extrajudicial o en sede judicial, y te informo cada avance. Atiendo en CABA y en la Provincia de Buenos Aires, de forma presencial o virtual, para que la distancia nunca sea un obstáculo para defender tus derechos.",
     ],
     highlights: [
@@ -215,30 +215,30 @@ export const siteConfig = {
   processSteps: [
     {
       number: "01",
-      title: "Contanos tu situación",
+      title: "Contame tu situación",
       shortTitle: "Me contás tu caso",
       shortDescription:
-        "Escuchamos los hechos y evaluamos si el reclamo es viable.",
+        "Escucho los hechos y evalúo si el reclamo es viable.",
       description:
-        "En una primera conversación nos contás qué pasó. Escuchamos los hechos, revisamos la documentación disponible y te damos una evaluación inicial clara sobre si existe un reclamo viable.",
+        "En una primera charla me contás qué pasó. Escucho los hechos, reviso la documentación disponible y te doy una evaluación inicial clara sobre si existe un reclamo viable.",
     },
     {
       number: "02",
       title: "Estrategia y documentación",
-      shortTitle: "Definimos estrategia",
+      shortTitle: "Definimos el plan",
       shortDescription:
-        "Armamos la hoja de ruta, las pruebas y los plazos.",
+        "Acordamos los pasos, la prueba necesaria y los plazos.",
       description:
-        "Definimos una hoja de ruta: qué pruebas reunir, qué pasos seguir y qué plazos aplican. Antes de avanzar te explicamos los honorarios de forma transparente, sin sorpresas.",
+        "Definimos juntos qué pruebas reunir, qué pasos seguir y qué plazos aplican. Antes de avanzar te explico los honorarios con claridad, sin sorpresas.",
     },
     {
       number: "03",
-      title: "Gestión y seguimiento directo",
-      shortTitle: "Impulsamos y seguimos",
+      title: "Seguimiento en cada etapa",
+      shortTitle: "Impulso y seguimiento",
       shortDescription:
-        "Gestionamos el reclamo y te informamos cada avance.",
+        "Impulso el reclamo y te aviso cada novedad.",
       description:
-        "Impulsamos el reclamo extrajudicial o judicial y te informamos cada avance. Tenés un canal directo para tus dudas y sabés siempre en qué etapa está tu caso.",
+        "Impulso el reclamo extrajudicial o judicial y te informo cada avance. Tenés un canal directo para tus dudas y sabés siempre en qué etapa está tu expediente.",
     },
   ] as ProcessStep[],
   faqs: [
@@ -246,13 +246,13 @@ export const siteConfig = {
       id: "costo-consulta",
       question: "¿La primera consulta tiene costo?",
       answer:
-        "La primera consulta de evaluación no tiene costo. En esa instancia escuchamos tu caso, revisamos la documentación que tengas y te decimos con honestidad si hay un reclamo viable. Si decidís avanzar, te explicamos los honorarios antes de firmar cualquier acuerdo.",
+        "La primera evaluación no tiene costo. Escucho tu caso, reviso la documentación que tengas y te digo con honestidad si hay un reclamo viable. Si decidís avanzar, te explico los honorarios antes de firmar cualquier acuerdo.",
     },
     {
       id: "cobertura-geografica",
       question: "¿Atendés en toda CABA y la Provincia de Buenos Aires?",
       answer:
-        "Sí. Trabajo en la Ciudad Autónoma de Buenos Aires y en los departamentos judiciales de la Provincia de Buenos Aires. Si tu caso corresponde a otra jurisdicción, te lo informamos en la primera consulta para que puedas decidir con claridad.",
+        "Sí. Trabajo en la Ciudad Autónoma de Buenos Aires y en los departamentos judiciales de la Provincia de Buenos Aires. Si tu caso corresponde a otra jurisdicción, te lo digo en la primera consulta para que puedas decidir con claridad.",
     },
     {
       id: "modalidad-online",
@@ -264,19 +264,19 @@ export const siteConfig = {
       id: "documentacion-accidente",
       question: "¿Qué documentación necesito para un reclamo por accidente?",
       answer:
-        "Lo básico es el acta o denuncia policial, los datos del otro vehículo y su seguro, las fotos del siniestro y la documentación médica de la atención recibida. Si te falta algo, no es un impedimento para consultar: te ayudamos a reunir lo que haga falta.",
+        "Lo básico es el acta o denuncia policial, los datos del otro vehículo y su seguro, las fotos del siniestro y la documentación médica de la atención recibida. Si te falta algo, no es un impedimento para consultar: te indico cómo reunir lo que haga falta.",
     },
     {
       id: "honorarios",
       question: "¿Cómo se cobran los honorarios?",
       answer:
-        "En los reclamos indemnizatorios se trabaja con honorarios de éxito, que se calculan sobre el monto que se obtiene y se informan por escrito antes de iniciar. En los trámites de sucesión se pacta un honorario fijo según la complejidad del caso. Nunca hay costos ocultos.",
+        "En los reclamos indemnizatorios trabajo con honorarios de éxito, que se calculan sobre el monto que se obtiene y se dejan por escrito antes de iniciar. En los trámites de sucesión pacto un honorario fijo según la complejidad del caso. Nunca hay costos ocultos.",
     },
     {
       id: "plazo-sucesion",
       question: "¿Cuánto demora una sucesión?",
       answer:
-        "Depende de si es una sucesión simple o si hay bienes, herederos en distintas jurisdicciones o conflictos entre las partes. Una sucesión sin controversias en CABA suele resolverse en algunos meses, mientras que los casos con conflicto pueden extenderse más. En la consulta te damos un plazo estimado para tu situación concreta.",
+        "Depende de si es una sucesión simple o si hay bienes, herederos en distintas jurisdicciones o diferencias entre las partes. Una sucesión sin controversias en CABA suele resolverse en algunos meses, mientras que los casos con conflicto llevan más tiempo. En la consulta te doy un plazo estimado para tu situación concreta.",
     },
   ] as FaqItem[],
   testimonials: {

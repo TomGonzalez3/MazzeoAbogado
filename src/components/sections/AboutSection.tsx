@@ -26,7 +26,7 @@ export function AboutSection() {
               <span
                 aria-hidden="true"
                 data-gsap="gold-line"
-                className="h-px w-8 bg-gold-500"
+                className="h-px w-10 bg-gold-500/80"
               />
               <span className="text-xs font-semibold tracking-[0.22em] text-gold-500 uppercase">
                 {siteConfig.about.eyebrow}
@@ -40,18 +40,17 @@ export function AboutSection() {
               {siteConfig.about.compactTitle}
             </h2>
 
-            <p className="mt-2 text-base leading-relaxed text-ivory-100/80 lg:text-[1.08rem]">
+            <p className="mt-2.5 text-base leading-relaxed text-ivory-100/80 lg:text-[1.08rem]">
               {siteConfig.about.compactBio}
             </p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100 sm:text-sm">
-                CABA y Provincia de Buenos Aires
+            <p className="mt-4 border-l-2 border-gold-500/70 pl-3.5 text-sm font-medium text-ivory-100/90 sm:text-[0.95rem]">
+              CABA y Provincia de Buenos Aires
+              <span aria-hidden="true" className="mx-2 text-gold-500">
+                ·
               </span>
-              <span className="inline-flex items-center rounded-full border border-gold-500/30 bg-navy-800/60 px-3.5 py-1.5 text-xs font-medium text-ivory-100 sm:text-sm">
-                Presencial y online
-              </span>
-            </div>
+              Presencial y online
+            </p>
 
             {showCredentials && (
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ivory-50/10 pt-4 text-xs text-ivory-100/70">

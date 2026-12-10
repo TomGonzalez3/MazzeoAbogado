@@ -23,7 +23,7 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://estudiomazzeo.com.ar";
 
 const siteDescription =
-  "Estudio jurídico del Dr. Ezequiel Mazzeo. Asesoramiento y representación en Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones en CABA y Provincia de Buenos Aires. Atención directa, lenguaje claro y seguimiento real de tu caso.";
+  "Dr. Ezequiel Mazzeo, abogado en CABA y Provincia de Buenos Aires. Asesoramiento y representación en Accidentes de Tránsito, ART, Derecho Laboral y Sucesiones. Atención personal, lenguaje claro y seguimiento directo de tu caso.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.images.heroLawyer,
-        width: 1200,
-        height: 630,
+        width: 864,
+        height: 1152,
         alt: `${siteConfig.brand.name}, ${siteConfig.brand.titleSuffix}`,
       },
     ],

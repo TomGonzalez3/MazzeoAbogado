@@ -79,11 +79,11 @@ function validate(form: ConsultationForm): FormErrors {
   const errors: FormErrors = {};
 
   if (form.name.trim().length < 2) {
-    errors.name = "Ingresá tu nombre y apellido para saber con quién hablamos.";
+    errors.name = "Ingresá tu nombre y apellido para saber con quién hablo.";
   }
 
   if (form.phone.replace(/\D/g, "").length < 6) {
-    errors.phone = "Necesitamos un teléfono o WhatsApp válido para responderte.";
+    errors.phone = "Necesito un teléfono o WhatsApp válido para responderte.";
   }
 
   return errors;
@@ -127,14 +127,14 @@ function ContactChip({
   const isExternal = href.startsWith("http");
 
   return (
-    <div className="flex min-w-0 items-center gap-1 rounded-full border border-ivory-200 bg-white/80 p-1 pl-1.5 transition-colors hover:border-gold-500/50">
+    <div className="flex min-w-0 items-center gap-1.5 rounded-xl border border-ivory-200 bg-white/85 p-1.5 transition-colors hover:border-navy-900/35">
       <a
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full py-0.5 pr-2 sm:gap-2 sm:py-1 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+        className="flex min-w-0 flex-1 items-center gap-2 rounded-lg py-0.5 pr-2 sm:gap-2.5 sm:py-1 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
       >
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-navy-950 text-gold-500 sm:size-8 [&_svg]:size-3.5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-navy-950 text-gold-500 [&_svg]:size-3.5">
           {icon}
         </span>
         <span className="min-w-0">
@@ -152,7 +152,7 @@ function ContactChip({
           type="button"
           onClick={onCopy}
           aria-label={`Copiar ${label}`}
-          className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-ivory-200 bg-ivory-50 sm:size-8 transition-colors hover:border-gold-500/60 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-ivory-200 bg-ivory-50 transition-colors hover:border-navy-900/35 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {copied ? (
             <Check className="size-3.5 text-emerald-600" aria-hidden="true" />
@@ -318,28 +318,23 @@ export function ContactSection({
           data-gsap="reveal-up"
           className="min-w-0 lg:col-start-1 lg:row-start-1 lg:order-1"
         >
-          <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
-            <span
-              aria-hidden="true"
-              data-gsap="gold-line"
-              className="h-px w-8 bg-gold-500"
-            />
+          <p className="text-xs font-semibold tracking-[0.22em] text-gold-700 uppercase">
             Contacto directo
           </p>
 
-          <h2 className="mt-2 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
-            Contanos tu consulta
+          <h2 className="mt-2.5 max-w-xl font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.01em] text-navy-900 text-balance sm:text-4xl lg:text-[2.75rem]">
+            Contame tu consulta
           </h2>
 
           <p className="mt-2 max-w-lg text-base leading-relaxed text-ink-600">
-            Elegí WhatsApp o completá el formulario. La primera evaluación no
-            tiene costo y la respondemos a la brevedad.
+            Escribime por WhatsApp o completá el formulario. La primera
+            evaluación no tiene costo y te respondo a la brevedad.
           </p>
         </div>
 
         <div
           data-gsap="reveal-up"
-          className="min-w-0 rounded-2xl border border-ivory-200 bg-white p-3.5 shadow-sm sm:p-7 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="min-w-0 rounded-xl border border-ivory-200 bg-white p-4 shadow-xs sm:p-7 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <AnimatePresence mode="wait" initial={false}>
             {readyMessage ? (
@@ -361,8 +356,8 @@ export function ContactSection({
                   Revisá y enviá por WhatsApp
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                  Armamos el mensaje con tus datos. Al abrirlo en WhatsApp podés
-                  enviarlo desde tu teléfono, sin cargar nada de nuevo.
+                  Dejé el mensaje listo con tus datos. Al abrirlo en WhatsApp
+                  podés enviarlo desde tu teléfono, sin volver a escribirlo.
                 </p>
 
                 <div className="mt-5 rounded-xl border border-ivory-200 bg-ivory-50/70 p-4">
@@ -437,10 +432,10 @@ export function ContactSection({
                   )}
                 >
                   {copyState === "copied"
-                    ? "Copiamos el resumen al portapapeles. También podés abrirlo directo en WhatsApp."
+                    ? "Copié el resumen al portapapeles. También podés abrirlo directo en WhatsApp."
                     : copyState === "error"
-                      ? "No pudimos copiar automáticamente. Mantené presionado el resumen para copiarlo a mano."
-                      : "Tu consulta no se guarda en ningún servidor: viaja con vos al abrir WhatsApp."}
+                      ? "No pude copiarlo automáticamente. Mantené presionado el resumen para copiarlo a mano."
+                      : "Este formulario solo arma el mensaje: no guarda tus datos y no envía nada hasta que confirmes en WhatsApp."}
                 </p>
               </motion.div>
             ) : (
@@ -451,22 +446,15 @@ export function ContactSection({
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold tracking-[0.24em] text-gold-700 uppercase">
-                      Consulta guiada
-                    </p>
-                    <h3 className="mt-1 font-serif text-2xl leading-snug font-semibold text-navy-900 sm:text-[1.7rem]">
-                      Prepará tu mensaje
-                    </h3>
-                  </div>
-                  <span className="hidden shrink-0 rounded-full border border-gold-500/35 bg-gold-200/35 px-3 py-1 text-xs font-semibold text-gold-700 sm:inline">
-                    Sin costo
-                  </span>
-                </div>
+                <p className="text-xs font-semibold tracking-[0.24em] text-gold-700 uppercase">
+                  Consulta guiada
+                </p>
+                <h3 className="mt-1 font-serif text-2xl leading-snug font-semibold text-navy-900 sm:text-[1.7rem]">
+                  Prepará tu mensaje
+                </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-600 sm:text-base">
-                  Completá los datos y abrí WhatsApp con el mensaje listo para
-                  enviar.
+                  Primera evaluación sin costo. Completá tus datos y abrí
+                  WhatsApp con el mensaje listo.
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate className="mt-4 sm:mt-5">
@@ -485,10 +473,10 @@ export function ContactSection({
                             aria-pressed={isActive}
                             onClick={() => handleAreaSelect(option.id)}
                             className={cn(
-                              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm",
+                              "rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm",
                               isActive
-                                ? "border-navy-950 bg-navy-950 text-ivory-50 shadow-sm"
-                                : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-gold-500/60 hover:text-navy-950",
+                                ? "border-navy-950 bg-navy-950 text-ivory-50"
+                                : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-navy-900/40 hover:text-navy-950",
                             )}
                           >
                             {option.label}
@@ -629,7 +617,7 @@ export function ContactSection({
                               htmlFor="contact-message"
                               className={labelClass}
                             >
-                              Contanos brevemente qué ocurrió
+                              Contame brevemente qué ocurrió
                             </label>
                             <textarea
                               id="contact-message"

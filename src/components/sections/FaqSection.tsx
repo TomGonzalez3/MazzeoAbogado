@@ -55,8 +55,8 @@ export function FaqSection() {
             <p className="mt-6 max-w-md text-sm leading-relaxed text-ink-600 sm:text-base">
               Cada caso se analiza de forma particular, con la documentación a
               la vista y un diagnóstico honesto desde la primera conversación.
-              Si tu situación no aparece entre estas preguntas, escribinos: la
-              respondemos sin vueltas.
+              Si tu situación no aparece entre estas preguntas, escribime: te
+              respondo sin vueltas.
             </p>
 
             <a

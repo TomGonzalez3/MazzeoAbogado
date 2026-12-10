@@ -21,7 +21,7 @@ export function ProcessSection() {
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div data-gsap="reveal-up" className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold tracking-[0.26em] text-gold-500 uppercase">
-            Cómo trabajamos
+            Cómo trabajo
           </p>
           <h2 className="mt-4 font-serif text-3xl leading-[1.12] font-semibold tracking-[-0.01em] text-ivory-50 text-balance sm:text-4xl lg:text-[2.75rem]">
             Un camino claro desde la primera consulta
@@ -74,22 +74,20 @@ export function ProcessSection() {
         >
           <a
             href="#contacto"
-            className="group inline-flex items-center justify-center gap-3 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-900 transition-colors duration-300 hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
+            className="group inline-flex items-center justify-center gap-2 rounded-lg bg-gold-500 px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors duration-200 hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
           >
             Agendar primera evaluación
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-900 text-gold-500 transition-transform duration-300 group-hover:translate-x-0.5">
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5"
-                strokeWidth={2}
-              />
-            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={2}
+            />
           </a>
           <a
             href={buildWhatsAppUrl(WHATSAPP_PROCESS_PREFILL)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-ivory-50/15 px-6 py-3.5 text-sm font-medium text-ivory-100 transition-colors duration-300 hover:border-gold-500/50 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-ivory-50/15 px-6 py-3.5 text-sm font-medium text-ivory-100 transition-colors duration-200 hover:border-gold-500/50 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
           >
             <MessageCircle
               aria-hidden="true"

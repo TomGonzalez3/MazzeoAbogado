@@ -129,14 +129,15 @@ export function Navbar() {
             href="#contacto"
             aria-current={isContactActive ? "true" : undefined}
             className={cn(
-              "group inline-flex items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-sm font-medium text-ivory-50 shadow-sm transition-all duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:text-[0.95rem]",
+              "group inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-ivory-50 transition-colors duration-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none lg:px-5 lg:py-2.5 lg:text-[0.95rem]",
               isContactActive && "ring-2 ring-gold-500/70 ring-offset-2 ring-offset-ivory-50",
             )}
           >
             <span>Consultar</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-transform duration-200 group-hover:translate-x-0.5">
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
+            <ArrowRight
+              className="h-4 w-4 text-gold-500 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
           </a>
         </div>
 
@@ -144,12 +145,10 @@ export function Navbar() {
           href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full bg-gold-500 py-2 pr-2 pl-4 text-sm font-semibold text-navy-950 shadow-sm transition-colors duration-200 hover:bg-gold-600 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none md:hidden"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-gold-500 px-3.5 py-2 text-sm font-semibold text-navy-950 transition-colors duration-200 hover:bg-gold-200 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none md:hidden"
         >
+          <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           <span>WhatsApp</span>
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-navy-950 text-gold-500">
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
         </a>
       </div>
     </header>
