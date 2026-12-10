@@ -42,6 +42,11 @@ jobs:
       - name: Build static export
         run: npm run build
 
+      - name: Make intro route directory-friendly for Caddy
+        run: |
+          mkdir -p out/intro
+          cp out/intro.html out/intro/index.html
+
       - name: Configure SSH
         if: ${{ env.VPS_HOST != '' && env.VPS_SSH_KEY != '' }}
         run: |

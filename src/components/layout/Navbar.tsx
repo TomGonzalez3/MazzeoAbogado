@@ -7,8 +7,8 @@ import { siteConfig } from "@/data/site-config";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { label: "Áreas", href: "#areas" },
   { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Áreas", href: "#areas" },
   { label: "Cobertura", href: "#cobertura" },
   { label: "Preguntas", href: "#preguntas" },
   { label: "Contacto", href: "#contacto" },
