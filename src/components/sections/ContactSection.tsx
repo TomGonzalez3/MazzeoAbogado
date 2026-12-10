@@ -369,7 +369,7 @@ export function ContactSection({
           </div>
 
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-7">
-            <div className="rounded-[24px] border border-ivory-200 bg-white p-5 shadow-[0_20px_60px_rgba(8,20,38,0.05)] sm:p-10 lg:rounded-[28px]">
+            <div className="rounded-[24px] border border-ivory-200 bg-white p-4 shadow-[0_20px_60px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10 lg:rounded-[28px]">
               <AnimatePresence mode="wait" initial={false}>
                 {readyMessage ? (
                   <motion.div

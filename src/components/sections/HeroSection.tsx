@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
@@ -27,12 +26,9 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 right-0 left-[56%] z-0 hidden overflow-hidden lg:block"
       >
-        <Image
-          src={siteConfig.images.aboutTribunales}
-          alt=""
-          fill
-          sizes="45vw"
-          className="object-cover object-center opacity-[0.14] mix-blend-multiply"
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-desktop-hero-right opacity-[0.14] mix-blend-multiply"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ivory-100 via-ivory-100/45 to-ivory-100/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-ivory-100/70 via-transparent to-ivory-100/40" />
@@ -45,18 +41,11 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 z-0 hidden w-[57%] overflow-hidden bg-navy-900 lg:block xl:w-[56%]"
       >
-        <picture>
-          <source
-            media="(min-width: 1024px)"
-            srcSet={siteConfig.images.heroTexture}
-          />
-          <img
-            src={TRANSPARENT_PX}
-            alt=""
-            data-gsap="hero-texture-parallax"
-            className="absolute inset-0 h-full w-full scale-110 object-cover object-right opacity-[0.17] mix-blend-luminosity"
-          />
-        </picture>
+        <div
+          aria-hidden="true"
+          data-gsap="hero-texture-parallax"
+          className="absolute inset-0 scale-110 bg-desktop-hero-left opacity-[0.17] mix-blend-luminosity"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/85 to-navy-850/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-transparent to-navy-950/35" />
         <div className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-gold-500/40 via-gold-500/15 to-transparent" />
@@ -104,7 +93,7 @@ export function HeroSection() {
 
               <h1
                 id="hero-heading"
-                className="mt-5 font-serif text-[2.6rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 sm:mt-7 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
+                className="mt-5 font-serif text-[2.4rem] leading-[0.98] font-normal tracking-[-0.015em] text-ivory-50 min-[360px]:text-[2.6rem] sm:mt-7 sm:text-6xl lg:text-[4.55rem] xl:text-[5.15rem]"
               >
                 <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                   <span data-gsap="hero-line" className="block">
@@ -187,12 +176,9 @@ export function HeroSection() {
         {/* Mobile: portrait stage on ivory, same navy → ivory transition */}
         <div className="relative overflow-hidden bg-ivory-100 lg:hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <Image
-              src={siteConfig.images.aboutTribunalesMobile}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-top opacity-[0.16] mix-blend-multiply"
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-mobile-hero-texture opacity-[0.16] mix-blend-multiply"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-ivory-100/50 via-ivory-100/70 to-ivory-100/95" />
           </div>
@@ -209,7 +195,7 @@ export function HeroSection() {
                 width={640}
                 height={920}
                 fetchPriority="high"
-                className="h-auto w-[220px] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,16,30,0.18)] sm:w-[320px]"
+                className="h-auto w-[200px] object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,16,30,0.18)] min-[360px]:w-[220px] sm:w-[320px]"
               />
             </picture>
           </div>

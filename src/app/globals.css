@@ -107,6 +107,42 @@ html.gsap-preload [data-gsap="hero-portrait"] {
 }
 
 /* Soft heartbeat on the CABA marker of the coverage map. */
+/* Desktop-only decorative textures.
+   The URLs live behind a min-width media query, so a mobile browser never
+   evaluates (and therefore never downloads) these multi-megabyte PNGs. */
+@media (min-width: 1024px) {
+  .bg-desktop-hero-right {
+    background-image: url("/images/about-tribunales.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .bg-desktop-hero-left {
+    background-image: url("/images/hero-texture-justice.png");
+    background-position: right center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .bg-desktop-about {
+    background-image: url("/images/about-tribunales.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+/* Mobile-only hero texture: the optimized WebP is never requested on desktop. */
+@media (max-width: 1023px) {
+  .bg-mobile-hero-texture {
+    background-image: url("/images/about-tribunales-mobile.webp");
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
 @keyframes caba-pulse {
   0% {
     transform: scale(0.72);

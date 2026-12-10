@@ -32,7 +32,7 @@ export function CoverageSection() {
             <BuenosAiresMap
               activeZone={activeZone}
               onSelectZone={setActiveZone}
-              className="h-auto w-full max-w-[238px] sm:max-w-[500px] lg:max-w-none"
+              className="h-auto w-full max-w-[200px] min-[360px]:max-w-[238px] sm:max-w-[500px] lg:max-w-none"
             />
 
             <p className="mt-3 hidden flex-wrap items-baseline justify-center gap-x-2 gap-y-1 text-center lg:mt-5 lg:flex">
@@ -54,7 +54,7 @@ export function CoverageSection() {
               <h2
                 id="coverage-heading"
                 data-gsap="mask-reveal"
-                className="font-serif text-[1.8rem] leading-[1.04] font-normal tracking-[-0.015em] text-ivory-50 text-balance sm:text-4xl lg:text-[3rem]"
+                className="font-serif text-[1.7rem] leading-[1.04] font-normal tracking-[-0.015em] text-ivory-50 text-balance min-[360px]:text-[1.8rem] sm:text-4xl lg:text-[3rem]"
               >
                 Atención en CABA y{" "}
                 <span className="italic text-gold-500">

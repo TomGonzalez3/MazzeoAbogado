@@ -11,10 +11,6 @@ const PILLARS = [
   { title: "Sin costo", detail: "Primera evaluación" },
 ] as const;
 
-// Art-directed fallback: mobile never downloads the 2.4 MB desktop texture.
-const TRANSPARENT_PX =
-  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-
 export function AboutSection() {
   const hasCpacf = hasConfirmedCredential(siteConfig.brand.credentials.cpacf);
   const hasPba = hasConfirmedCredential(siteConfig.brand.credentials.pba);
@@ -50,18 +46,10 @@ export function AboutSection() {
               data-gsap="reveal-up"
               className="relative hidden min-h-[340px] items-center justify-center overflow-hidden rounded-[28px] bg-navy-900 p-10 lg:col-span-5 lg:flex lg:min-h-[500px]"
             >
-              <picture>
-                <source
-                  media="(min-width: 1024px)"
-                  srcSet={siteConfig.images.aboutTribunales}
-                />
-                <img
-                  src={TRANSPARENT_PX}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.09] mix-blend-luminosity"
-                />
-              </picture>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-desktop-about opacity-[0.09] mix-blend-luminosity"
+              />
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-5 rounded-[20px] border border-gold-500/20"
@@ -77,7 +65,7 @@ export function AboutSection() {
 
           <div
             data-gsap="reveal-up"
-            className="flex flex-col justify-between rounded-[24px] border border-ivory-200/80 bg-ivory-100 p-6 sm:p-10 lg:col-span-7 lg:rounded-[28px] lg:p-14"
+            className="flex flex-col justify-between rounded-[24px] border border-ivory-200/80 bg-ivory-100 p-5 min-[360px]:p-6 sm:p-10 lg:col-span-7 lg:rounded-[28px] lg:p-14"
           >
             <div>
               <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
