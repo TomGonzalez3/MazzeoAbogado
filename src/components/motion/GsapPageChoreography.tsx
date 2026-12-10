@@ -211,10 +211,10 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             }
 
             gsap.from(items, {
-              y: 22,
+              y: 16,
               opacity: 0,
-              duration: 0.65,
-              stagger: 0.09,
+              duration: 0.55,
+              stagger: 0.05,
               ease: EDITORIAL_EASE,
               clearProps: "transform",
               scrollTrigger: {
@@ -223,48 +223,6 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                 once: true,
               },
             });
-          });
-
-        // Process timeline scrubbed connector line
-        const processSection = root.querySelector<HTMLElement>("#proceso");
-        gsap.utils
-          .toArray<HTMLElement>('[data-gsap="process-line"]', root)
-          .forEach((el) => {
-            gsap.fromTo(
-              el,
-              { scaleX: 0, transformOrigin: "left center" },
-              {
-                scaleX: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: processSection ?? el,
-                  start: "top 75%",
-                  end: "center 45%",
-                  scrub: 0.6,
-                },
-              }
-            );
-          });
-
-        // About section architectural parallax, gold offset frame, and seal
-        gsap.utils
-          .toArray<HTMLElement>('[data-gsap="about-parallax"]', root)
-          .forEach((el) => {
-            gsap.fromTo(
-              el,
-              { yPercent: -6, scale: 1.08 },
-              {
-                yPercent: 6,
-                scale: 1.08,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: el,
-                  start: "top bottom",
-                  end: "bottom top",
-                  scrub: true,
-                },
-              }
-            );
           });
 
         gsap.utils
@@ -380,6 +338,48 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               }
             );
           }
+
+          // Process timeline scrubbed connector line (desktop only)
+          const processSection = root.querySelector<HTMLElement>("#proceso");
+          gsap.utils
+            .toArray<HTMLElement>('[data-gsap="process-line"]', root)
+            .forEach((el) => {
+              gsap.fromTo(
+                el,
+                { scaleX: 0, transformOrigin: "left center" },
+                {
+                  scaleX: 1,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: processSection ?? el,
+                    start: "top 75%",
+                    end: "center 45%",
+                    scrub: 0.6,
+                  },
+                }
+              );
+            });
+
+          // About section architectural parallax (desktop only)
+          gsap.utils
+            .toArray<HTMLElement>('[data-gsap="about-parallax"]', root)
+            .forEach((el) => {
+              gsap.fromTo(
+                el,
+                { yPercent: -6, scale: 1.08 },
+                {
+                  yPercent: 6,
+                  scale: 1.08,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: el,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true,
+                  },
+                }
+              );
+            });
         }
       );
 

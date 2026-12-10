@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-const NAV_SCROLL_OFFSET = -76;
+const NAV_SCROLL_OFFSET = -68;
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
@@ -19,7 +19,8 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.2,
+      // Keep touch scrolling 100% native on mobile: no gesture hijacking.
+      syncTouch: false,
     });
 
     const rootEl = document.documentElement;
