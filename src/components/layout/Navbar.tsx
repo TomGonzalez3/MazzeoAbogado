@@ -77,26 +77,26 @@ export function Navbar() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gold-500"
       />
-      <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <div className="flex items-center gap-6 xl:gap-9">
+      <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-6 xl:px-10">
+        <div className="flex items-center gap-4 xl:gap-7 min-[1440px]:gap-9!">
           <a
             href="#inicio"
-            className="group flex min-h-11 items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="group flex min-h-11 items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none lg:gap-2 xl:gap-2.5"
             aria-label={`${siteConfig.brand.fullTitle} — Volver al inicio`}
           >
             <MazzeoMonogram
               size={36}
               variant="emblem"
-              className="size-8 shrink-0 sm:size-9"
+              className="size-8 shrink-0 sm:size-9 lg:size-8 xl:size-9"
             />
-            <span className="font-wordmark-boca text-[0.88rem] leading-none text-white sm:text-[1.02rem]">
+            <span className="font-wordmark-boca text-[0.88rem] leading-none text-white sm:text-[1.02rem] lg:text-[0.86rem] xl:text-[1.02rem]">
               Mazzeo
             </span>
           </a>
 
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-4 lg:flex xl:gap-6"
+            className="hidden items-center gap-3 lg:flex xl:gap-4 min-[1440px]:gap-6!"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.slice(1);
@@ -107,7 +107,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative py-1 [font-family:var(--font-brand),var(--font-archivo),ui-sans-serif,system-ui,sans-serif] text-[9.5px] font-normal tracking-[0.07em] whitespace-nowrap uppercase transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] xl:text-[10.5px] xl:tracking-[0.09em] focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none",
+                    "relative py-1 [font-family:var(--font-brand),var(--font-archivo),ui-sans-serif,system-ui,sans-serif] text-[9px] font-normal tracking-[0.04em] whitespace-nowrap uppercase transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] xl:text-[10.5px] xl:tracking-[0.09em] focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none",
                     isActive
                       ? "text-white"
                       : "text-slate-200/85 hover:text-gold-200",
