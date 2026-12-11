@@ -6,7 +6,7 @@
   min-height: 100svh;
   overflow: hidden;
   background: var(--navy-950);
-  color: var(--ivory-50);
+  color: #FFFFFF;
   border-bottom: 1px solid rgba(197, 155, 95, 0.32);
   box-shadow: 0 24px 64px rgba(6, 16, 30, 0.55);
   transform: translate3d(0, 0, 0);
@@ -60,17 +60,19 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: min(clamp(3.15rem, 15.5vw, 9.5rem), 22svh);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: min(clamp(2.75rem, 13.5vw, 8.75rem), 21svh);
+  font-weight: 800;
+  font-variation-settings: "wdth" 88;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
   text-align: center;
   white-space: pre;
 }
 
 .firstLine {
-  color: var(--ivory-50);
+  color: #FFFFFF;
 }
 
 .secondLine {

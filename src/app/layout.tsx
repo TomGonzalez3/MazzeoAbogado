@@ -1,22 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Archivo } from "next/font/google";
 
 import { siteConfig } from "@/data/site-config";
 
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
+const archivo = Archivo({
+  weight: "variable",
   style: ["normal", "italic"],
   subsets: ["latin", "latin-ext"],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-const instrumentSans = Instrument_Sans({
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -102,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-AR"
-      className={`${instrumentSerif.variable} ${instrumentSans.variable}`}
+      className={archivo.variable}
       suppressHydrationWarning
     >
       <head>
@@ -112,7 +106,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-dvh bg-ivory-50 font-sans text-ink-900 antialiased">
+      <body className="min-h-dvh bg-white font-sans text-ink-900 antialiased">
         {children}
       </body>
     </html>

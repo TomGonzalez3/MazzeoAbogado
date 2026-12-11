@@ -67,7 +67,7 @@ export function ScrollProgressBar() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="fixed top-0 inset-x-0 z-[60] h-[3px] pointer-events-none bg-gradient-to-r from-gold-500 via-gold-600 to-gold-200 origin-left scale-x-0 will-change-transform"
+      className="fixed top-0 inset-x-0 z-[60] h-[2px] pointer-events-none bg-white/40 origin-left scale-x-0 will-change-transform"
     />
   );
 }

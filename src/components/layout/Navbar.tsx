@@ -72,7 +72,11 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 h-[68px] w-full border-b border-gold-500/15 bg-navy-950/98 lg:bg-navy-950/92 lg:backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-30 h-[68px] w-full bg-navy-950/98 lg:bg-navy-950/92 lg:backdrop-blur-md">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gold-500"
+      />
       <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <div className="flex items-center gap-7 lg:gap-10">
           <a
@@ -85,7 +89,7 @@ export function Navbar() {
               variant="mark"
               className="shrink-0 text-gold-500"
             />
-            <span className="font-serif text-2xl leading-none font-normal tracking-[0.04em] text-ivory-50">
+            <span className="font-wordmark-boca text-[1.1rem] leading-none text-white">
               Mazzeo
             </span>
           </a>
@@ -105,8 +109,8 @@ export function Navbar() {
                   className={cn(
                     "relative py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none",
                     isActive
-                      ? "text-ivory-50"
-                      : "text-ivory-100/80 hover:text-gold-200",
+                      ? "text-white"
+                      : "text-slate-200/85 hover:text-gold-200",
                   )}
                 >
                   {link.label}
@@ -129,16 +133,14 @@ export function Navbar() {
           <a
             href="#contacto"
             aria-current={activeSection === "contacto" ? "true" : undefined}
-            className="group inline-flex min-h-11 touch-manipulation items-center gap-2.5 rounded-full border border-gold-500/70 bg-navy-850/95 py-1.5 pr-1.5 pl-4 text-[12px] font-semibold tracking-[0.12em] text-ivory-50 uppercase shadow-[0_6px_18px_rgba(6,16,30,0.35)] transition-colors duration-200 hover:border-gold-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="group inline-flex min-h-11 touch-manipulation items-center gap-2 rounded-[4px] border border-gold-500/80 bg-navy-900 px-3.5 py-2 text-[12px] font-semibold tracking-[0.1em] text-white uppercase transition-colors duration-200 hover:border-gold-500 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
           >
             Consultar
-            <span className="flex size-8 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-              <ArrowUpRight
-                className="size-3.5"
-                strokeWidth={2}
-                aria-hidden="true"
-              />
-            </span>
+            <ArrowUpRight
+              className="size-3.5 text-gold-500"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </div>

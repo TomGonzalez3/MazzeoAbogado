@@ -207,7 +207,7 @@ export function BuenosAiresMap({
       )}
 
       <g
-        style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+        style={{ fontFamily: "var(--font-archivo), ui-sans-serif, system-ui, sans-serif" }}
         aria-hidden="true"
         className="hidden lg:block"
       >
@@ -258,7 +258,7 @@ export function BuenosAiresMap({
       />
 
       <g
-        style={{ fontFamily: "var(--font-serif), Georgia, serif" }}
+        style={{ fontFamily: "var(--font-archivo), ui-sans-serif, system-ui, sans-serif" }}
         aria-hidden="true"
         className="hidden lg:block"
       >
@@ -357,7 +357,7 @@ export function BuenosAiresMap({
                     strokeOpacity="0.55"
                     strokeWidth="0.6"
                   />
-                  <circle cx={zone.x} cy={zone.y} r="1.5" fill="#FFF4DE" />
+                  <circle cx={zone.x} cy={zone.y} r="1.5" fill="#FFFFFF" />
                 </>
               ) : (
                 <>
@@ -413,7 +413,7 @@ export function BuenosAiresMap({
                     strokeOpacity="0.6"
                     strokeWidth="0.7"
                   />
-                  <circle cx={zone.x} cy={zone.y} r="1.8" fill="#FFF4DE" />
+                  <circle cx={zone.x} cy={zone.y} r="1.8" fill="#FFFFFF" />
                 </>
               ) : (
                 <>

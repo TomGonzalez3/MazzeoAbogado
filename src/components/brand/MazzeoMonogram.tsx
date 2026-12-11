@@ -48,7 +48,7 @@ export function MazzeoMonogram({
       {/* Editorial serif M */}
       <path
         d="M 26 34 H 41.5 L 61 72 L 80.5 34 H 94 V 36.2 C 90.2 36.4 88 37.8 88 41.5 V 76.5 C 88 80.2 90.2 81.6 94 81.8 V 84 H 74.5 V 81.8 C 78.3 81.6 80.5 80.2 80.5 76.5 V 43.5 L 59.5 84 H 57.5 L 36.5 43.5 V 76.5 C 36.5 80.2 38.7 81.6 43 81.8 V 84 H 26 V 81.8 C 29.8 81.6 32.5 80.2 32.5 76.5 V 41.5 C 32.5 37.8 29.8 36.4 26 36.2 Z"
-        fill={isEmblem ? "#FCFAF7" : "currentColor"}
+        fill={isEmblem ? "#FFFFFF" : "currentColor"}
       />
 
       {/* Diagonal champagne gold fountain pen */}

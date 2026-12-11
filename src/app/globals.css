@@ -7,18 +7,24 @@
   --navy-800: #172E50;
   --gold-500: #C59B5F;
   --gold-600: #A87F45;
-  --gold-700: #866230;
+  --gold-700: #8A6A3C;
   --gold-200: #E7D2AF;
-  --ivory-50: #FCFAF7;
-  --ivory-100: #F4F0E8;
-  --ivory-200: #E5DEC9;
+  --ivory-50: #FFFFFF;
+  --ivory-100: #F5F7FA;
+  --ivory-200: #DCE3ED;
   --ink-900: #0E1621;
-  --ink-600: #55606E;
+  --ink-600: #4A5568;
+  --surface-white: #FFFFFF;
+  --surface-subtle: #F5F7FA;
+  --surface-muted: #EEF2F7;
+  --border-subtle: #DCE3ED;
+  --border-field: #C3CEDB;
 }
 
 @theme inline {
-  --font-serif: var(--font-serif);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --color-navy-950: var(--navy-950);
   --color-navy-900: var(--navy-900);
@@ -33,6 +39,34 @@
   --color-ivory-200: var(--ivory-200);
   --color-ink-900: var(--ink-900);
   --color-ink-600: var(--ink-600);
+  --color-surface-white: var(--surface-white);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-muted: var(--surface-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-field: var(--border-field);
+}
+
+/* Boca-style typographic utilities over the Archivo variable font. */
+.font-display-boca {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 88;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+.font-wordmark-boca {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 118;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.font-subhead-boca {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 96;
+  font-weight: 600;
 }
 
 @layer base {
@@ -206,9 +240,9 @@ html.gsap-preload [data-gsap="hero-portrait"] {
 }
 
 body {
-  background-color: var(--ivory-50);
+  background-color: #FFFFFF;
   color: var(--ink-900);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
