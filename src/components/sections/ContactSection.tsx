@@ -94,17 +94,17 @@ function buildConsultationMessage(
 }
 
 const fieldClass =
-  "w-full rounded-xl border bg-ivory-50/60 px-4 py-3 text-base text-navy-950 outline-none transition-colors duration-150 placeholder:text-ink-600/50 focus:bg-white focus:ring-2";
+  "w-full rounded-[4px] border bg-[#F5F7FA] px-4 py-3 text-base text-navy-950 outline-none transition-colors duration-150 placeholder:text-[#4A5568]/50 focus:border-navy-900 focus:bg-white focus:ring-2";
 const fieldOkClass =
-  "border-ivory-200 focus:border-gold-500 focus:ring-gold-500/20";
+  "border-[#C3CEDB] focus:border-navy-900 focus:ring-navy-900/15";
 const fieldErrorClass =
   "border-red-300 focus:border-red-400 focus:ring-red-200/50";
 const labelClass =
-  "block text-xs font-medium tracking-[0.14em] text-ink-600 uppercase lg:text-[11px] lg:tracking-[0.18em]";
+  "block text-xs font-medium tracking-[0.14em] text-[#4A5568] uppercase lg:text-[11px] lg:tracking-[0.18em]";
 const errorClass =
   "mt-1.5 text-[13px] leading-relaxed text-red-600 lg:text-xs";
 const secondaryButtonClass =
-  "inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full border border-ivory-200 bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none lg:min-h-0";
+  "inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-[4px] border border-[#C3CEDB] bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-navy-900/35 hover:bg-[#F5F7FA] focus-visible:ring-2 focus-visible:ring-navy-900/15 focus-visible:ring-offset-2 focus-visible:outline-none lg:min-h-0";
 
 export function ContactSection({
   selectedArea,
@@ -240,12 +240,12 @@ export function ContactSection({
     <section
       id="contacto"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 bg-ivory-100 py-10 lg:py-28"
+      className="scroll-mt-20 bg-[#F5F7FA] py-10 lg:py-28"
     >
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-14">
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-5">
-            <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8A6A3C] uppercase">
               Contacto directo
             </p>
 
@@ -253,15 +253,15 @@ export function ContactSection({
               <h2
                 id="contact-heading"
                 data-gsap="mask-reveal"
-                className="font-serif text-[2.2rem] leading-[1.05] font-normal tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.4rem]"
+                className="font-display-boca text-[2.2rem] leading-[1.05] tracking-[-0.02em] text-navy-900 text-balance sm:text-5xl lg:text-[3.2rem]"
               >
-                Contame <span className="italic text-gold-600">tu caso</span>
+                Contame <span className="text-[#8A6A3C]">tu caso</span>
               </h2>
             </div>
 
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-600 sm:mt-5 sm:text-base">
-              Escribime por WhatsApp o prepará tu mensaje acá. La primera
-              evaluación no tiene costo y te respondo en el día.
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#4A5568] sm:mt-5 sm:text-base">
+              Escribime por WhatsApp o prepará tu mensaje acá. También podés
+              copiar mi teléfono o correo para escribirme cuando quieras.
             </p>
 
             <div className="mt-6 border-t border-navy-900/10 lg:mt-9">
@@ -290,7 +290,7 @@ export function ContactSection({
                     )
                   }
                   aria-label="Copiar el número de WhatsApp"
-                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
+                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-[4px] text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "whatsapp" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -321,7 +321,7 @@ export function ContactSection({
                     handleCopyContact("email", siteConfig.brand.email)
                   }
                   aria-label="Copiar el correo electrónico"
-                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
+                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-[4px] text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "email" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -367,7 +367,7 @@ export function ContactSection({
           </div>
 
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-7">
-            <div className="rounded-[24px] border border-ivory-200 bg-white p-4 shadow-[0_20px_60px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10 lg:rounded-[28px]">
+            <div className="rounded-[4px] border border-[#DCE3ED] bg-white p-4 shadow-[0_12px_32px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10">
                 {readyMessage ? (
                   <div
                     key="confirmation"
@@ -383,25 +383,25 @@ export function ContactSection({
                     <h3 className="mt-2 font-serif text-2xl leading-snug font-normal text-navy-900 sm:text-[1.75rem]">
                       Revisá y enviá por WhatsApp
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-600">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A5568]">
                       Dejé el mensaje listo con tus datos. Al abrirlo en
                       WhatsApp podés enviarlo desde tu teléfono, sin volver a
                       escribirlo.
                     </p>
 
-                    <div className="mt-6 rounded-2xl border border-ivory-200 bg-ivory-50/70 p-4">
+                    <div className="mt-6 rounded-[4px] border border-[#DCE3ED] bg-[#F5F7FA] p-4">
                       <p className="text-sm font-medium text-navy-950">
                         {form.name.trim()}
                       </p>
                       <p className="mt-1 text-[11px] font-medium tracking-[0.16em] text-gold-700 uppercase">
                         {areaLabel(activeArea)}
                       </p>
-                      <p className="mt-2 text-xs text-ink-600">
+                      <p className="mt-2 text-xs text-[#4A5568]">
                         {form.phone.trim()}
                         {trimmedLocality ? ` · ${trimmedLocality}` : null}
                       </p>
                       {trimmedMessage ? (
-                        <p className="mt-3 line-clamp-4 text-sm leading-relaxed whitespace-pre-line text-ink-600">
+                        <p className="mt-3 line-clamp-4 text-sm leading-relaxed whitespace-pre-line text-[#4A5568]">
                           {trimmedMessage}
                         </p>
                       ) : null}
@@ -411,7 +411,7 @@ export function ContactSection({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#D2AB6F] to-gold-500 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-navy-950 uppercase shadow-[0_10px_28px_-6px_rgba(197,155,95,0.42)] ring-1 ring-inset ring-gold-200/45 transition-colors duration-200 hover:from-gold-500 hover:to-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-600/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-[4px] bg-gold-500 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-navy-950 uppercase transition-colors duration-200 hover:bg-gold-600 hover:text-white focus-visible:ring-2 focus-visible:ring-gold-600/70 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                       <MessageCircle className="size-4" aria-hidden="true" />
                       Abrir en WhatsApp con mi consulta
@@ -457,7 +457,7 @@ export function ContactSection({
                       aria-live="polite"
                       className={cn(
                         "mt-3 text-xs leading-relaxed",
-                        copyState === "error" ? "text-red-600" : "text-ink-600",
+                        copyState === "error" ? "text-red-600" : "text-[#4A5568]",
                       )}
                     >
                       {copyState === "copied"
@@ -478,7 +478,7 @@ export function ContactSection({
                     <h3 className="mt-2 font-serif text-2xl leading-snug font-normal text-navy-900 sm:text-[1.75rem]">
                       Prepará tu mensaje
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-600 sm:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A5568] sm:text-base">
                       Primera evaluación sin costo. Completá tus datos y abrí
                       WhatsApp con el mensaje listo.
                     </p>
@@ -503,10 +503,10 @@ export function ContactSection({
                                 aria-pressed={isActive}
                                 onClick={() => handleAreaSelect(option.id)}
                                 className={cn(
-                                  "min-h-11 touch-manipulation rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm lg:min-h-0 lg:py-1.5",
+                                  "min-h-11 touch-manipulation rounded-[2px] border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-navy-900/15 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm lg:min-h-0 lg:py-1.5",
                                   isActive
-                                    ? "border-navy-900 bg-navy-900 text-ivory-50"
-                                    : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-navy-900/35 hover:text-navy-950",
+                                    ? "border-navy-900 bg-navy-900 text-white"
+                                    : "border-[#C3CEDB] bg-[#F5F7FA] text-[#4A5568] hover:border-navy-900/35 hover:text-navy-950",
                                 )}
                               >
                                 {option.label}
@@ -588,7 +588,7 @@ export function ContactSection({
                         aria-expanded={showOptional}
                         aria-controls="contact-optional"
                         onClick={handleToggleOptional}
-                        className="mt-3 inline-flex min-h-11 touch-manipulation items-center gap-2 rounded-full text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-5 lg:min-h-0"
+                        className="mt-3 inline-flex min-h-11 touch-manipulation items-center gap-2 rounded-[4px] text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-5 lg:min-h-0"
                       >
                         <Plus
                           className={cn(
@@ -615,14 +615,14 @@ export function ContactSection({
                         )}
                       >
                         <div className="overflow-hidden">
-                          <div className="mt-5 grid gap-4 border-t border-ivory-200 pt-5">
+                          <div className="mt-5 grid gap-4 border-t border-[#DCE3ED] pt-5">
                             <div>
                               <label
                                 htmlFor="contact-locality"
                                 className={labelClass}
                               >
                                 Localidad{" "}
-                                <span className="font-normal tracking-normal text-ink-600/70 normal-case">
+                                <span className="font-normal tracking-normal text-[#4A5568]/70 normal-case">
                                   (CABA / Zona GBA / Provincia)
                                 </span>
                               </label>
@@ -673,7 +673,7 @@ export function ContactSection({
 
                       <button
                         type="submit"
-                        className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-full bg-navy-900 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-ivory-50 uppercase transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-[4px] bg-navy-900 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-white uppercase transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-navy-900/25 focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         <Send
                           className="size-4 text-gold-500"
@@ -682,7 +682,7 @@ export function ContactSection({
                         Preparar mi consulta
                       </button>
 
-                      <p className="mt-3 text-center text-xs leading-relaxed text-ink-600">
+                      <p className="mt-3 text-center text-xs leading-relaxed text-[#4A5568]">
                         No se envía nada hasta que confirmes en WhatsApp.
                       </p>
                     </form>

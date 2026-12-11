@@ -57,8 +57,9 @@ export function GsapPageChoreography({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const isMobile = window.matchMedia("(max-width: 1023px)").matches;
         // Reveal only what starts below the first fold. Anything already in the
-        // initial viewport (e.g. TrustBar on tall monitors) would otherwise flash
-        // 1 -> 0 -> 1 when ScrollTrigger fires on creation right after hydration.
+        // initial viewport (e.g. an early section on tall monitors) would otherwise
+        // flash 1 -> 0 -> 1 when ScrollTrigger fires on creation right after
+        // hydration.
         const isInInitialViewport = (el: Element) =>
           el.getBoundingClientRect().top < window.innerHeight * 0.96;
 
@@ -286,9 +287,9 @@ export function GsapPageChoreography({
               return;
             }
             gsap.from(el, {
-              y: isMobile ? 14 : 24,
+              y: isMobile ? 10 : 14,
               opacity: 0,
-              duration: isMobile ? 0.45 : 0.7,
+              duration: isMobile ? 0.4 : 0.55,
               ease: EDITORIAL_EASE,
               clearProps: "transform,opacity",
               scrollTrigger: {
