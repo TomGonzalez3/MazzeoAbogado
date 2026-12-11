@@ -52,7 +52,10 @@ export function Footer() {
                 className="shrink-0"
               />
               <div>
-                <p className="font-serif text-base leading-snug text-white sm:text-lg">
+                <p className="font-wordmark-boca text-[1rem] leading-none text-white">
+                  Mazzeo
+                </p>
+                <p className="mt-1.5 text-sm leading-snug text-slate-200">
                   Dr. {siteConfig.brand.name}
                   <span className="mx-2 text-gold-500" aria-hidden="true">
                     |

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Michroma } from "next/font/google";
 
 import { siteConfig } from "@/data/site-config";
 
@@ -11,6 +11,13 @@ const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
   axes: ["wdth"],
   variable: "--font-archivo",
+  display: "swap",
+});
+
+const michroma = Michroma({
+  weight: "400",
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-brand",
   display: "swap",
 });
 
@@ -96,7 +103,7 @@ export default function RootLayout({
   return (
     <html
       lang="es-AR"
-      className={archivo.variable}
+      className={`${archivo.variable} ${michroma.variable}`}
       suppressHydrationWarning
     >
       <head>

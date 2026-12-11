@@ -85,11 +85,11 @@ export function Navbar() {
             aria-label={`${siteConfig.brand.fullTitle} — Volver al inicio`}
           >
             <MazzeoMonogram
-              size={22}
-              variant="mark"
-              className="shrink-0 text-gold-500"
+              size={36}
+              variant="emblem"
+              className="size-8 shrink-0 sm:size-9"
             />
-            <span className="font-wordmark-boca text-[1.1rem] leading-none text-white">
+            <span className="font-wordmark-boca text-[0.88rem] leading-none text-white sm:text-[1.02rem]">
               Mazzeo
             </span>
           </a>
