@@ -63,7 +63,7 @@ export function FaqSection() {
             >
               <Accordion.Header>
                 <Accordion.Trigger className="group flex min-h-11 w-full touch-manipulation items-start justify-between gap-6 py-5 text-left transition-colors duration-200 focus-visible:outline-none sm:py-7">
-                  <span className="font-subhead-boca text-lg leading-snug font-semibold text-navy-900 transition-colors duration-300 group-hover:text-[#8A6A3C] sm:text-xl lg:text-[1.35rem]">
+                  <span className="font-subhead-boca text-lg leading-snug font-semibold text-navy-900 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] group-hover:text-[#8A6A3C] sm:text-xl lg:text-[1.35rem]">
                     {faq.question}
                   </span>
 
@@ -85,6 +85,14 @@ export function FaqSection() {
             </Accordion.Item>
           ))}
         </Accordion.Root>
+
+        <div
+          aria-hidden="true"
+          data-boca-seam
+          className="relative mt-10 h-px w-full bg-[#DCE3ED] lg:mt-14"
+        >
+          <span className="absolute top-0 left-0 h-[3px] w-16 -translate-y-px bg-gold-500/70" />
+        </div>
       </div>
     </section>
   );

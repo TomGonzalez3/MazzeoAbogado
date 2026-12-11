@@ -83,7 +83,7 @@ export function Footer() {
                   <li key={link.href}>
                     <a
                       href={link.href}
-                      className="inline-flex min-h-11 items-center text-slate-300 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
+                      className="inline-flex min-h-11 items-center text-slate-300 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                     >
                       {link.label}
                     </a>
@@ -104,7 +104,7 @@ export function Footer() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center text-slate-300 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
+                    className="inline-flex min-h-11 items-center text-slate-300 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                   >
                     {siteConfig.brand.whatsappDisplay}
                   </a>
@@ -112,7 +112,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${siteConfig.brand.email}`}
-                    className="inline-flex min-h-11 items-center break-all text-slate-300 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:break-normal lg:py-0"
+                    className="inline-flex min-h-11 items-center break-all text-slate-300 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:break-normal lg:py-0"
                   >
                     {siteConfig.brand.email}
                   </a>
@@ -122,7 +122,7 @@ export function Footer() {
                     href={siteConfig.brand.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-slate-300 transition-colors hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-slate-300 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] hover:text-gold-200 focus-visible:text-gold-200 focus-visible:outline-none lg:min-h-0 lg:py-0"
                   >
                     <AtSign className="size-3.5 text-gold-500" aria-hidden="true" />
                     {siteConfig.brand.instagramHandle}

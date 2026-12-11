@@ -277,7 +277,7 @@ export function ContactSection({
                   <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     WhatsApp directo
                   </span>
-                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.whatsappDisplay}
                   </span>
                 </a>
@@ -311,7 +311,7 @@ export function ContactSection({
                   <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     Correo electrónico
                   </span>
-                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.email}
                   </span>
                 </a>
@@ -344,7 +344,7 @@ export function ContactSection({
                   <span className="block text-xs font-medium tracking-[0.14em] text-gold-700 uppercase lg:text-[11px] lg:tracking-[0.18em]">
                     Instagram
                   </span>
-                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors group-hover:text-gold-700 lg:text-sm">
+                  <span className="mt-1 block truncate text-[15px] font-medium text-navy-900 transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] group-hover:text-gold-700 lg:text-sm">
                     {siteConfig.brand.instagramHandle}
                   </span>
                 </a>
@@ -367,7 +367,17 @@ export function ContactSection({
           </div>
 
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-7">
-            <div className="rounded-[4px] border border-[#DCE3ED] bg-white p-4 shadow-[0_12px_32px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10">
+            <div className="relative overflow-hidden rounded-[4px] border border-[#DCE3ED] bg-white p-4 shadow-[0_12px_32px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10">
+                <span
+                  aria-hidden="true"
+                  data-boca-edge
+                  className="pointer-events-none absolute top-0 left-0 h-px w-[38%] bg-gold-600/60"
+                />
+                <span
+                  aria-hidden="true"
+                  data-boca-corner
+                  className="pointer-events-none absolute top-3 left-3 size-[22px] border-t border-l border-gold-500/35"
+                />
                 {readyMessage ? (
                   <div
                     key="confirmation"
@@ -389,7 +399,12 @@ export function ContactSection({
                       escribirlo.
                     </p>
 
-                    <div className="mt-6 rounded-[4px] border border-[#DCE3ED] bg-[#F5F7FA] p-4">
+                    <div className="relative mt-6 overflow-hidden rounded-[4px] border border-[#DCE3ED] bg-[#F5F7FA] p-4">
+                      <span
+                        aria-hidden="true"
+                        data-boca-edge
+                        className="pointer-events-none absolute top-0 left-0 h-px w-[38%] bg-gold-600/60"
+                      />
                       <p className="text-sm font-medium text-navy-950">
                         {form.name.trim()}
                       </p>

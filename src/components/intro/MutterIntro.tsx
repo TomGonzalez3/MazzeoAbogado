@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./MutterIntro.module.css";
 
 const NAME = "Ezequiel\nMazzeo";
+const STAR_PATH =
+  "M10 0.25 L12.35 6.52 L19.04 6.81 L13.79 10.98 L15.58 17.44 L10 13.74 L4.42 17.44 L6.21 10.98 L0.96 6.81 L7.65 6.52 Z";
 const TICK_MS = 40;
 const MAX_NOISE = 13;
 const TOTAL_TICKS = NAME.length + MAX_NOISE;
@@ -26,6 +28,14 @@ function getScrambledName(step: number) {
     const noiseIndex = (step * 17 + (index - resolved) * 7 + 3) % 26;
     return String.fromCharCode(97 + noiseIndex);
   }).join("");
+}
+
+function GoldStar() {
+  return (
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 20 19.25">
+      <path d={STAR_PATH} fill="currentColor" />
+    </svg>
+  );
 }
 
 function NameLines({ value }: { value: string }) {
@@ -205,6 +215,12 @@ export function MutterIntro({
           </span>
         </button>
       </section>
+
+      <span aria-hidden="true" className={styles.signature} data-mutter-stars>
+        <GoldStar />
+        <GoldStar />
+        <GoldStar />
+      </span>
     </div>
   );
 }
