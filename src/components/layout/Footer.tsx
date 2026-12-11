@@ -5,8 +5,8 @@ import { buildWhatsAppUrl, siteConfig } from "@/data/site-config";
 
 const navigationLinks = [
   { label: "Inicio", href: "#inicio" },
-  { label: "Áreas", href: "#areas" },
   { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Áreas", href: "#areas" },
   ...(siteConfig.sections.coverage
     ? [{ label: "Cobertura", href: "#cobertura" }]
     : []),
@@ -34,10 +34,10 @@ export function Footer() {
               href={buildWhatsAppUrl(siteConfig.hero.primaryWhatsappPrefill)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex shrink-0 items-center gap-3 self-start rounded-full bg-gold-500 py-2 pr-2 pl-6 text-sm font-medium text-navy-950 transition-colors duration-300 hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none lg:self-auto"
+              className="group inline-flex min-h-[52px] shrink-0 touch-manipulation items-center gap-3 self-start rounded-full bg-gradient-to-b from-[#D2AB6F] to-gold-500 py-2 pr-2 pl-6 text-[13px] font-bold tracking-[0.1em] text-navy-950 uppercase shadow-[0_10px_28px_-6px_rgba(197,155,95,0.42)] ring-1 ring-inset ring-gold-200/45 transition-colors duration-200 hover:from-gold-500 hover:to-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none lg:self-auto"
             >
               Consultar por WhatsApp
-              <span className="flex size-10 items-center justify-center rounded-full bg-ivory-50 text-navy-950 transition-transform duration-300 group-hover:translate-x-0.5">
+              <span className="flex size-9 items-center justify-center rounded-full bg-navy-950 text-gold-200 transition-transform duration-200 group-hover:translate-x-0.5">
                 <ArrowRight
                   className="size-4"
                   strokeWidth={1.8}

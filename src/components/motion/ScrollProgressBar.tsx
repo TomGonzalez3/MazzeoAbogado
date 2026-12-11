@@ -1,43 +1,67 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { useEffect, useRef } from "react";
+import { LAYOUT_CHANGE_EVENT } from "@/lib/gsap";
 
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const bar = barRef.current;
-      if (!bar) {
-        return;
-      }
+  useEffect(() => {
+    const bar = barRef.current;
+    if (
+      !bar ||
+      typeof window === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
 
-      const mm = gsap.matchMedia();
+    let maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight,
+    );
+    let lastWidth = window.innerWidth;
+    let frameId = 0;
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          bar,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 0.2,
-            },
-          }
-        );
-      });
+    const updateProgress = () => {
+      frameId = 0;
+      const progress =
+        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
 
-      return () => {
-        mm.revert();
-      };
-    },
-    { scope: barRef }
-  );
+    const scheduleProgress = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(updateProgress);
+    };
+
+    const recalcBounds = () => {
+      maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      scheduleProgress();
+    };
+
+    const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      if (Math.abs(nextWidth - lastWidth) <= 2) return;
+      lastWidth = nextWidth;
+      recalcBounds();
+    };
+
+    recalcBounds();
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", handleResize);
+    window.addEventListener(LAYOUT_CHANGE_EVENT, recalcBounds);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener(LAYOUT_CHANGE_EVENT, recalcBounds);
+      if (frameId) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
 
   return (
     <div

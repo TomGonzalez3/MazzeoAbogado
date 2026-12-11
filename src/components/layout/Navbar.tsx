@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import { MazzeoMonogram } from "@/components/brand/MazzeoMonogram";
 import { siteConfig } from "@/data/site-config";
@@ -36,6 +37,9 @@ export function Navbar() {
 
       frameId = window.requestAnimationFrame(() => {
         frameId = 0;
+        if (window.innerWidth < 1024) {
+          return;
+        }
         const activationPoint = window.innerHeight * 0.45;
         let currentSection = "inicio";
 
@@ -68,7 +72,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 h-[68px] w-full border-b border-gold-500/15 bg-navy-950/92 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-30 h-[68px] w-full border-b border-gold-500/15 bg-navy-950/98 lg:bg-navy-950/92 lg:backdrop-blur-md">
       <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <div className="flex items-center gap-7 lg:gap-10">
           <a
@@ -125,9 +129,16 @@ export function Navbar() {
           <a
             href="#contacto"
             aria-current={activeSection === "contacto" ? "true" : undefined}
-            className="inline-flex min-h-11 items-center rounded-full bg-gold-500 px-4 py-2 text-xs font-medium text-navy-950 transition-colors duration-300 hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
+            className="group inline-flex min-h-11 touch-manipulation items-center gap-2.5 rounded-full border border-gold-500/70 bg-navy-850/95 py-1.5 pr-1.5 pl-4 text-[12px] font-semibold tracking-[0.12em] text-ivory-50 uppercase shadow-[0_6px_18px_rgba(6,16,30,0.35)] transition-colors duration-200 hover:border-gold-200 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
           >
             Consultar
+            <span className="flex size-8 items-center justify-center rounded-full bg-gold-500 text-navy-950 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <ArrowUpRight
+                className="size-3.5"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            </span>
           </a>
         </div>
       </div>

@@ -19,16 +19,13 @@ export function FaqSection() {
   }, []);
 
   function handleAccordionChange() {
-    dispatchLayoutChange();
-    window.requestAnimationFrame(() => dispatchLayoutChange());
-
     if (layoutTimerRef.current !== null) {
       window.clearTimeout(layoutTimerRef.current);
     }
     layoutTimerRef.current = window.setTimeout(() => {
       layoutTimerRef.current = null;
       dispatchLayoutChange();
-    }, 300);
+    }, 260);
   }
 
   return (
@@ -72,7 +69,7 @@ export function FaqSection() {
               className="border-b border-navy-900/12"
             >
               <Accordion.Header>
-                <Accordion.Trigger className="group flex min-h-11 w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-300 hover:text-gold-700 focus-visible:text-gold-700 focus-visible:outline-none sm:py-7">
+                <Accordion.Trigger className="group flex min-h-11 w-full touch-manipulation items-start justify-between gap-6 py-5 text-left transition-colors duration-200 hover:text-gold-700 focus-visible:text-gold-700 focus-visible:outline-none sm:py-7">
                   <span className="font-serif text-lg leading-snug font-normal text-navy-900 transition-colors duration-300 group-hover:text-gold-700 sm:text-xl lg:text-[1.35rem]">
                     {faq.question}
                   </span>
@@ -87,7 +84,7 @@ export function FaqSection() {
                 </Accordion.Trigger>
               </Accordion.Header>
 
-              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_240ms_ease-out] data-[state=open]:animate-[faq-accordion-down_300ms_ease-out] motion-reduce:animate-none">
+              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_180ms_ease-out] data-[state=open]:animate-[faq-accordion-down_220ms_ease-out] motion-reduce:animate-none">
                 <p className="max-w-2xl pr-8 pb-6 text-[15px] leading-relaxed text-ink-600 sm:pb-7 sm:text-[0.95rem]">
                   {faq.answer}
                 </p>

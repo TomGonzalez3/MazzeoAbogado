@@ -143,11 +143,11 @@ export function HeroSection() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-gold-500 py-2 pr-2 pl-6 text-sm font-medium text-navy-950 transition-colors duration-300 hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
+                  className="group inline-flex min-h-[52px] touch-manipulation items-center justify-between gap-3 rounded-full bg-gradient-to-b from-[#D2AB6F] to-gold-500 py-2 pr-2 pl-6 text-[13px] font-bold tracking-[0.1em] text-navy-950 uppercase shadow-[0_10px_28px_-6px_rgba(197,155,95,0.42)] ring-1 ring-inset ring-gold-200/45 transition-colors duration-200 hover:from-gold-500 hover:to-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none sm:text-[13.5px]"
                 >
                   Consultar ahora
-                  <span className="flex size-9 items-center justify-center rounded-full bg-ivory-50 text-navy-950 transition-transform duration-300 group-hover:translate-x-0.5">
-                    <ArrowRight
+                  <span className="flex size-9 items-center justify-center rounded-full bg-navy-950 text-gold-200 transition-transform duration-200 group-hover:translate-x-0.5">
+                    <MessageCircle
                       className="size-4"
                       strokeWidth={1.8}
                       aria-hidden="true"
@@ -157,11 +157,11 @@ export function HeroSection() {
 
                 <a
                   href="#contacto"
-                  className="group inline-flex items-center justify-between gap-3 rounded-full bg-ivory-50 py-2 pr-2 pl-6 text-sm font-medium text-navy-950 transition-colors duration-300 hover:bg-white focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none"
+                  className="group inline-flex min-h-[52px] touch-manipulation items-center justify-between gap-3 rounded-full border border-gold-200/45 bg-navy-850/80 py-2 pr-2 pl-6 text-[13px] font-semibold tracking-[0.09em] text-ivory-50 uppercase transition-colors duration-200 hover:border-gold-500/80 hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-900 focus-visible:outline-none sm:text-[13.5px]"
                 >
                   Evaluación sin costo
-                  <span className="flex size-9 items-center justify-center rounded-full bg-gold-500 text-ivory-50 transition-transform duration-300 group-hover:translate-x-0.5">
-                    <MessageCircle
+                  <span className="flex size-9 items-center justify-center rounded-full border border-gold-500/45 bg-navy-950/90 text-gold-500 transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight
                       className="size-4"
                       strokeWidth={1.8}
                       aria-hidden="true"

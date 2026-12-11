@@ -9,8 +9,8 @@ const TICK_MS = 40;
 const MAX_NOISE = 13;
 const TOTAL_TICKS = NAME.length + MAX_NOISE;
 const ANIMATION_MS = TOTAL_TICKS * TICK_MS;
-const HOLD_MS = 760;
-const FADE_MS = 650;
+const HOLD_MS = 520;
+const EXIT_MS = 840;
 
 function getScrambledName(step: number) {
   const resolved = Math.min(NAME.length, step);
@@ -39,10 +39,26 @@ function NameLines({ value }: { value: string }) {
   );
 }
 
-export function MutterIntro({ onComplete }: { onComplete: () => void }) {
+export function MutterIntro({
+  onLeaveStart,
+  onComplete,
+}: {
+  onLeaveStart?: () => void;
+  onComplete: () => void;
+}) {
   const [step, setStep] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
   const elapsedRef = useRef(0);
+  const leavingStartedRef = useRef(false);
+  const completedRef = useRef(false);
+  const bodyOverflowRef = useRef("");
+  const onLeaveStartRef = useRef(onLeaveStart);
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onLeaveStartRef.current = onLeaveStart;
+    onCompleteRef.current = onComplete;
+  }, [onLeaveStart, onComplete]);
 
   useEffect(() => {
     const reduceMotion = window.matchMedia(
@@ -58,8 +74,7 @@ export function MutterIntro({ onComplete }: { onComplete: () => void }) {
     let inViewport = true;
     let pageVisible = document.visibilityState === "visible";
     let displayedStep = -1;
-    let leavingStarted = false;
-    const fadeDuration = reduceMotion.matches ? 0 : FADE_MS;
+    const exitDuration = reduceMotion.matches ? 0 : EXIT_MS;
 
     const syncStep = () => {
       const nextStep = Math.min(TOTAL_TICKS, Math.floor(elapsed / TICK_MS));
@@ -69,9 +84,24 @@ export function MutterIntro({ onComplete }: { onComplete: () => void }) {
       }
     };
 
+    const startLeave = () => {
+      if (leavingStartedRef.current) return;
+      leavingStartedRef.current = true;
+      setIsLeaving(true);
+      document.body.style.overflow = bodyOverflowRef.current;
+      onLeaveStartRef.current?.();
+    };
+
+    const finish = () => {
+      if (completedRef.current) return;
+      completedRef.current = true;
+      document.body.style.overflow = bodyOverflowRef.current;
+      onCompleteRef.current();
+    };
+
     elapsedRef.current = elapsed;
     syncStep();
-    const previousOverflow = document.body.style.overflow;
+    bodyOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const observer =
@@ -102,24 +132,24 @@ export function MutterIntro({ onComplete }: { onComplete: () => void }) {
     reduceMotion.addEventListener("change", onMotionPreferenceChange);
 
     const tick = (now: number) => {
-      if (pageVisible && inViewport) {
+      const active = pageVisible && (inViewport || leavingStartedRef.current);
+      if (active) {
         if (lastFrame > 0) elapsed += now - lastFrame;
         elapsed = Math.max(elapsed, elapsedRef.current);
         elapsedRef.current = elapsed;
         syncStep();
 
-        if (elapsed >= ANIMATION_MS + HOLD_MS && !leavingStarted) {
-          leavingStarted = true;
-          setIsLeaving(true);
+        if (elapsed >= ANIMATION_MS + HOLD_MS) {
+          startLeave();
         }
 
-        if (elapsed >= ANIMATION_MS + HOLD_MS + fadeDuration) {
-          onComplete();
+        if (elapsed >= ANIMATION_MS + HOLD_MS + exitDuration) {
+          finish();
           return;
         }
       }
 
-      lastFrame = pageVisible && inViewport ? now : 0;
+      lastFrame = active ? now : 0;
       frameId = window.requestAnimationFrame(tick);
     };
 
@@ -130,15 +160,23 @@ export function MutterIntro({ onComplete }: { onComplete: () => void }) {
       observer?.disconnect();
       document.removeEventListener("visibilitychange", onVisibilityChange);
       reduceMotion.removeEventListener("change", onMotionPreferenceChange);
-      document.body.style.overflow = previousOverflow;
+      document.body.style.overflow = bodyOverflowRef.current;
     };
-  }, [onComplete]);
+  }, []);
 
   const scrambledName = getScrambledName(step);
   const skipToSite = () => {
-    elapsedRef.current = ANIMATION_MS + HOLD_MS;
+    elapsedRef.current = Math.max(
+      elapsedRef.current,
+      ANIMATION_MS + HOLD_MS,
+    );
     setStep(TOTAL_TICKS);
-    setIsLeaving(true);
+    if (!leavingStartedRef.current) {
+      leavingStartedRef.current = true;
+      setIsLeaving(true);
+      document.body.style.overflow = bodyOverflowRef.current;
+      onLeaveStartRef.current?.();
+    }
   };
 
   return (

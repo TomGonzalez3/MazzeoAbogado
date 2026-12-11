@@ -29,16 +29,13 @@ export function PracticeAreasSection({
   }, []);
 
   function handleAccordionChange() {
-    dispatchLayoutChange();
-    window.requestAnimationFrame(() => dispatchLayoutChange());
-
     if (layoutTimerRef.current !== null) {
       window.clearTimeout(layoutTimerRef.current);
     }
     layoutTimerRef.current = window.setTimeout(() => {
       layoutTimerRef.current = null;
       dispatchLayoutChange();
-    }, 300);
+    }, 260);
   }
 
   function handleSelectArea(areaId: PracticeAreaId) {
@@ -119,7 +116,7 @@ export function PracticeAreasSection({
               />
 
               <Accordion.Header>
-                <Accordion.Trigger className="group relative grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-2 py-4 text-left transition-colors duration-300 hover:bg-ivory-100/70 focus-visible:bg-ivory-100/70 focus-visible:outline-none sm:gap-x-6 sm:px-4 sm:py-9">
+                <Accordion.Trigger className="group relative grid w-full touch-manipulation grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 px-2 py-4 text-left transition-colors duration-200 hover:bg-ivory-100/70 focus-visible:bg-ivory-100/70 focus-visible:outline-none sm:gap-x-6 sm:px-4 sm:py-9">
                   <span className="mt-2 font-serif text-sm leading-none text-gold-700">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -148,7 +145,7 @@ export function PracticeAreasSection({
                 </Accordion.Trigger>
               </Accordion.Header>
 
-              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_240ms_ease-out] data-[state=open]:animate-[faq-accordion-down_300ms_ease-out] motion-reduce:animate-none">
+              <Accordion.Content className="overflow-hidden data-[state=closed]:animate-[faq-accordion-up_180ms_ease-out] data-[state=open]:animate-[faq-accordion-down_220ms_ease-out] motion-reduce:animate-none">
                 <div className="px-2 pb-6 sm:px-4 sm:pb-10">
                   <ul className="grid gap-x-8 gap-y-3 border-t border-navy-900/10 pt-6 sm:grid-cols-2">
                     {area.situations.map((situation) => (
@@ -166,7 +163,7 @@ export function PracticeAreasSection({
                       href={buildWhatsAppUrl(area.whatsappPrefill)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 rounded-full bg-navy-900 py-2 pr-2 pl-5 text-sm font-medium text-ivory-50 transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+                      className="group inline-flex min-h-11 touch-manipulation items-center gap-2.5 rounded-full bg-navy-900 py-1.5 pr-1.5 pl-5 text-[12.5px] font-semibold tracking-[0.09em] text-ivory-50 uppercase transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
                     >
                       Consultar por WhatsApp
                       <span className="flex size-8 items-center justify-center rounded-full bg-gold-500 text-navy-950">
@@ -181,7 +178,7 @@ export function PracticeAreasSection({
                     <button
                       type="button"
                       onClick={() => handleSelectArea(area.id)}
-                      className="group inline-flex min-h-11 items-center gap-1.5 rounded-full border border-navy-900/15 px-5 py-2.5 text-sm font-medium text-navy-900 transition-colors hover:border-gold-500/60 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
+                      className="group inline-flex min-h-11 touch-manipulation items-center gap-1.5 rounded-full border border-navy-900/15 px-5 py-2.5 text-[12.5px] font-semibold tracking-[0.09em] text-navy-900 uppercase transition-colors hover:border-gold-500/60 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ivory-50 focus-visible:outline-none"
                     >
                       Completar formulario
                       <ArrowUpRight

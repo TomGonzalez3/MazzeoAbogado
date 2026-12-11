@@ -9,8 +9,33 @@ import {
   useGSAP,
 } from "@/lib/gsap";
 
-export function GsapPageChoreography({ children }: { children: ReactNode }) {
+type IdleCapableWindow = Window & {
+  requestIdleCallback?: (
+    callback: () => void,
+    options?: { timeout: number },
+  ) => number;
+  cancelIdleCallback?: (id: number) => void;
+};
+
+export function GsapPageChoreography({
+  children,
+  introActive = false,
+}: {
+  children: ReactNode;
+  introActive?: boolean;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
+  const heroTimelineRef = useRef<gsap.core.Timeline | null>(null);
+  const heroPlayedRef = useRef(false);
+  const introActiveRef = useRef(introActive);
+
+  useEffect(() => {
+    introActiveRef.current = introActive;
+    if (!introActive && heroTimelineRef.current && !heroPlayedRef.current) {
+      heroPlayedRef.current = true;
+      heroTimelineRef.current.delay(0.14).play(0);
+    }
+  }, [introActive]);
 
   useGSAP(
     () => {
@@ -18,6 +43,8 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
       if (!root) {
         return;
       }
+
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       const mm = gsap.matchMedia();
 
@@ -28,6 +55,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
       });
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const isMobile = window.matchMedia("(max-width: 1023px)").matches;
         // Reveal only what starts below the first fold. Anything already in the
         // initial viewport (e.g. TrustBar on tall monitors) would otherwise flash
         // 1 -> 0 -> 1 when ScrollTrigger fires on creation right after hydration.
@@ -82,10 +110,15 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
 
           // 3. Animate to the final state (no `.from()`): masked headline lines
           //    rise out of their overflow-hidden wrappers while the portrait
-          //    settles into place as one composition.
+          //    settles into place as one composition. Pause behind the intro
+          //    curtain until it begins lifting.
+          const shouldStartPaused = introActiveRef.current;
           const tl = gsap.timeline({
+            paused: shouldStartPaused,
             defaults: { ease: EDITORIAL_EASE },
           });
+          heroTimelineRef.current = tl;
+          heroPlayedRef.current = !shouldStartPaused;
 
           if (heroBadge) {
             tl.to(
@@ -186,13 +219,14 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               { scaleX: 0, transformOrigin: origin },
               {
                 scaleX: 1,
-                duration: 0.75,
+                duration: isMobile ? 0.5 : 0.75,
                 ease: EDITORIAL_EASE,
                 clearProps: "transform",
                 scrollTrigger: {
                   trigger: el,
                   start: "top 88%",
                   once: true,
+                  fastScrollEnd: true,
                 },
               },
             );
@@ -207,13 +241,14 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             }
             gsap.from(el, {
               yPercent: 105,
-              duration: 0.8,
+              duration: isMobile ? 0.55 : 0.8,
               ease: EDITORIAL_EASE,
               clearProps: "transform",
               scrollTrigger: {
                 trigger: el,
                 start: "top 90%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           });
@@ -230,13 +265,14 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               { scaleX: 0, transformOrigin: "left center" },
               {
                 scaleX: 1,
-                duration: 0.75,
+                duration: isMobile ? 0.5 : 0.75,
                 ease: EDITORIAL_EASE,
                 clearProps: "transform",
                 scrollTrigger: {
                   trigger: el,
                   start: "top 92%",
                   once: true,
+                  fastScrollEnd: true,
                 },
               },
             );
@@ -250,15 +286,16 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               return;
             }
             gsap.from(el, {
-              y: 24,
+              y: isMobile ? 14 : 24,
               opacity: 0,
-              duration: 0.7,
+              duration: isMobile ? 0.45 : 0.7,
               ease: EDITORIAL_EASE,
-              clearProps: "transform",
+              clearProps: "transform,opacity",
               scrollTrigger: {
                 trigger: el,
                 start: "top 88%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           });
@@ -279,16 +316,17 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
             }
 
             gsap.from(items, {
-              y: 16,
+              y: isMobile ? 12 : 16,
               opacity: 0,
-              duration: 0.55,
-              stagger: 0.05,
+              duration: isMobile ? 0.42 : 0.55,
+              stagger: isMobile ? 0.035 : 0.05,
               ease: EDITORIAL_EASE,
-              clearProps: "transform",
+              clearProps: "transform,opacity",
               scrollTrigger: {
                 trigger: group,
                 start: "top 86%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           });
@@ -315,6 +353,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                   trigger: mapTrigger,
                   start: "top 78%",
                   once: true,
+                  fastScrollEnd: true,
                 },
               },
             );
@@ -333,6 +372,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                 trigger: mapTrigger,
                 start: "top 78%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           }
@@ -351,6 +391,7 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
                 trigger: mapTrigger,
                 start: "top 78%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           }
@@ -364,15 +405,16 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
               return;
             }
             gsap.from(el, {
-              y: 32,
+              y: isMobile ? 18 : 32,
               opacity: 0,
-              duration: 0.8,
+              duration: isMobile ? 0.5 : 0.8,
               ease: EDITORIAL_EASE,
-              clearProps: "transform",
+              clearProps: "transform,opacity",
               scrollTrigger: {
                 trigger: el,
                 start: "top 90%",
                 once: true,
+                fastScrollEnd: true,
               },
             });
           });
@@ -380,6 +422,8 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
         // If the motion preference flips mid-session (or the component unmounts)
         // never leave the Hero stuck on the hidden start state.
         return () => {
+          heroTimelineRef.current = null;
+          heroPlayedRef.current = false;
           document.documentElement.classList.remove("gsap-preload");
           gsap.set(
             [
@@ -472,7 +516,11 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let isMounted = true;
+    let lastWidth = window.innerWidth;
     let resizeTimeoutId: number | null = null;
+    let layoutTimeoutId: number | null = null;
+    let idleTimeoutId: number | null = null;
+    let idleId: number | null = null;
     let rafId: number | null = null;
 
     const scheduleRefresh = () => {
@@ -490,7 +538,45 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
       });
     };
 
+    const scheduleIdleRefresh = () => {
+      if (!isMounted) {
+        return;
+      }
+      const win = window as IdleCapableWindow;
+      if (typeof win.requestIdleCallback === "function") {
+        if (idleId !== null && typeof win.cancelIdleCallback === "function") {
+          win.cancelIdleCallback(idleId);
+        }
+        idleId = win.requestIdleCallback(
+          () => {
+            idleId = null;
+            if (isMounted) {
+              ScrollTrigger.refresh();
+            }
+          },
+          { timeout: 200 },
+        );
+        return;
+      }
+
+      if (idleTimeoutId !== null) {
+        window.clearTimeout(idleTimeoutId);
+      }
+      idleTimeoutId = window.setTimeout(() => {
+        idleTimeoutId = null;
+        if (isMounted) {
+          ScrollTrigger.refresh();
+        }
+      }, 80);
+    };
+
     const handleResize = () => {
+      const nextWidth = window.innerWidth;
+      if (Math.abs(nextWidth - lastWidth) <= 2) {
+        return;
+      }
+      lastWidth = nextWidth;
+
       if (resizeTimeoutId !== null) {
         window.clearTimeout(resizeTimeoutId);
       }
@@ -501,7 +587,22 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
     };
 
     const handleLayoutChange = () => {
-      scheduleRefresh();
+      if (layoutTimeoutId !== null) {
+        window.clearTimeout(layoutTimeoutId);
+      }
+      layoutTimeoutId = window.setTimeout(() => {
+        layoutTimeoutId = null;
+        if (!isMounted) {
+          return;
+        }
+        const allTriggersCompleted = ScrollTrigger.getAll().every(
+          (st) => st.progress >= 1,
+        );
+        if (allTriggersCompleted) {
+          return;
+        }
+        scheduleIdleRefresh();
+      }, 180);
     };
 
     window.addEventListener("resize", handleResize);
@@ -519,6 +620,16 @@ export function GsapPageChoreography({ children }: { children: ReactNode }) {
       window.removeEventListener(LAYOUT_CHANGE_EVENT, handleLayoutChange);
       if (resizeTimeoutId !== null) {
         window.clearTimeout(resizeTimeoutId);
+      }
+      if (layoutTimeoutId !== null) {
+        window.clearTimeout(layoutTimeoutId);
+      }
+      if (idleTimeoutId !== null) {
+        window.clearTimeout(idleTimeoutId);
+      }
+      const win = window as IdleCapableWindow;
+      if (idleId !== null && typeof win.cancelIdleCallback === "function") {
+        win.cancelIdleCallback(idleId);
       }
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);

@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
   Check,
@@ -95,7 +94,7 @@ function buildConsultationMessage(
 }
 
 const fieldClass =
-  "w-full rounded-xl border bg-ivory-50/60 px-4 py-3 text-base text-navy-950 outline-none transition placeholder:text-ink-600/50 focus:bg-white focus:ring-2";
+  "w-full rounded-xl border bg-ivory-50/60 px-4 py-3 text-base text-navy-950 outline-none transition-colors duration-150 placeholder:text-ink-600/50 focus:bg-white focus:ring-2";
 const fieldOkClass =
   "border-ivory-200 focus:border-gold-500 focus:ring-gold-500/20";
 const fieldErrorClass =
@@ -105,7 +104,7 @@ const labelClass =
 const errorClass =
   "mt-1.5 text-[13px] leading-relaxed text-red-600 lg:text-xs";
 const secondaryButtonClass =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-ivory-200 bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none lg:min-h-0";
+  "inline-flex min-h-11 touch-manipulation items-center justify-center gap-2 rounded-full border border-ivory-200 bg-white px-4 py-2.5 text-sm font-medium text-navy-950 transition-colors hover:border-gold-500/60 hover:bg-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none lg:min-h-0";
 
 export function ContactSection({
   selectedArea,
@@ -119,7 +118,6 @@ export function ContactSection({
   const [showOptional, setShowOptional] = useState(false);
   const [uncontrolledArea, setUncontrolledArea] =
     useState<AreaValue>(selectedArea);
-  const prefersReducedMotion = useReducedMotion();
   const [readyMessage, setReadyMessage] = useState<string | null>(null);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
     "idle",
@@ -175,7 +173,7 @@ export function ContactSection({
 
   function handleToggleOptional() {
     setShowOptional((prev) => !prev);
-    window.setTimeout(dispatchLayoutChange, 360);
+    window.setTimeout(dispatchLayoutChange, 220);
   }
 
   function updateField(field: FormField, value: string) {
@@ -292,7 +290,7 @@ export function ContactSection({
                     )
                   }
                   aria-label="Copiar el número de WhatsApp"
-                  className="-my-1.5 inline-flex size-11 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
+                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "whatsapp" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -323,7 +321,7 @@ export function ContactSection({
                     handleCopyContact("email", siteConfig.brand.email)
                   }
                   aria-label="Copiar el correo electrónico"
-                  className="-my-1.5 inline-flex size-11 items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
+                  className="-my-1.5 inline-flex size-11 touch-manipulation items-center justify-center rounded-full text-gold-600/80 transition-colors hover:bg-navy-900/5 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:outline-none lg:my-0 lg:size-8"
                 >
                   {copiedContact === "email" ? (
                     <Check className="size-4 text-emerald-600" aria-hidden="true" />
@@ -370,14 +368,10 @@ export function ContactSection({
 
           <div data-gsap="reveal-up" className="min-w-0 lg:col-span-7">
             <div className="rounded-[24px] border border-ivory-200 bg-white p-4 shadow-[0_20px_60px_rgba(8,20,38,0.05)] min-[360px]:p-5 sm:p-10 lg:rounded-[28px]">
-              <AnimatePresence mode="wait" initial={false}>
                 {readyMessage ? (
-                  <motion.div
+                  <div
                     key="confirmation"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="animate-[contact-panel-in_220ms_ease-out] motion-reduce:animate-none"
                   >
                     <span className="inline-flex size-11 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
                       <Check className="size-5" aria-hidden="true" />
@@ -417,7 +411,7 @@ export function ContactSection({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-5 py-3.5 text-base font-medium text-navy-950 transition-colors hover:bg-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-600/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-full bg-gradient-to-b from-[#D2AB6F] to-gold-500 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-navy-950 uppercase shadow-[0_10px_28px_-6px_rgba(197,155,95,0.42)] ring-1 ring-inset ring-gold-200/45 transition-colors duration-200 hover:from-gold-500 hover:to-gold-600 hover:text-ivory-50 focus-visible:ring-2 focus-visible:ring-gold-600/70 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                       <MessageCircle className="size-4" aria-hidden="true" />
                       Abrir en WhatsApp con mi consulta
@@ -472,14 +466,11 @@ export function ContactSection({
                           ? "No pude copiarlo automáticamente. Mantené presionado el resumen para copiarlo a mano."
                           : "Este formulario solo arma el mensaje: no guarda tus datos y no envía nada hasta que confirmes en WhatsApp."}
                     </p>
-                  </motion.div>
+                  </div>
                 ) : (
-                  <motion.div
+                  <div
                     key="form"
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="animate-[contact-panel-in_220ms_ease-out] motion-reduce:animate-none"
                   >
                     <p className="text-[11px] font-medium tracking-[0.22em] text-gold-700 uppercase">
                       Consulta guiada
@@ -512,7 +503,7 @@ export function ContactSection({
                                 aria-pressed={isActive}
                                 onClick={() => handleAreaSelect(option.id)}
                                 className={cn(
-                                  "min-h-11 rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm lg:min-h-0 lg:py-1.5",
+                                  "min-h-11 touch-manipulation rounded-full border px-4 py-2 text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm lg:min-h-0 lg:py-1.5",
                                   isActive
                                     ? "border-navy-900 bg-navy-900 text-ivory-50"
                                     : "border-ivory-200 bg-ivory-50 text-ink-600 hover:border-navy-900/35 hover:text-navy-950",
@@ -597,11 +588,11 @@ export function ContactSection({
                         aria-expanded={showOptional}
                         aria-controls="contact-optional"
                         onClick={handleToggleOptional}
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-5 lg:min-h-0"
+                        className="mt-3 inline-flex min-h-11 touch-manipulation items-center gap-2 rounded-full text-sm font-medium text-gold-700 transition-colors hover:text-navy-950 focus-visible:ring-2 focus-visible:ring-gold-500/60 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-5 lg:min-h-0"
                       >
                         <Plus
                           className={cn(
-                            "size-4 transition-transform duration-300 ease-out",
+                            "size-4 transition-transform duration-200 ease-out",
                             showOptional ? "rotate-45" : null,
                           )}
                           strokeWidth={2}
@@ -612,80 +603,77 @@ export function ContactSection({
                           : "Agregar detalle o localidad (opcional)"}
                       </button>
 
-                      <AnimatePresence initial={false}>
-                        {showOptional ? (
-                          <motion.div
-                            id="contact-optional"
-                            key="contact-optional"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{
-                              duration: prefersReducedMotion ? 0 : 0.34,
-                              ease: [0.22, 1, 0.36, 1],
-                            }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mt-5 grid gap-4 border-t border-ivory-200 pt-5">
-                              <div>
-                                <label
-                                  htmlFor="contact-locality"
-                                  className={labelClass}
-                                >
-                                  Localidad{" "}
-                                  <span className="font-normal tracking-normal text-ink-600/70 normal-case">
-                                    (CABA / Zona GBA / Provincia)
-                                  </span>
-                                </label>
-                                <input
-                                  id="contact-locality"
-                                  name="locality"
-                                  type="text"
-                                  autoComplete="address-level2"
-                                  value={form.locality}
-                                  onChange={(event) =>
-                                    handleFieldChange("locality", event)
-                                  }
-                                  placeholder="Ej. Caballito, CABA"
-                                  className={cn(
-                                    fieldClass,
-                                    "mt-2",
-                                    fieldOkClass,
-                                  )}
-                                />
-                              </div>
-
-                              <div>
-                                <label
-                                  htmlFor="contact-message"
-                                  className={labelClass}
-                                >
-                                  Contame brevemente qué ocurrió
-                                </label>
-                                <textarea
-                                  id="contact-message"
-                                  name="message"
-                                  rows={3}
-                                  value={form.message}
-                                  onChange={(event) =>
-                                    handleFieldChange("message", event)
-                                  }
-                                  placeholder="Fechas, lugar y qué necesitás resolver."
-                                  className={cn(
-                                    fieldClass,
-                                    "mt-2 resize-none",
-                                    fieldOkClass,
-                                  )}
-                                />
-                              </div>
+                      <div
+                        id="contact-optional"
+                        aria-hidden={!showOptional}
+                        inert={!showOptional}
+                        className={cn(
+                          "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+                          showOptional
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0",
+                        )}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="mt-5 grid gap-4 border-t border-ivory-200 pt-5">
+                            <div>
+                              <label
+                                htmlFor="contact-locality"
+                                className={labelClass}
+                              >
+                                Localidad{" "}
+                                <span className="font-normal tracking-normal text-ink-600/70 normal-case">
+                                  (CABA / Zona GBA / Provincia)
+                                </span>
+                              </label>
+                              <input
+                                id="contact-locality"
+                                name="locality"
+                                type="text"
+                                autoComplete="address-level2"
+                                value={form.locality}
+                                onChange={(event) =>
+                                  handleFieldChange("locality", event)
+                                }
+                                placeholder="Ej. Caballito, CABA"
+                                className={cn(
+                                  fieldClass,
+                                  "mt-2",
+                                  fieldOkClass,
+                                )}
+                              />
                             </div>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
+
+                            <div>
+                              <label
+                                htmlFor="contact-message"
+                                className={labelClass}
+                              >
+                                Contame brevemente qué ocurrió
+                              </label>
+                              <textarea
+                                id="contact-message"
+                                name="message"
+                                rows={3}
+                                value={form.message}
+                                onChange={(event) =>
+                                  handleFieldChange("message", event)
+                                }
+                                placeholder="Fechas, lugar y qué necesitás resolver."
+                                className={cn(
+                                  fieldClass,
+                                  "mt-2 resize-none",
+                                  fieldOkClass,
+                                )}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
 
                       <button
                         type="submit"
-                        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-3.5 text-base font-medium text-ivory-50 transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        className="mt-6 inline-flex min-h-[52px] w-full touch-manipulation items-center justify-center gap-2.5 rounded-full bg-navy-900 px-6 py-3.5 text-[13px] font-bold tracking-[0.1em] text-ivory-50 uppercase transition-colors hover:bg-navy-800 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-2 focus-visible:outline-none"
                       >
                         <Send
                           className="size-4 text-gold-500"
@@ -698,9 +686,8 @@ export function ContactSection({
                         No se envía nada hasta que confirmes en WhatsApp.
                       </p>
                     </form>
-                  </motion.div>
+                  </div>
                 )}
-              </AnimatePresence>
             </div>
           </div>
         </div>

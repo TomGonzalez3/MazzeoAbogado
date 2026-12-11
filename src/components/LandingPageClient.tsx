@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { MotionConfig } from "motion/react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -19,25 +18,28 @@ import { MutterIntro } from "@/components/intro/MutterIntro";
 import { siteConfig, type PracticeAreaId } from "@/data/site-config";
 
 export function LandingPageClient() {
-  const [showIntro, setShowIntro] = useState(true);
+  const [introStage, setIntroStage] = useState<"active" | "leaving" | "done">(
+    "active",
+  );
   const [selectedArea, setSelectedArea] = useState<PracticeAreaId | "otra">(
     "transito",
   );
-  const finishIntro = useCallback(() => setShowIntro(false), []);
+  const startIntroLeave = useCallback(() => setIntroStage("leaving"), []);
+  const finishIntro = useCallback(() => setIntroStage("done"), []);
+  const isIntroBlocking = introStage === "active";
 
   const showTestimonials =
     siteConfig.testimonials.enabled && siteConfig.testimonials.items.length > 0;
 
   return (
-    <MotionConfig reducedMotion="user">
-      <SmoothScrollProvider>
-        <ScrollProgressBar />
-        <GsapPageChoreography>
-          <div
-            aria-hidden={showIntro}
-            className="min-h-dvh bg-ivory-50 text-ink-900"
-            inert={showIntro}
-          >
+    <SmoothScrollProvider>
+      <ScrollProgressBar />
+      <GsapPageChoreography introActive={isIntroBlocking}>
+        <div
+          aria-hidden={isIntroBlocking}
+          className="min-h-dvh bg-ivory-50 text-ink-900"
+          inert={isIntroBlocking}
+        >
             <Navbar />
             <main>
               <HeroSection />
@@ -106,9 +108,13 @@ export function LandingPageClient() {
             <Footer />
             <WhatsAppFloat />
           </div>
-          {showIntro ? <MutterIntro onComplete={finishIntro} /> : null}
+          {introStage !== "done" ? (
+            <MutterIntro
+              onLeaveStart={startIntroLeave}
+              onComplete={finishIntro}
+            />
+          ) : null}
         </GsapPageChoreography>
       </SmoothScrollProvider>
-    </MotionConfig>
   );
 }
