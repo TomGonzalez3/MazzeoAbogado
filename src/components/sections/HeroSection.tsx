@@ -77,9 +77,12 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Mobile: the whole hero is one continuous navy scene. The textile
-          texture and the top/bottom vignette sit behind the copy so the
-          portrait stage below never reads as a separate light band. */}
+      {/* Mobile: the whole hero is one continuous navy scene. The upward bleed
+          guard prevents an elastic overscroll seam under the fixed Navbar. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-48 z-0 h-48 bg-navy-950 lg:hidden"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden lg:hidden"
@@ -91,7 +94,7 @@ export function HeroSection() {
       <div className="relative z-10 flex min-h-svh flex-col lg:block lg:min-h-0">
         <div className="lg:bg-transparent">
           <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
-            <div className="relative pt-16 pb-6 sm:pt-28 sm:pb-14 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
+            <div className="relative pt-[88px] pb-4 sm:pt-28 sm:pb-14 lg:max-w-[50%] lg:pt-32 lg:pb-20 xl:max-w-[48%]">
               <div
                 data-gsap="hero-badge"
                 className="text-[11px] font-medium tracking-[0.16em] text-gold-200/85 uppercase"
@@ -101,7 +104,7 @@ export function HeroSection() {
 
               <h1
                 id="hero-heading"
-                className="font-display-boca text-[2.4rem] leading-[0.98] font-extrabold tracking-[-0.025em] text-white min-[360px]:text-[2.65rem] sm:mt-6 sm:text-6xl lg:text-[4.35rem] xl:text-[4.95rem]"
+                className="mt-3 font-display-boca text-[2.4rem] leading-[0.98] font-extrabold tracking-[-0.025em] text-white min-[360px]:text-[2.65rem] sm:mt-6 sm:text-6xl lg:text-[4.35rem] xl:text-[4.95rem]"
               >
                 <span className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
                   <span data-gsap="hero-line" className="block">

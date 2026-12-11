@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -21,12 +21,51 @@ export function LandingPageClient() {
   const [introStage, setIntroStage] = useState<"active" | "leaving" | "done">(
     "active",
   );
+  const [introKey, setIntroKey] = useState(0);
   const [selectedArea, setSelectedArea] = useState<PracticeAreaId | "otra">(
     "transito",
   );
-  const startIntroLeave = useCallback(() => setIntroStage("leaving"), []);
+  const startIntroLeave = useCallback(() => {
+    window.scrollTo(0, 0);
+    setIntroStage("leaving");
+  }, []);
   const finishIntro = useCallback(() => setIntroStage("done"), []);
   const isIntroBlocking = introStage === "active";
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search,
+      );
+    }
+    window.scrollTo(0, 0);
+    const frameId = window.requestAnimationFrame(() => window.scrollTo(0, 0));
+
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      if (window.location.hash) {
+        window.history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+      }
+      window.scrollTo(0, 0);
+      setIntroKey((prev) => prev + 1);
+      setIntroStage("active");
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("pageshow", handlePageShow);
+    };
+  }, []);
 
   return (
     <SmoothScrollProvider>
@@ -56,6 +95,7 @@ export function LandingPageClient() {
           </div>
           {introStage !== "done" ? (
             <MutterIntro
+              key={introKey}
               onLeaveStart={startIntroLeave}
               onComplete={finishIntro}
             />

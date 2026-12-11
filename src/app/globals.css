@@ -86,6 +86,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
+  background-color: var(--navy-950);
 }
 
 /* Progressive root scaling: 16px stays on mobile and standard laptops, while
@@ -240,7 +241,7 @@ html.gsap-preload [data-gsap="hero-portrait"] {
 }
 
 body {
-  background-color: #FFFFFF;
+  background-color: var(--navy-950);
   color: var(--ink-900);
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
@@ -250,5 +251,32 @@ body {
 @media (min-width: 1024px) {
   body {
     text-rendering: optimizeLegibility;
+  }
+}
+
+/* Custom Boca-inspired scrollbar: deep navy track with gold thumb. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gold-500);
+  border: 2px solid var(--navy-950);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--gold-600);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-500) var(--navy-950);
   }
 }

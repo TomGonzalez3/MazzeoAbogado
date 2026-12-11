@@ -101,6 +101,7 @@ export function MutterIntro({
 
     elapsedRef.current = elapsed;
     syncStep();
+    window.scrollTo(0, 0);
     bodyOverflowRef.current = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 

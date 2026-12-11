@@ -35,7 +35,7 @@ export function AboutSection() {
             >
               <Image
                 src={officePhotoSrc}
-                alt={`Dr. ${siteConfig.brand.name} en su estudio jurídico`}
+                alt={`Dr. ${siteConfig.brand.name}, abogado`}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="object-cover object-top"
@@ -69,7 +69,7 @@ export function AboutSection() {
           >
             <div>
               <p className="text-[11px] font-semibold tracking-[0.16em] text-[#8A6A3C] uppercase">
-                ESTUDIO JURÍDICO MAZZEO
+                DR. EZEQUIEL MAZZEO · ABOGADO
               </p>
 
               <div className="mt-4 overflow-hidden pb-[0.08em] sm:mt-5">

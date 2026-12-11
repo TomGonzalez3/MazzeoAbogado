@@ -102,11 +102,11 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gsap-preload');}}catch(e){}})();`,
+            __html: `(function(){try{if('scrollRestoration' in history){history.scrollRestoration='manual';}if(window.location.hash){history.replaceState(null,'',window.location.pathname+window.location.search);}window.scrollTo(0,0);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('gsap-preload');}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className="min-h-dvh bg-white font-sans text-ink-900 antialiased">
+      <body className="min-h-dvh bg-navy-950 font-sans text-ink-900 antialiased">
         {children}
       </body>
     </html>

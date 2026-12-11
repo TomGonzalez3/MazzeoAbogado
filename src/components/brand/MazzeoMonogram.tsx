@@ -19,7 +19,7 @@ export function MazzeoMonogram({
     xmlns: "http://www.w3.org/2000/svg",
     className,
     role: "img",
-    "aria-label": "Estudio Jurídico Mazzeo",
+    "aria-label": "Dr. Ezequiel Mazzeo, Abogado",
   };
 
   return (
