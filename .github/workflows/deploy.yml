@@ -15,7 +15,8 @@ jobs:
     name: Build and deploy static site
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://estudiomazzeo.com.ar' }}
+      # Cambiar al dominio propio (.com.ar / .com) cuando se registre
+      NEXT_PUBLIC_SITE_URL: "https://abogadomazzeo.duckdns.org"
       VPS_HOST: ${{ secrets.VPS_HOST }}
       VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
       VPS_USER: ${{ secrets.VPS_USER || 'deploy' }}

@@ -78,7 +78,7 @@ export function Navbar() {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-gold-500"
       />
       <div className="mx-auto flex h-full w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        <div className="flex items-center gap-7 lg:gap-10">
+        <div className="flex items-center gap-6 xl:gap-9">
           <a
             href="#inicio"
             className="group flex min-h-11 items-center gap-2.5 rounded-sm py-1 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none"
@@ -96,7 +96,7 @@ export function Navbar() {
 
           <nav
             aria-label="Navegación principal"
-            className="hidden items-center gap-5 lg:flex xl:gap-7"
+            className="hidden items-center gap-4 lg:flex xl:gap-6"
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.slice(1);
@@ -107,7 +107,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
-                    "relative py-1 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none",
+                    "relative py-1 [font-family:var(--font-brand),var(--font-archivo),ui-sans-serif,system-ui,sans-serif] text-[9.5px] font-normal tracking-[0.07em] whitespace-nowrap uppercase transition-colors duration-[400ms] ease-[cubic-bezier(0.66,0.01,0.18,1)] xl:text-[10.5px] xl:tracking-[0.09em] focus-visible:ring-2 focus-visible:ring-gold-500/70 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 focus-visible:outline-none",
                     isActive
                       ? "text-white"
                       : "text-slate-200/85 hover:text-gold-200",
